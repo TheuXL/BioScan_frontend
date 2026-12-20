@@ -3,23 +3,23 @@ import type { PontoGloboV1 } from '../api/types/globe';
 import { createEmberIcon } from './clusterIcon';
 
 export const FIRE_FRP_SCALE = [
-  { color: '#FFE066', label: 'FRP baixo (< 5)', min: 0 },
-  { color: '#FFB020', label: 'FRP moderado (5–20)', min: 5 },
-  { color: '#FF6B2C', label: 'FRP alto (20–50)', min: 20 },
-  { color: '#E11D48', label: 'FRP intenso (≥ 50)', min: 50 },
+  { color: '#FFE066', labelKey: 'legend.fire.low', min: 0 },
+  { color: '#FFB020', labelKey: 'legend.fire.moderate', min: 5 },
+  { color: '#FF6B2C', labelKey: 'legend.fire.high', min: 20 },
+  { color: '#E11D48', labelKey: 'legend.fire.intense', min: 50 },
 ] as const;
 
 export const QUAKE_MAG_SCALE = [
-  { color: '#FFD166', label: 'M < 4.5', min: 0 },
-  { color: '#FB923C', label: 'M 4.5–6', min: 4.5 },
-  { color: '#C026D3', label: 'M ≥ 6', min: 6 },
+  { color: '#FFD166', labelKey: 'legend.quake.low', min: 0 },
+  { color: '#FB923C', labelKey: 'legend.quake.mid', min: 4.5 },
+  { color: '#C026D3', labelKey: 'legend.quake.high', min: 6 },
 ] as const;
 
 export const SPECIES_IUCN_SCALE = [
-  { color: '#E11D48', label: 'CR — Criticamente ameaçada' },
-  { color: '#FB923C', label: 'EN — Em perigo' },
-  { color: '#FFD166', label: 'VU — Vulnerável' },
-  { color: '#4ADE80', label: 'Outras categorias' },
+  { color: '#E11D48', labelKey: 'legend.species.cr' },
+  { color: '#FB923C', labelKey: 'legend.species.en' },
+  { color: '#FFD166', labelKey: 'legend.species.vu' },
+  { color: '#4ADE80', labelKey: 'legend.species.other' },
 ] as const;
 
 const COLORS = {

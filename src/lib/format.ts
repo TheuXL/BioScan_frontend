@@ -1,16 +1,26 @@
 import type { PontoGloboV1 } from '../api/types/globe';
+import { formatLocale, i18n } from '../i18n';
 
-const LOCALE = 'pt-BR';
+function hemispheres(lat: number, lon: number): { latDir: string; lonDir: string } {
+  return {
+    latDir: i18n.t(lat >= 0 ? 'coords.north' : 'coords.south'),
+    lonDir: i18n.t(lon >= 0 ? 'coords.east' : 'coords.west'),
+  };
+}
 
 export function formatCoordinates(lat: number, lon: number): string {
-  const latDir = lat >= 0 ? 'N' : 'S';
-  const lonDir = lon >= 0 ? 'L' : 'O';
+  const { latDir, lonDir } = hemispheres(lat, lon);
   return `${Math.abs(lat).toFixed(2)}° ${latDir}, ${Math.abs(lon).toFixed(2)}° ${lonDir}`;
+}
+
+export function formatGridLabel(lat: number, lon: number): string {
+  const { latDir, lonDir } = hemispheres(lat, lon);
+  return `${Math.abs(lat)}°${latDir}, ${Math.abs(lon)}°${lonDir}`;
 }
 
 export function formatDate(iso: string | null): string {
   if (!iso) return '—';
-  return new Intl.DateTimeFormat(LOCALE, {
+  return new Intl.DateTimeFormat(formatLocale(), {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(new Date(iso));
@@ -18,10 +28,14 @@ export function formatDate(iso: string | null): string {
 
 export function formatDateShort(iso: string | null): string {
   if (!iso) return '—';
-  return new Intl.DateTimeFormat(LOCALE, {
+  return new Intl.DateTimeFormat(formatLocale(), {
     day: '2-digit',
     month: 'short',
   }).format(new Date(iso));
+}
+
+export function formatDateMedium(value: string): string {
+  return new Intl.DateTimeFormat(formatLocale(), { dateStyle: 'medium' }).format(new Date(value));
 }
 
 export function formatRelativeTime(iso: string | null): string {
@@ -31,7 +45,7 @@ export function formatRelativeTime(iso: string | null): string {
 
   const diffSec = Math.round((date.getTime() - Date.now()) / 1000);
   const abs = Math.abs(diffSec);
-  const rtf = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
+  const rtf = new Intl.RelativeTimeFormat(formatLocale(), { numeric: 'auto' });
 
   if (abs < 60) return rtf.format(diffSec, 'second');
   if (abs < 3600) return rtf.format(Math.round(diffSec / 60), 'minute');
@@ -41,14 +55,26 @@ export function formatRelativeTime(iso: string | null): string {
 }
 
 export function formatNumber(value: number, decimals = 1): string {
-  return value.toLocaleString(LOCALE, {
+  return value.toLocaleString(formatLocale(), {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
 }
 
 export function formatInteger(value: number): string {
-  return value.toLocaleString(LOCALE);
+  return value.toLocaleString(formatLocale());
+}
+
+export function formatDecimal(value: number, maximumFractionDigits = 2): string {
+  return value.toLocaleString(formatLocale(), { maximumFractionDigits });
+}
+
+export function formatCompact(value: number): string {
+  return new Intl.NumberFormat(formatLocale(), {
+    notation: 'compact',
+    compactDisplay: 'long',
+    maximumFractionDigits: 2,
+  }).format(value);
 }
 
 export function pointKey(p: PontoGloboV1): string {
@@ -78,7 +104,10 @@ export function archiveDateRange(days = 7): { startDate: string; endDate: string
 
 export function formatLayerCount(count: number, totalMatching?: number): string {
   if (totalMatching != null && totalMatching > count) {
-    return `Exibindo ${formatInteger(count)} de ${formatInteger(totalMatching)}`;
+    return i18n.t('layers.count.showing', {
+      count: formatInteger(count),
+      total: formatInteger(totalMatching),
+    });
   }
-  return `${formatInteger(count)} no mapa`;
+  return i18n.t('layers.count.onMap', { count: formatInteger(count) });
 }

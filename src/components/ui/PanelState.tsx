@@ -1,17 +1,20 @@
 import { Loader2, AlertCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { humanApiError } from '../../api/client';
 import { formatInteger, formatNumber } from '../../lib/format';
 
-export function PanelLoading({ label = 'Carregando…' }: { label?: string }) {
+export function PanelLoading({ label }: { label?: string }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-2 text-sm text-on-surface-variant py-2">
       <Loader2 className="w-4 h-4 animate-spin text-secondary-container" />
-      {label}
+      {label ?? t('common.loading')}
     </div>
   );
 }
 
 export function PanelError({ error }: { error: unknown }) {
+  useTranslation();
   return (
     <div className="flex items-start gap-2 text-sm text-error py-2">
       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />

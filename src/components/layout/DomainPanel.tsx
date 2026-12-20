@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Flame, Thermometer, Trash2 } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { GlassCard } from '../ui/GlassCard';
 import { DataChip } from '../ui/DataChip';
 import { PanelEmpty, PanelError, PanelLoading, PanelValue } from '../ui/PanelState';
@@ -10,8 +11,12 @@ import { fetchEvents } from '../../api/endpoints/events';
 import { fetchOpenAqParameters } from '../../api/endpoints/openaq';
 import { getLayerById } from '../../layers/registry';
 import { topDebrisRegions } from '../../lib/panelData';
-import { formatLayerCount } from '../../lib/format';
-import { computeFireInsights, formatFrp } from '../../layers/incendio-nasa/fireInsights';
+import { formatInteger, formatLayerCount } from '../../lib/format';
+import {
+  computeFireInsights,
+  formatFireRegion,
+  formatFrp,
+} from '../../layers/incendio-nasa/fireInsights';
 import {
   useHasActiveDomainLayers,
   useIsLayerActive,
@@ -23,14 +28,16 @@ interface DomainPanelProps {
 }
 
 function SelectLayerPrompt() {
+  const { t } = useTranslation();
   return (
     <GlassCard active className="w-full pointer-events-auto">
-      <PanelEmpty message="Ative uma camada na barra lateral para ver indicadores no mapa." />
+      <PanelEmpty message={t('panels.selectLayer')} />
     </GlassCard>
   );
 }
 
 function FirePanel() {
+  const { t } = useTranslation();
   const fireActive = useIsLayerActive('incendio-nasa');
   const sismosActive = useIsLayerActive('sismos');
   const eventsActive = useIsLayerActive('eventos-naturais');
@@ -58,27 +65,27 @@ function FirePanel() {
   return (
     <GlassCard active className="w-full pointer-events-auto">
       <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-2">
-        <h3 className="text-lg font-medium">Panorama</h3>
+        <h3 className="text-lg font-medium">{t('panels.fire.title')}</h3>
         <Flame className="w-5 h-5 text-error-container opacity-80" />
       </div>
       <div className="flex flex-col gap-4">
         {fireActive && fireCounts && (
           <div className="space-y-3">
             <PanelValue
-              label="Focos nesta vista"
+              label={t('panels.fire.hotspotsInView')}
               value={fireCounts.count}
               decimals={0}
               sub={
                 fireCounts.totalMatching != null && fireCounts.totalMatching > fireCounts.count
-                  ? `de ${fireCounts.totalMatching.toLocaleString('pt-BR')} no período`
-                  : 'Detectados por satélite (NASA FIRMS)'
+                  ? t('panels.fire.ofPeriod', { total: formatInteger(fireCounts.totalMatching) })
+                  : t('panels.fire.detectedBySatellite')
               }
             />
             {fireInsights && (
               <div className="grid grid-cols-2 gap-2">
                 {fireInsights.maxFrp != null && (
                   <div className="glass-panel rounded-lg p-2">
-                    <p className="font-label text-outline uppercase text-[10px]">FRP máximo</p>
+                    <p className="font-label text-outline uppercase text-[10px]">{t('panels.fire.maxFrp')}</p>
                     <p className="text-sm font-semibold text-on-surface">
                       {formatFrp(fireInsights.maxFrp)}
                     </p>
@@ -86,7 +93,7 @@ function FirePanel() {
                 )}
                 {fireInsights.highConfidencePct != null && (
                   <div className="glass-panel rounded-lg p-2">
-                    <p className="font-label text-outline uppercase text-[10px]">Confiança alta</p>
+                    <p className="font-label text-outline uppercase text-[10px]">{t('panels.fire.highConfidence')}</p>
                     <p className="text-sm font-semibold text-on-surface">
                       {fireInsights.highConfidencePct}%
                     </p>
@@ -94,17 +101,17 @@ function FirePanel() {
                 )}
                 {fireInsights.avgFrp != null && (
                   <div className="glass-panel rounded-lg p-2">
-                    <p className="font-label text-outline uppercase text-[10px]">FRP médio</p>
+                    <p className="font-label text-outline uppercase text-[10px]">{t('panels.fire.avgFrp')}</p>
                     <p className="text-sm font-semibold text-on-surface">
                       {formatFrp(fireInsights.avgFrp)}
                     </p>
                   </div>
                 )}
-                {fireInsights.topRegionLabel && (
+                {fireInsights.topRegion && (
                   <div className="glass-panel rounded-lg p-2 col-span-2">
-                    <p className="font-label text-outline uppercase text-[10px]">Região mais ativa</p>
+                    <p className="font-label text-outline uppercase text-[10px]">{t('panels.fire.topRegion')}</p>
                     <p className="text-sm font-semibold text-on-surface">
-                      {fireInsights.topRegionLabel}
+                      {formatFireRegion(fireInsights.topRegion)}
                     </p>
                   </div>
                 )}
@@ -115,32 +122,32 @@ function FirePanel() {
 
         {sismosActive && sismosCounts && (
           <PanelValue
-            label="Sismos recentes"
+            label={t('panels.fire.recentQuakes')}
             value={sismosCounts.count}
             decimals={0}
-            sub="Cor e tamanho = magnitude"
+            sub={t('panels.fire.quakeLegend')}
           />
         )}
 
         {eventsActive && (
           <>
-            {events.isLoading && <PanelLoading label="Carregando eventos…" />}
+            {events.isLoading && <PanelLoading label={t('panels.fire.loadingEvents')} />}
             {events.isError && <PanelError error={events.error} />}
             {events.data?.events && events.data.events.length > 0 && (
               <div>
-                <h4 className="font-label text-outline uppercase mb-2">Eventos naturais ativos</h4>
+                <h4 className="font-label text-outline uppercase mb-2">{t('panels.fire.activeEvents')}</h4>
                 <div className="space-y-2 text-sm">
                   {events.data.events.map((ev) => (
                     <div key={ev.id} className="glass-panel rounded p-2">
                       <p className="truncate">{ev.title}</p>
-                      <p className="text-xs text-outline">{ev.categories?.[0]?.title ?? 'Evento'}</p>
+                      <p className="text-xs text-outline">{ev.categories?.[0]?.title ?? t('common.event')}</p>
                     </div>
                   ))}
                 </div>
               </div>
             )}
             {events.data?.events?.length === 0 && (
-              <PanelEmpty message="Nenhum evento natural ativo no momento." />
+              <PanelEmpty message={t('panels.fire.noEvents')} />
             )}
           </>
         )}
@@ -150,6 +157,7 @@ function FirePanel() {
 }
 
 function OceanPanel() {
+  const { t } = useTranslation();
   const oceanActive = useIsLayerActive('lixo-marinho-epa');
   const glaciersActive = useIsLayerActive('geleiras-glims');
   const counts = useLayerCount('lixo-marinho-epa');
@@ -170,21 +178,21 @@ function OceanPanel() {
   return (
     <GlassCard active className="w-full pointer-events-auto">
       <div className="mb-4">
-        <h3 className="text-lg font-medium">Oceano & gelo</h3>
-        <p className="font-label text-on-surface-variant">Camadas ativas nesta vista</p>
+        <h3 className="text-lg font-medium">{t('panels.ocean.title')}</h3>
+        <p className="font-label text-on-surface-variant">{t('panels.ocean.subtitle')}</p>
       </div>
       <div className="space-y-4">
         {oceanActive && counts && (
           <>
             <PanelValue
-              label="Registros de detritos"
+              label={t('panels.ocean.debrisRecords')}
               value={counts.count}
               sub={formatLayerCount(counts.count)}
             />
             {hotspots.length > 0 && (
               <div>
                 <span className="font-label text-outline uppercase flex items-center gap-1 mb-2">
-                  <Trash2 className="w-3 h-3" /> Regiões com mais registros
+                  <Trash2 className="w-3 h-3" /> {t('panels.ocean.topRegions')}
                 </span>
                 <div className="space-y-2 text-sm">
                   {hotspots.map((h) => (
@@ -196,19 +204,19 @@ function OceanPanel() {
                 </div>
               </div>
             )}
-            {counts.count === 0 && <PanelEmpty message="Sem registros de detritos nesta vista." />}
+            {counts.count === 0 && <PanelEmpty message={t('panels.ocean.noDebris')} />}
           </>
         )}
 
         {glaciersActive && glacierCounts && (
           <PanelValue
-            label="Geleiras na vista"
+            label={t('panels.ocean.glaciersInView')}
             value={glacierCounts.count}
             sub={formatLayerCount(glacierCounts.count)}
           />
         )}
         {glaciersActive && glacierCounts?.count === 0 && (
-          <PanelEmpty message="Aproxime o zoom numa região glaciar para ver contornos GLIMS." />
+          <PanelEmpty message={t('panels.ocean.zoomGlaciers')} />
         )}
       </div>
     </GlassCard>
@@ -216,6 +224,7 @@ function OceanPanel() {
 }
 
 function ClimatePanel() {
+  const { t } = useTranslation();
   const airActive = useIsLayerActive('estacoes-openaq');
   const counts = useLayerCount('estacoes-openaq');
 
@@ -233,13 +242,13 @@ function ClimatePanel() {
     <GlassCard active className="w-full pointer-events-auto">
       <h3 className="text-lg font-medium flex items-center gap-2 mb-4">
         <Thermometer className="w-5 h-5 text-secondary-container" />
-        Qualidade do ar
+        {t('panels.climate.title')}
       </h3>
       {openAqParams.isLoading && <PanelLoading />}
       {openAqParams.isError && <PanelError error={openAqParams.error} />}
       {counts && (
         <PanelValue
-          label="Estações no mapa"
+          label={t('panels.climate.stations')}
           value={counts.count}
           sub={formatLayerCount(counts.count)}
         />
@@ -247,9 +256,9 @@ function ClimatePanel() {
       {openAqParams.data?.results && (
         <div className="mt-4">
           <PanelValue
-            label="Poluentes monitorados"
+            label={t('panels.climate.pollutants')}
             value={openAqParams.data.results.length}
-            sub="Tipos de poluição medidos na rede"
+            sub={t('panels.climate.pollutantsSub')}
           />
         </div>
       )}
@@ -258,6 +267,7 @@ function ClimatePanel() {
 }
 
 function ForestsPanel() {
+  const { t } = useTranslation();
   const speciesActive = useIsLayerActive('especies-ameacadas');
   const counts = useLayerCount('especies-ameacadas');
 
@@ -265,13 +275,13 @@ function ForestsPanel() {
 
   return (
     <GlassCard active className="w-full pointer-events-auto">
-      <h3 className="text-lg font-medium mb-2">Biodiversidade</h3>
+      <h3 className="text-lg font-medium mb-2">{t('panels.forests.title')}</h3>
       <PanelValue
-        label="Espécies em risco"
+        label={t('panels.forests.speciesAtRisk')}
         value={counts.count}
         sub={formatLayerCount(counts.count)}
       />
-      {counts.count === 0 && <PanelEmpty message="Sem ocorrências nesta camada." />}
+      {counts.count === 0 && <PanelEmpty message={t('common.noOccurrences')} />}
     </GlassCard>
   );
 }

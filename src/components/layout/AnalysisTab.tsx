@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { Flame, Waves, Thermometer, TreePine } from 'lucide-react';
 import type { AppDomain } from '../../layers/types';
 import type { RespostaCamadaGloboV1 } from '../../api/types/globe';
@@ -8,6 +9,7 @@ import { fetchOpenAqParameters } from '../../api/endpoints/openaq';
 import { fetchEarthquakeFeed } from '../../api/endpoints/globe';
 import { getLayerById } from '../../layers/registry';
 import { topDebrisRegions } from '../../lib/panelData';
+import { formatInteger } from '../../lib/format';
 import {
   useHasActiveDomainLayers,
   useIsLayerActive,
@@ -30,12 +32,12 @@ function InsightCard({ title, children }: { title: string; children: ReactNode }
 }
 
 function SelectLayerPrompt() {
-  return (
-    <PanelEmpty message="Ative uma camada para ver a análise dos dados no mapa." />
-  );
+  const { t } = useTranslation();
+  return <PanelEmpty message={t('common.selectLayer')} />;
 }
 
 function FireAnalysis() {
+  const { t } = useTranslation();
   const fireActive = useIsLayerActive('incendio-nasa');
   const sismosActive = useIsLayerActive('sismos');
   const eventsActive = useIsLayerActive('eventos-naturais');
@@ -61,14 +63,14 @@ function FireAnalysis() {
   return (
     <div className="flex flex-col gap-3 px-2 text-sm overflow-y-auto max-h-[50vh]">
       {fireActive && fireCounts && (
-        <InsightCard title="Focos de calor">
+        <InsightCard title={t('analysis.fire.hotspots')}>
           <PanelValue
-            label="No mapa"
+            label={t('common.onMap')}
             value={fireCounts.count}
             decimals={0}
             sub={
               fireCounts.totalMatching != null && fireCounts.totalMatching > fireCounts.count
-                ? `de ${fireCounts.totalMatching.toLocaleString('pt-BR')} no total`
+                ? t('common.ofTotal', { total: formatInteger(fireCounts.totalMatching) })
                 : undefined
             }
           />
@@ -78,18 +80,18 @@ function FireAnalysis() {
       {sismosActive && (
         <>
           {sismosCounts && (
-            <InsightCard title="Sismos">
-              <PanelValue label="No mapa" value={sismosCounts.count} decimals={0} />
+            <InsightCard title={t('analysis.fire.quakes')}>
+              <PanelValue label={t('common.onMap')} value={sismosCounts.count} decimals={0} />
             </InsightCard>
           )}
-          {earthquakes.isLoading && <PanelLoading label="Analisando sismos…" />}
+          {earthquakes.isLoading && <PanelLoading label={t('analysis.fire.analyzingQuakes')} />}
           {earthquakes.data && (
-            <InsightCard title="Atividade sísmica">
+            <InsightCard title={t('analysis.fire.seismicActivity')}>
               <PanelValue
-                label="Últimas 24 horas"
+                label={t('analysis.fire.last24h')}
                 value={earthquakes.data.features?.length ?? 0}
                 decimals={0}
-                sub="Eventos registrados globalmente"
+                sub={t('analysis.fire.globalEvents')}
               />
             </InsightCard>
           )}
@@ -98,16 +100,16 @@ function FireAnalysis() {
 
       {eventsActive && (
         <>
-          {events.isLoading && <PanelLoading label="Analisando eventos…" />}
+          {events.isLoading && <PanelLoading label={t('analysis.fire.analyzingEvents')} />}
           {events.isError && <PanelError error={events.error} />}
           {events.data?.events && events.data.events.length > 0 && (
-            <InsightCard title="Eventos naturais ativos">
+            <InsightCard title={t('analysis.fire.activeEvents')}>
               <ul className="space-y-2">
                 {events.data.events.map((ev) => (
                   <li key={ev.id} className="flex justify-between gap-2 text-xs">
                     <span className="truncate">{ev.title}</span>
                     <DataChip variant="warning">
-                      {ev.categories?.[0]?.title ?? 'Evento'}
+                      {ev.categories?.[0]?.title ?? t('common.event')}
                     </DataChip>
                   </li>
                 ))}
@@ -121,6 +123,7 @@ function FireAnalysis() {
 }
 
 function OceanAnalysis() {
+  const { t } = useTranslation();
   const oceanActive = useIsLayerActive('lixo-marinho-epa');
   const glaciersActive = useIsLayerActive('geleiras-glims');
   const counts = useLayerCount('lixo-marinho-epa');
@@ -141,16 +144,16 @@ function OceanAnalysis() {
   return (
     <div className="flex flex-col gap-3 px-2 text-sm overflow-y-auto max-h-[50vh]">
       {oceanActive && counts && (
-        <InsightCard title="Detritos marinhos">
+        <InsightCard title={t('analysis.ocean.debris')}>
           <PanelValue
-            label="Registos"
+            label={t('analysis.ocean.records')}
             value={counts.count}
-            sub={`${counts.count} pontos no mapa`}
+            sub={t('analysis.ocean.pointsOnMap', { count: formatInteger(counts.count) })}
           />
         </InsightCard>
       )}
       {oceanActive && hotspots.length > 0 && (
-        <InsightCard title="Regiões com mais registros">
+        <InsightCard title={t('analysis.ocean.topRegions')}>
           <ul className="space-y-2 text-xs">
             {hotspots.map((h) => (
               <li key={h.label} className="flex justify-between glass-panel rounded p-2">
@@ -162,23 +165,24 @@ function OceanAnalysis() {
         </InsightCard>
       )}
       {glaciersActive && glacierCounts && (
-        <InsightCard title="Geleiras GLIMS">
+        <InsightCard title={t('analysis.ocean.glaciers')}>
           <PanelValue
-            label="Na vista"
+            label={t('analysis.ocean.inView')}
             value={glacierCounts.count}
-            sub="Contornos na região visível — aproxime o zoom para carregar mais"
+            sub={t('analysis.ocean.glaciersSub')}
           />
         </InsightCard>
       )}
-      {oceanActive && counts?.count === 0 && <PanelEmpty message="Sem registros nesta camada." />}
+      {oceanActive && counts?.count === 0 && <PanelEmpty message={t('analysis.ocean.noRecords')} />}
       {glaciersActive && glacierCounts?.count === 0 && (
-        <PanelEmpty message="Aproxime o zoom numa região glaciar." />
+        <PanelEmpty message={t('analysis.ocean.zoomGlaciers')} />
       )}
     </div>
   );
 }
 
 function ClimateAnalysis() {
+  const { t } = useTranslation();
   const airActive = useIsLayerActive('estacoes-openaq');
   const counts = useLayerCount('estacoes-openaq');
 
@@ -194,20 +198,20 @@ function ClimateAnalysis() {
 
   return (
     <div className="flex flex-col gap-3 px-2 text-sm overflow-y-auto max-h-[50vh]">
-      {openAq.isLoading && <PanelLoading label="Analisando…" />}
+      {openAq.isLoading && <PanelLoading label={t('analysis.climate.analyzing')} />}
       {openAq.isError && <PanelError error={openAq.error} />}
       {counts && (
-        <InsightCard title="Estações de ar">
-          <PanelValue label="No mapa" value={counts.count} decimals={0} />
+        <InsightCard title={t('analysis.climate.stations')}>
+          <PanelValue label={t('common.onMap')} value={counts.count} decimals={0} />
         </InsightCard>
       )}
       {openAq.data?.results && (
-        <InsightCard title="Poluentes">
+        <InsightCard title={t('analysis.climate.pollutants')}>
           <PanelValue
-            label="Tipos monitorados"
+            label={t('analysis.climate.monitoredTypes')}
             value={openAq.data.results.length}
             decimals={0}
-            sub="Medidos pela rede global"
+            sub={t('analysis.climate.globalNetwork')}
           />
         </InsightCard>
       )}
@@ -216,6 +220,7 @@ function ClimateAnalysis() {
 }
 
 function ForestsAnalysis() {
+  const { t } = useTranslation();
   const speciesActive = useIsLayerActive('especies-ameacadas');
   const counts = useLayerCount('especies-ameacadas');
 
@@ -224,41 +229,41 @@ function ForestsAnalysis() {
   return (
     <div className="flex flex-col gap-3 px-2 text-sm overflow-y-auto max-h-[50vh]">
       {counts && (
-        <InsightCard title="Espécies em risco">
+        <InsightCard title={t('analysis.forests.speciesAtRisk')}>
           <PanelValue
-            label="No mapa"
+            label={t('common.onMap')}
             value={counts.count}
             decimals={0}
             sub={
               counts.totalMatching != null && counts.totalMatching > counts.count
-                ? `de ${counts.totalMatching.toLocaleString('pt-BR')} no total`
+                ? t('common.ofTotal', { total: formatInteger(counts.totalMatching) })
                 : undefined
             }
           />
         </InsightCard>
       )}
-      {counts?.count === 0 && <PanelEmpty message="Sem ocorrências nesta camada." />}
+      {counts?.count === 0 && <PanelEmpty message={t('common.noOccurrences')} />}
     </div>
   );
 }
 
-const DOMAIN_HEADERS: Record<AppDomain, { icon: typeof Flame; label: string }> = {
-  fire: { icon: Flame, label: 'Fogo, calor e sismos' },
-  ocean: { icon: Waves, label: 'Oceano e gelo' },
-  climate: { icon: Thermometer, label: 'Clima e ar' },
-  forests: { icon: TreePine, label: 'Florestas e vida' },
+const DOMAIN_ICONS: Record<AppDomain, typeof Flame> = {
+  fire: Flame,
+  ocean: Waves,
+  climate: Thermometer,
+  forests: TreePine,
 };
 
 export function AnalysisTab({ domain }: AnalysisTabProps) {
+  const { t } = useTranslation();
   const hasActive = useHasActiveDomainLayers(domain);
-  const header = DOMAIN_HEADERS[domain];
-  const Icon = header.icon;
+  const Icon = DOMAIN_ICONS[domain];
 
   return (
     <div className="flex flex-col gap-2 min-h-0">
       <p className="px-2 text-xs text-on-surface-variant flex items-center gap-2">
         <Icon className="w-3.5 h-3.5 text-secondary-container" />
-        {header.label}
+        {t(`domains.${domain}.analysis`)}
       </p>
       {!hasActive && <SelectLayerPrompt />}
       {hasActive && domain === 'fire' && <FireAnalysis />}

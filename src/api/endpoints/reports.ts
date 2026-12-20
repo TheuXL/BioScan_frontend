@@ -1,9 +1,10 @@
 import { apiGetBlob } from '../client';
-import type { ReportLanguage, ReportLayerId } from '../../layers/types';
+import type { AppLanguage } from '../../i18n/languages';
+import type { ReportLayerId } from '../../layers/types';
 
 export async function downloadLayerReport(
   reportId: ReportLayerId,
-  lang: ReportLanguage,
+  lang: AppLanguage,
   query?: Record<string, string | number>,
 ) {
   const { blob, fileName } = await apiGetBlob(`/api/reports/${reportId}/pdf`, {

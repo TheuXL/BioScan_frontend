@@ -1,3 +1,4 @@
+import { i18n } from '../i18n';
 import type { BioscanMeta } from './types/globe';
 
 export class ApiError extends Error {
@@ -16,16 +17,16 @@ const base = import.meta.env.VITE_API_BASE_URL ?? '';
 
 export function humanApiError(error: unknown): string {
   if (error instanceof ApiError) {
-    if (error.status === 503) return 'Dados temporariamente indisponíveis';
-    if (error.status === 502) return 'Fonte externa offline';
-    if (error.status === 404) return 'Sem dados para esta região';
-    if (error.status === 400) return 'Não foi possível obter estes dados';
+    if (error.status === 503) return i18n.t('errors.unavailable');
+    if (error.status === 502) return i18n.t('errors.upstreamOffline');
+    if (error.status === 404) return i18n.t('errors.noData');
+    if (error.status === 400) return i18n.t('errors.badRequest');
     const msg = error.body.message ?? '';
-    if (/api[_-]?key|mongodb|\.env/i.test(msg)) return 'Dados temporariamente indisponíveis';
-    return msg || 'Não foi possível carregar os dados';
+    if (/api[_-]?key|mongodb|\.env/i.test(msg)) return i18n.t('errors.unavailable');
+    return msg || i18n.t('errors.loadFailed');
   }
-  if (error instanceof Error) return 'Não foi possível carregar os dados';
-  return 'Erro desconhecido';
+  if (error instanceof Error) return i18n.t('errors.loadFailed');
+  return i18n.t('errors.unknown');
 }
 
 function buildUrl(path: string, params?: Record<string, string | number | undefined>): URL {

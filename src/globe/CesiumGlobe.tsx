@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ScreenSpaceEventHandler,
   ScreenSpaceEventType,
@@ -14,6 +15,7 @@ import { useAppStore } from '../store/useAppStore';
 import { useGlobeContext } from './GlobeContext';
 
 export function CesiumGlobe() {
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const { setViewer } = useGlobeContext();
   const viewerRef = useCesiumViewer(containerRef, setViewer);
@@ -63,7 +65,7 @@ export function CesiumGlobe() {
     <div
       ref={containerRef}
       className="absolute inset-0 z-0"
-      aria-label="Globo terrestre interativo"
+      aria-label={t('app.globeLabel')}
     />
   );
 }

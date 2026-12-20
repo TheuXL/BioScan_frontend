@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { GlassCard } from '../ui/GlassCard';
 import { useAppStore } from '../../store/useAppStore';
 import { getLayerById } from '../../layers/registry';
 import { getLayerVisualMeta } from '../../layers/visualMeta';
 
 export function LayerLegend() {
+  const { t } = useTranslation();
   const activeLayerIds = useAppStore((s) => s.activeLayerIds);
 
   if (activeLayerIds.length === 0) return null;
@@ -23,17 +25,17 @@ export function LayerLegend() {
                   className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: layer.corAccent }}
                 />
-                <span className="font-medium text-on-surface">{layer.nomeExibicao}</span>
+                <span className="font-medium text-on-surface">{t(`layers.${id}.name`)}</span>
               </div>
 
-              <p className="text-on-surface-variant leading-snug mb-2">{meta.unidadePonto}</p>
+              <p className="text-on-surface-variant leading-snug mb-2">{t(`layers.${id}.point`)}</p>
 
               {meta.sizeScale && meta.sizeScale.length > 0 && (
                 <div className="mb-2">
-                  <p className="font-label text-outline uppercase mb-1.5">Densidade</p>
+                  <p className="font-label text-outline uppercase mb-1.5">{t('legend.density')}</p>
                   <div className="flex items-end gap-3">
                     {meta.sizeScale.map((item) => (
-                      <div key={item.label} className="flex flex-col items-center gap-1">
+                      <div key={item.labelKey} className="flex flex-col items-center gap-1">
                         <span
                           className="rounded-full"
                           style={{
@@ -43,26 +45,26 @@ export function LayerLegend() {
                           }}
                         />
                         <span className="text-[10px] text-outline text-center leading-tight">
-                          {item.label}
+                          {t(item.labelKey)}
                         </span>
                       </div>
                     ))}
                   </div>
-                  <p className="text-[10px] text-outline mt-1.5">{meta.legendaCluster}</p>
+                  <p className="text-[10px] text-outline mt-1.5">{t(`layers.${id}.cluster`)}</p>
                 </div>
               )}
 
               {meta.colorScale && meta.colorScale.length > 0 && (
                 <div>
-                  <p className="font-label text-outline uppercase mb-1.5">Intensidade</p>
+                  <p className="font-label text-outline uppercase mb-1.5">{t('legend.intensity')}</p>
                   <ul className="space-y-1">
                     {meta.colorScale.map((item) => (
-                      <li key={item.label} className="flex items-center gap-2">
+                      <li key={item.labelKey} className="flex items-center gap-2">
                         <span
                           className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
                           style={{ backgroundColor: item.color }}
                         />
-                        <span className="text-on-surface-variant leading-snug">{item.label}</span>
+                        <span className="text-on-surface-variant leading-snug">{t(item.labelKey)}</span>
                       </li>
                     ))}
                   </ul>
@@ -70,11 +72,11 @@ export function LayerLegend() {
               )}
 
               {!meta.colorScale && !meta.sizeScale && (
-                <p className="text-outline">{meta.dicaZoom}</p>
+                <p className="text-outline">{t(`layers.${id}.zoomHint`)}</p>
               )}
 
               {(meta.colorScale || meta.sizeScale) && (
-                <p className="text-[10px] text-outline mt-2">{meta.dicaZoom}</p>
+                <p className="text-[10px] text-outline mt-2">{t(`layers.${id}.zoomHint`)}</p>
               )}
             </GlassCard>
           );
