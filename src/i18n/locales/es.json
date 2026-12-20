@@ -1,0 +1,367 @@
+{
+  "app": {
+    "footer": "BioScan · Monitoreo ambiental global",
+    "globeLabel": "Globo terrestre interactivo"
+  },
+  "common": {
+    "loading": "Cargando…",
+    "close": "Cerrar",
+    "event": "Evento",
+    "pollutant": "Contaminante",
+    "onMap": "En el mapa",
+    "noOccurrences": "No hay registros en esta capa.",
+    "ofTotal": "de {{total}} en total",
+    "selectLayer": "Activa una capa para ver el análisis de datos en el mapa."
+  },
+  "topBar": {
+    "searchPlaceholder": "lat lon (ej. -23.55 -46.63)",
+    "searchLabel": "Buscar coordenadas",
+    "searchError": "Formato: lat lon (ej.: -23.55 -46.63)",
+    "refresh": "Actualizar datos",
+    "language": "Idioma del sitio"
+  },
+  "domains": {
+    "fire": {
+      "short": "Fuego",
+      "label": "Fuego y sismos",
+      "analysis": "Fuego, calor y sismos"
+    },
+    "ocean": {
+      "short": "Océano",
+      "label": "Océano y hielo",
+      "analysis": "Océano y hielo"
+    },
+    "climate": {
+      "short": "Clima",
+      "label": "Clima",
+      "analysis": "Clima y aire"
+    },
+    "forests": {
+      "short": "Bosques",
+      "label": "Bosques",
+      "analysis": "Bosques y vida"
+    }
+  },
+  "sidebar": {
+    "title": "Capas ambientales",
+    "subtitle": "{{domain}} · Monitoreo global",
+    "tabs": {
+      "layers": "Capas",
+      "analysis": "Análisis",
+      "monitoring": "Monitoreo"
+    },
+    "noLayers": "No hay capas de globo en este dominio. Consulta los paneles laterales.",
+    "showLayers": "Capas",
+    "collapse": "Contraer"
+  },
+  "layers": {
+    "count": {
+      "showing": "Mostrando {{count}} de {{total}}",
+      "onMap": "{{count}} en el mapa"
+    },
+    "unavailable": "No disponible",
+    "retry": "Reintentar",
+    "emptyRegion": "No hay datos en esta región",
+    "sismos": {
+      "name": "Sismos",
+      "description": "Eventos sísmicos recientes (USGS)",
+      "point": "Cada punto = 1 evento sísmico (tamaño y color = magnitud)",
+      "unit": "sismos",
+      "cluster": "Las burbujas agrupan sismos; color individual = magnitud",
+      "zoomHint": "Acerca el zoom para ver sismos individuales"
+    },
+    "incendio-nasa": {
+      "name": "Incendios NASA",
+      "description": "Focos de calor FIRMS casi en tiempo real",
+      "point": "Brasa = 1 foco de calor (NASA FIRMS). Brillo/color = intensidad (FRP).",
+      "unit": "focos",
+      "cluster": "Mancha luminosa = grupo de focos; color = FRP medio del grupo",
+      "zoomHint": "Acerca el zoom para ver brasas individuales"
+    },
+    "eventos-naturais": {
+      "name": "Eventos naturales",
+      "description": "Tormentas, volcanes, incendios — NASA EONET",
+      "point": "Cada punto = 1 evento natural de NASA EONET (tormentas, volcanes, incendios…)",
+      "unit": "eventos",
+      "cluster": "Burbujas más grandes = más eventos agrupados",
+      "zoomHint": "Acerca el zoom para ver eventos individuales"
+    },
+    "lixo-marinho-epa": {
+      "name": "Basura marina EPA",
+      "description": "Desechos marinos registrados por la EPA",
+      "point": "Cada punto = 1 registro de desecho marino (objeto observado o recogido)",
+      "unit": "registros",
+      "cluster": "Burbujas más grandes = más registros agrupados en la zona",
+      "zoomHint": "Acerca el zoom para ver cada registro por separado"
+    },
+    "geleiras-glims": {
+      "name": "Glaciares GLIMS",
+      "description": "Contornos e inventario de glaciares (GLIMS)",
+      "point": "Cada punto = 1 glaciar catalogado (GLIMS)",
+      "unit": "glaciares",
+      "cluster": "Burbujas más grandes = más glaciares agrupados",
+      "zoomHint": "Acerca el zoom en una región glaciar para cargar más contornos"
+    },
+    "estacoes-openaq": {
+      "name": "Estaciones de aire (OpenAQ)",
+      "description": "Estaciones de calidad del aire con coordenadas",
+      "point": "Cada punto = 1 estación de calidad del aire (OpenAQ)",
+      "unit": "estaciones",
+      "cluster": "Burbujas más grandes = más estaciones agrupadas",
+      "zoomHint": "Acerca el zoom para ver cada estación"
+    },
+    "especies-ameacadas": {
+      "name": "Especies amenazadas",
+      "description": "Registros GBIF por categoría IUCN",
+      "point": "Cada punto = 1 registro de especie amenazada (GBIF / IUCN)",
+      "unit": "registros",
+      "cluster": "Las burbujas agrupan registros; color = categoría IUCN",
+      "zoomHint": "Acerca el zoom para ver cada registro"
+    }
+  },
+  "legend": {
+    "density": "Densidad",
+    "intensity": "Intensidad",
+    "size": {
+      "few": "Pocos",
+      "dozens": "Decenas",
+      "hundreds": "Cientos+",
+      "many": "Muchos"
+    },
+    "fire": {
+      "low": "FRP bajo (< 5)",
+      "moderate": "FRP moderado (5–20)",
+      "high": "FRP alto (20–50)",
+      "intense": "FRP intenso (≥ 50)"
+    },
+    "quake": {
+      "low": "M < 4,5",
+      "mid": "M 4,5–6",
+      "high": "M ≥ 6"
+    },
+    "species": {
+      "cr": "CR — En peligro crítico",
+      "en": "EN — En peligro",
+      "vu": "VU — Vulnerable",
+      "other": "Otras categorías"
+    }
+  },
+  "panels": {
+    "selectLayer": "Activa una capa en la barra lateral para ver indicadores en el mapa.",
+    "fire": {
+      "title": "Panorama",
+      "hotspotsInView": "Focos en esta vista",
+      "ofPeriod": "de {{total}} en el período",
+      "detectedBySatellite": "Detectados por satélite (NASA FIRMS)",
+      "maxFrp": "FRP máximo",
+      "highConfidence": "Confianza alta",
+      "avgFrp": "FRP medio",
+      "topRegion": "Región más activa",
+      "recentQuakes": "Sismos recientes",
+      "quakeLegend": "Color y tamaño = magnitud",
+      "loadingEvents": "Cargando eventos…",
+      "activeEvents": "Eventos naturales activos",
+      "noEvents": "No hay eventos naturales activos en este momento."
+    },
+    "ocean": {
+      "title": "Océano y hielo",
+      "subtitle": "Capas activas en esta vista",
+      "debrisRecords": "Registros de desechos",
+      "topRegions": "Regiones con más registros",
+      "noDebris": "No hay registros de desechos en esta vista.",
+      "glaciersInView": "Glaciares en la vista",
+      "zoomGlaciers": "Acerca el zoom en una región glaciar para ver contornos GLIMS."
+    },
+    "climate": {
+      "title": "Calidad del aire",
+      "stations": "Estaciones en el mapa",
+      "pollutants": "Contaminantes monitoreados",
+      "pollutantsSub": "Tipos de contaminación medidos en la red"
+    },
+    "forests": {
+      "title": "Biodiversidad",
+      "speciesAtRisk": "Especies en riesgo"
+    }
+  },
+  "analysis": {
+    "fire": {
+      "hotspots": "Focos de calor",
+      "quakes": "Sismos",
+      "analyzingQuakes": "Analizando sismos…",
+      "seismicActivity": "Actividad sísmica",
+      "last24h": "Últimas 24 horas",
+      "globalEvents": "Eventos registrados en todo el mundo",
+      "analyzingEvents": "Analizando eventos…",
+      "activeEvents": "Eventos naturales activos"
+    },
+    "ocean": {
+      "debris": "Desechos marinos",
+      "records": "Registros",
+      "pointsOnMap": "{{count}} puntos en el mapa",
+      "topRegions": "Regiones con más registros",
+      "glaciers": "Glaciares GLIMS",
+      "inView": "En la vista",
+      "glaciersSub": "Contornos en la región visible — acerca el zoom para cargar más",
+      "noRecords": "No hay registros en esta capa.",
+      "zoomGlaciers": "Acerca el zoom en una región glaciar."
+    },
+    "climate": {
+      "analyzing": "Analizando…",
+      "stations": "Estaciones de aire",
+      "pollutants": "Contaminantes",
+      "monitoredTypes": "Tipos monitoreados",
+      "globalNetwork": "Medidos por la red global"
+    },
+    "forests": {
+      "speciesAtRisk": "Especies en riesgo"
+    }
+  },
+  "monitoring": {
+    "selectLayer": "Activa una capa para ver las actualizaciones.",
+    "title": "Actualización de los datos activos",
+    "fires": "Incendios",
+    "updating": "Actualizando…",
+    "brazilFires": "Focos en Brasil (24 h)",
+    "species": "Especies amenazadas",
+    "noInfo": "No hay información de actualización disponible."
+  },
+  "timeSlider": {
+    "title_one": "Filtro temporal · Incendios NASA · último {{count}} día",
+    "title_many": "Filtro temporal · Incendios NASA · últimos {{count}} días",
+    "title_other": "Filtro temporal · Incendios NASA · últimos {{count}} días",
+    "range_one": "{{count}} día · hasta {{date}}",
+    "range_many": "{{count}} días · hasta {{date}}",
+    "range_other": "{{count}} días · hasta {{date}}",
+    "days_one": "{{count}} día",
+    "days_many": "{{count}} días",
+    "days_other": "{{count}} días",
+    "ariaLabel": "Días de historial de incendios"
+  },
+  "detail": {
+    "title": "Detalle del punto",
+    "close": "Cerrar detalle",
+    "localWeather": "Meteorología local",
+    "learnMore": "Más información"
+  },
+  "points": {
+    "types": {
+      "lixo_marinho": "Desecho marino",
+      "ameacada_gbif": "Especie amenazada",
+      "evento_natural": "Evento natural",
+      "estacao_ar": "Estación de aire",
+      "incendio": "Foco de calor",
+      "sismo": "Sismo",
+      "geleira": "Glaciar"
+    },
+    "summary": {
+      "sismo": "Sismo de magnitud {{magnitude}}. Los datos ayudan a entender la actividad sísmica de la región.",
+      "sismoDepth": "Sismo de magnitud {{magnitude}} a {{depth}} km de profundidad. Los datos ayudan a entender la actividad sísmica de la región.",
+      "incendio": "Foco de calor detectado por satélite. Puede indicar un incendio o una quema — la cercanía a bosques y comunidades importa.",
+      "lixo_marinho": "Cada punto es un registro individual de desecho marino (objeto observado o recogido), no una cantidad en toneladas. Los números en el mapa, cuando se ven, indican cuántos registros están agrupados — acerca el zoom para ver cada uno.",
+      "ameacada_gbif": "Especie en riesgo ({{category}}). La biodiversidad de esta región necesita atención y protección.",
+      "evento_natural": "Evento natural activo registrado por NASA EONET en esta coordenada.",
+      "estacao_ar": "Estación de monitoreo de la calidad del aire. Los contaminantes medidos dependen de los sensores instalados.",
+      "geleira": "Glaciar catalogado en el inventario GLIMS. Al acercar el zoom se ven más contornos en la región visible.",
+      "default": "Evento ambiental registrado en esta coordenada."
+    },
+    "debrisObserved": "Desecho observado",
+    "glacier": "Glaciar"
+  },
+  "details": {
+    "sismo": {
+      "depth": "Profundidad",
+      "tsunami": "Alerta de tsunami reportada",
+      "viewUsgs": "Ver en USGS →"
+    },
+    "incendio": {
+      "confidence": "Confianza",
+      "high": "Alta",
+      "nominal": "Nominal",
+      "low": "Baja"
+    },
+    "ocean": {
+      "whatIsTitle": "Qué es este punto",
+      "whatIsBefore": "Un único registro de desecho marino — ",
+      "whatIsNot": "no",
+      "whatIsAfter": " es peso (kg/toneladas) ni volumen. Representa un objeto observado o recogido en una expedición de la EPA.",
+      "description": "Descripción",
+      "category": "Categoría EPA",
+      "seaState": "Estado del mar",
+      "observedAt": "Fecha de observación",
+      "source": "Fuente: EPA — programa de desechos marinos"
+    },
+    "geleira": {
+      "name": "Nombre",
+      "area": "Área",
+      "status": "Estado",
+      "id": "ID GLIMS",
+      "sourceDate": "Fecha de la fuente",
+      "source": "Fuente: GLIMS — inventario global de glaciares"
+    },
+    "especies": {
+      "species": "Especie",
+      "country": "País"
+    }
+  },
+  "meteo": {
+    "localContext": "Contexto local",
+    "tapToView": "Toca para ver el pronóstico, el historial y la calidad del aire en {{coords}}.",
+    "loadingForecast": "Cargando pronóstico…",
+    "forecast": "Pronóstico local",
+    "temperature": "Temperatura",
+    "humidity": "Humedad",
+    "wind": "Viento",
+    "noForecast": "Pronóstico no disponible para esta coordenada.",
+    "loadingHistory": "Cargando historial…",
+    "history": "Historial reciente",
+    "maxUnit": "°C máx",
+    "min": "Mínima",
+    "loadingAir": "Cargando calidad del aire…",
+    "airQuality": "Calidad del aire",
+    "closeLocation": "Cerrar ubicación",
+    "stationAir": "Calidad del aire en la estación",
+    "noMeasurements": "Sin mediciones recientes.",
+    "noReadings": "Sin lecturas recientes en esta estación."
+  },
+  "coords": {
+    "north": "N",
+    "south": "S",
+    "east": "E",
+    "west": "O"
+  },
+  "errors": {
+    "unavailable": "Datos temporalmente no disponibles",
+    "upstreamOffline": "Fuente externa fuera de línea",
+    "noData": "No hay datos para esta región",
+    "badRequest": "No se pudieron obtener estos datos",
+    "loadFailed": "No se pudieron cargar los datos",
+    "unknown": "Error desconocido"
+  },
+  "report": {
+    "download": "Descargar informe PDF",
+    "subtitle": "{{layer}} · Elige el idioma en que se generará el informe.",
+    "languageGroup": "Idioma del informe",
+    "cancel": "Cancelar",
+    "generate": "Generar PDF",
+    "generating": "Generando PDF..."
+  },
+  "languages": {
+    "speakers": "~{{value}}",
+    "mostNative": "mayor número de hablantes nativos",
+    "names": {
+      "en": "Inglés",
+      "zh": "Chino mandarín",
+      "hi": "Hindi",
+      "es": "Español",
+      "fr": "Francés",
+      "ar": "Árabe estándar moderno",
+      "bn": "Bengalí",
+      "pt": "Portugués",
+      "ru": "Ruso",
+      "ur": "Urdu",
+      "id": "Indonesio",
+      "de": "Alemán",
+      "ja": "Japonés"
+    }
+  }
+}

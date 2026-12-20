@@ -1,4 +1,6 @@
 import type { PontoGloboV1 } from '../api/types/globe';
+import { i18n } from '../i18n';
+import { formatDateMedium, formatGridLabel } from './format';
 
 export function topDebrisRegions(pontos: PontoGloboV1[], limit = 5) {
   const buckets = new Map<string, { label: string; count: number }>();
@@ -7,9 +9,7 @@ export function topDebrisRegions(pontos: PontoGloboV1[], limit = 5) {
     const latKey = Math.round(p.lat / 5) * 5;
     const lonKey = Math.round(p.lon / 5) * 5;
     const key = `${latKey}_${lonKey}`;
-    const latDir = latKey >= 0 ? 'N' : 'S';
-    const lonDir = lonKey >= 0 ? 'L' : 'O';
-    const label = `${Math.abs(latKey)}°${latDir}, ${Math.abs(lonKey)}°${lonDir}`;
+    const label = formatGridLabel(latKey, lonKey);
     const prev = buckets.get(key);
     buckets.set(key, { label, count: (prev?.count ?? 0) + 1 });
   }
@@ -23,11 +23,7 @@ export function extractSeaLevelSummary(payload: unknown): string | null {
   if (p.feed && typeof p.feed === 'object') {
     const feed = p.feed as Record<string, unknown>;
     if (Array.isArray(feed.entry) && feed.entry.length === 0) return null;
-    if (feed.updated) {
-      return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(
-        new Date(String(feed.updated)),
-      );
-    }
+    if (feed.updated) return formatDateMedium(String(feed.updated));
   }
   return null;
 }
@@ -50,7 +46,7 @@ export function readOpenAqLatest(data: Record<string, unknown>): AirMeasurement[
     const name =
       (param?.displayName as string | undefined) ??
       (param?.name as string | undefined) ??
-      'Poluente';
+      i18n.t('common.pollutant');
     const unit = row.unit as string | undefined;
     out.push({ name, value, unit });
     if (out.length >= 6) break;

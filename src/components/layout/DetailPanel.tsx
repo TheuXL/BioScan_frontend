@@ -1,4 +1,5 @@
 import { X, MapPin, Clock, Database, ExternalLink } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { GlassCard } from '../ui/GlassCard';
 import { DataChip } from '../ui/DataChip';
 import { useAppStore } from '../../store/useAppStore';
@@ -12,6 +13,7 @@ import { GeleiraDetail } from '../../layers/geleiras-glims/geleiraDetail';
 import { LocalMeteoPanel, OpenAqPointDetail } from './LocalMeteoPanel';
 
 export function DetailPanel() {
+  const { t } = useTranslation();
   const selectedPoint = useAppStore((s) => s.selectedPoint);
   const pickedLocation = useAppStore((s) => s.pickedLocation);
   const selectPoint = useAppStore((s) => s.selectPoint);
@@ -29,7 +31,7 @@ export function DetailPanel() {
     <aside
       className="fixed inset-x-0 bottom-12 z-50 flex flex-col p-3 max-h-[70vh] pointer-events-none lg:inset-auto lg:right-0 lg:top-16 lg:bottom-12 lg:w-96 lg:max-h-none lg:p-4"
       role="dialog"
-      aria-label="Detalhe do ponto"
+      aria-label={t('detail.title')}
     >
       <div className="pointer-events-auto flex flex-col gap-3 h-full min-h-0 overflow-hidden rounded-t-2xl lg:rounded-none">
         <div className="lg:hidden flex justify-center pt-1 pb-1">
@@ -39,12 +41,12 @@ export function DetailPanel() {
           {pickedLocation && !selectedPoint ? (
             <GlassCard active className="flex-1">
               <div className="flex items-start justify-between mb-4">
-                <h3 className="text-lg font-medium text-on-surface">Meteorologia local</h3>
+                <h3 className="text-lg font-medium text-on-surface">{t('detail.localWeather')}</h3>
                 <button
                   type="button"
                   onClick={handleClose}
                   className="text-outline hover:text-secondary-container p-1"
-                  aria-label="Fechar"
+                  aria-label={t('common.close')}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -60,13 +62,13 @@ export function DetailPanel() {
             <GlassCard active className="flex-1">
               <div className="flex items-start justify-between mb-4">
                 <h3 className="text-lg font-medium text-on-surface pr-4">
-                  {selectedPoint.titulo ?? 'Detalhe do ponto'}
+                  {selectedPoint.titulo ?? t('detail.title')}
                 </h3>
                 <button
                   type="button"
                   onClick={handleClose}
                   className="text-outline hover:text-secondary-container p-1"
-                  aria-label="Fechar detalhe"
+                  aria-label={t('detail.close')}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -117,7 +119,7 @@ export function DetailPanel() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-secondary-container text-sm mt-4 hover:underline"
                   >
-                    <ExternalLink className="w-4 h-4" /> Saiba mais
+                    <ExternalLink className="w-4 h-4" /> {t('detail.learnMore')}
                   </a>
                 )}
               {selectedPoint.tipo === 'estacao_ar' && (

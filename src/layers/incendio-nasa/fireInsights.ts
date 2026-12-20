@@ -1,12 +1,18 @@
 import type { PontoGloboV1 } from '../../api/types/globe';
-import { formatInteger, formatNumber } from '../../lib/format';
+import { formatGridLabel, formatInteger, formatNumber } from '../../lib/format';
+
+export interface FireRegion {
+  lat: number;
+  lon: number;
+  count: number;
+}
 
 export interface FireInsights {
   count: number;
   maxFrp: number | null;
   avgFrp: number | null;
   highConfidencePct: number | null;
-  topRegionLabel: string | null;
+  topRegion: FireRegion | null;
 }
 
 function confidenceBucket(raw: unknown): 'high' | 'nominal' | 'low' | 'other' {
@@ -23,21 +29,13 @@ function confidenceBucket(raw: unknown): 'high' | 'nominal' | 'low' | 'other' {
   return 'other';
 }
 
-function regionKey(lat: number, lon: number): string {
-  const latKey = Math.round(lat / 2) * 2;
-  const lonKey = Math.round(lon / 2) * 2;
-  const latDir = latKey >= 0 ? 'N' : 'S';
-  const lonDir = lonKey >= 0 ? 'L' : 'O';
-  return `${Math.abs(latKey)}°${latDir}, ${Math.abs(lonKey)}°${lonDir}`;
-}
-
 export function computeFireInsights(pontos: PontoGloboV1[]): FireInsights {
   let maxFrp: number | null = null;
   let frpSum = 0;
   let frpCount = 0;
   let high = 0;
   let confKnown = 0;
-  const regions = new Map<string, number>();
+  const regions = new Map<string, FireRegion>();
 
   for (const p of pontos) {
     if (p.tipo !== 'incendio') continue;
@@ -56,17 +54,17 @@ export function computeFireInsights(pontos: PontoGloboV1[]): FireInsights {
       if (bucket === 'high') high += 1;
     }
 
-    const key = regionKey(p.lat, p.lon);
-    regions.set(key, (regions.get(key) ?? 0) + 1);
+    const lat = Math.round(p.lat / 2) * 2;
+    const lon = Math.round(p.lon / 2) * 2;
+    const key = `${lat}_${lon}`;
+    const region = regions.get(key) ?? { lat, lon, count: 0 };
+    region.count += 1;
+    regions.set(key, region);
   }
 
-  let topRegionLabel: string | null = null;
-  let topCount = 0;
-  for (const [label, count] of regions) {
-    if (count > topCount) {
-      topCount = count;
-      topRegionLabel = `${label} (${formatInteger(count)})`;
-    }
+  let topRegion: FireRegion | null = null;
+  for (const region of regions.values()) {
+    if (!topRegion || region.count > topRegion.count) topRegion = region;
   }
 
   return {
@@ -74,8 +72,12 @@ export function computeFireInsights(pontos: PontoGloboV1[]): FireInsights {
     maxFrp,
     avgFrp: frpCount > 0 ? frpSum / frpCount : null,
     highConfidencePct: confKnown > 0 ? Math.round((high / confKnown) * 100) : null,
-    topRegionLabel,
+    topRegion,
   };
+}
+
+export function formatFireRegion({ lat, lon, count }: FireRegion): string {
+  return `${formatGridLabel(lat, lon)} (${formatInteger(count)})`;
 }
 
 export function formatFrp(value: number): string {

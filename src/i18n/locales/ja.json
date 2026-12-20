@@ -1,0 +1,361 @@
+{
+  "app": {
+    "footer": "BioScan · 地球環境モニタリング",
+    "globeLabel": "インタラクティブ地球儀"
+  },
+  "common": {
+    "loading": "読み込み中…",
+    "close": "閉じる",
+    "event": "イベント",
+    "pollutant": "汚染物質",
+    "onMap": "地図上",
+    "noOccurrences": "このレイヤーには記録がありません。",
+    "ofTotal": "全 {{total}} 件中",
+    "selectLayer": "レイヤーを有効にすると、地図上のデータ分析が表示されます。"
+  },
+  "topBar": {
+    "searchPlaceholder": "緯度 経度（例：-23.55 -46.63）",
+    "searchLabel": "座標を検索",
+    "searchError": "形式：緯度 経度（例：-23.55 -46.63）",
+    "refresh": "データを更新",
+    "language": "サイトの言語"
+  },
+  "domains": {
+    "fire": {
+      "short": "火災",
+      "label": "火災と地震",
+      "analysis": "火災・熱・地震"
+    },
+    "ocean": {
+      "short": "海洋",
+      "label": "海洋と氷河",
+      "analysis": "海洋と氷河"
+    },
+    "climate": {
+      "short": "気候",
+      "label": "気候",
+      "analysis": "気候と大気"
+    },
+    "forests": {
+      "short": "森林",
+      "label": "森林",
+      "analysis": "森林と生物"
+    }
+  },
+  "sidebar": {
+    "title": "環境レイヤー",
+    "subtitle": "{{domain}} · グローバルモニタリング",
+    "tabs": {
+      "layers": "レイヤー",
+      "analysis": "分析",
+      "monitoring": "モニタリング"
+    },
+    "noLayers": "この分野には地球儀レイヤーがありません。サイドパネルをご覧ください。",
+    "showLayers": "レイヤー",
+    "collapse": "折りたたむ"
+  },
+  "layers": {
+    "count": {
+      "showing": "{{total}} 件中 {{count}} 件を表示",
+      "onMap": "地図上に {{count}} 件"
+    },
+    "unavailable": "利用不可",
+    "retry": "再試行",
+    "emptyRegion": "この地域のデータはありません",
+    "sismos": {
+      "name": "地震",
+      "description": "最近の地震（USGS）",
+      "point": "各点 = 地震 1 件（大きさと色 = マグニチュード）",
+      "unit": "件の地震",
+      "cluster": "バブルは地震をまとめたもの。個別の色 = マグニチュード",
+      "zoomHint": "ズームインすると個々の地震が表示されます"
+    },
+    "incendio-nasa": {
+      "name": "NASA 火災",
+      "description": "ほぼリアルタイムの FIRMS ホットスポット",
+      "point": "火点 = ホットスポット 1 件（NASA FIRMS）。明るさ/色 = 強度（FRP）。",
+      "unit": "件のホットスポット",
+      "cluster": "光の斑点 = ホットスポット群。色 = 群の平均 FRP",
+      "zoomHint": "ズームインすると個々の火点が表示されます"
+    },
+    "eventos-naturais": {
+      "name": "自然現象",
+      "description": "嵐、火山、火災 — NASA EONET",
+      "point": "各点 = NASA EONET の自然現象 1 件（嵐、火山、火災…）",
+      "unit": "件のイベント",
+      "cluster": "バブルが大きいほど、まとめられたイベントが多い",
+      "zoomHint": "ズームインすると個々のイベントが表示されます"
+    },
+    "lixo-marinho-epa": {
+      "name": "EPA 海洋ごみ",
+      "description": "EPA が記録した海洋ごみ",
+      "point": "各点 = 海洋ごみの記録 1 件（観察または回収された物）",
+      "unit": "件の記録",
+      "cluster": "バブルが大きいほど、その地域の記録が多い",
+      "zoomHint": "ズームインすると記録を 1 件ずつ表示できます"
+    },
+    "geleiras-glims": {
+      "name": "GLIMS 氷河",
+      "description": "氷河の輪郭と目録（GLIMS）",
+      "point": "各点 = 登録済みの氷河 1 つ（GLIMS）",
+      "unit": "個の氷河",
+      "cluster": "バブルが大きいほど、まとめられた氷河が多い",
+      "zoomHint": "氷河地域にズームインすると、さらに輪郭を読み込みます"
+    },
+    "estacoes-openaq": {
+      "name": "大気観測所（OpenAQ）",
+      "description": "座標付きの大気質観測所",
+      "point": "各点 = 大気質観測所 1 か所（OpenAQ）",
+      "unit": "か所の観測所",
+      "cluster": "バブルが大きいほど、まとめられた観測所が多い",
+      "zoomHint": "ズームインすると各観測所が表示されます"
+    },
+    "especies-ameacadas": {
+      "name": "絶滅危惧種",
+      "description": "IUCN カテゴリー別の GBIF 記録",
+      "point": "各点 = 絶滅危惧種の記録 1 件（GBIF / IUCN）",
+      "unit": "件の記録",
+      "cluster": "バブルは記録をまとめたもの。色 = IUCN カテゴリー",
+      "zoomHint": "ズームインすると各記録が表示されます"
+    }
+  },
+  "legend": {
+    "density": "密度",
+    "intensity": "強度",
+    "size": {
+      "few": "少数",
+      "dozens": "数十",
+      "hundreds": "数百+",
+      "many": "多数"
+    },
+    "fire": {
+      "low": "FRP 低（< 5）",
+      "moderate": "FRP 中（5–20）",
+      "high": "FRP 高（20–50）",
+      "intense": "FRP 非常に高い（≥ 50）"
+    },
+    "quake": {
+      "low": "M < 4.5",
+      "mid": "M 4.5–6",
+      "high": "M ≥ 6"
+    },
+    "species": {
+      "cr": "CR — 深刻な危機",
+      "en": "EN — 危機",
+      "vu": "VU — 危急",
+      "other": "その他のカテゴリー"
+    }
+  },
+  "panels": {
+    "selectLayer": "サイドバーでレイヤーを有効にすると、地図上の指標が表示されます。",
+    "fire": {
+      "title": "概要",
+      "hotspotsInView": "この表示内のホットスポット",
+      "ofPeriod": "期間中の全 {{total}} 件中",
+      "detectedBySatellite": "衛星で検出（NASA FIRMS）",
+      "maxFrp": "最大 FRP",
+      "highConfidence": "高信頼度",
+      "avgFrp": "平均 FRP",
+      "topRegion": "最も活発な地域",
+      "recentQuakes": "最近の地震",
+      "quakeLegend": "色と大きさ = マグニチュード",
+      "loadingEvents": "イベントを読み込み中…",
+      "activeEvents": "進行中の自然現象",
+      "noEvents": "現在、進行中の自然現象はありません。"
+    },
+    "ocean": {
+      "title": "海洋と氷河",
+      "subtitle": "この表示で有効なレイヤー",
+      "debrisRecords": "ごみの記録",
+      "topRegions": "記録が多い地域",
+      "noDebris": "この表示にはごみの記録がありません。",
+      "glaciersInView": "表示内の氷河",
+      "zoomGlaciers": "氷河地域にズームインすると GLIMS の輪郭が表示されます。"
+    },
+    "climate": {
+      "title": "大気質",
+      "stations": "地図上の観測所",
+      "pollutants": "観測対象の汚染物質",
+      "pollutantsSub": "ネットワークで測定される汚染の種類"
+    },
+    "forests": {
+      "title": "生物多様性",
+      "speciesAtRisk": "危機にある種"
+    }
+  },
+  "analysis": {
+    "fire": {
+      "hotspots": "ホットスポット",
+      "quakes": "地震",
+      "analyzingQuakes": "地震を分析中…",
+      "seismicActivity": "地震活動",
+      "last24h": "過去 24 時間",
+      "globalEvents": "世界で記録されたイベント",
+      "analyzingEvents": "イベントを分析中…",
+      "activeEvents": "進行中の自然現象"
+    },
+    "ocean": {
+      "debris": "海洋ごみ",
+      "records": "記録",
+      "pointsOnMap": "地図上に {{count}} 点",
+      "topRegions": "記録が多い地域",
+      "glaciers": "GLIMS 氷河",
+      "inView": "表示内",
+      "glaciersSub": "表示範囲内の輪郭 — ズームインでさらに読み込み",
+      "noRecords": "このレイヤーには記録がありません。",
+      "zoomGlaciers": "氷河地域にズームインしてください。"
+    },
+    "climate": {
+      "analyzing": "分析中…",
+      "stations": "大気観測所",
+      "pollutants": "汚染物質",
+      "monitoredTypes": "観測対象の種類",
+      "globalNetwork": "グローバルネットワークで測定"
+    },
+    "forests": {
+      "speciesAtRisk": "危機にある種"
+    }
+  },
+  "monitoring": {
+    "selectLayer": "レイヤーを有効にすると更新情報が表示されます。",
+    "title": "有効なデータの更新状況",
+    "fires": "火災",
+    "updating": "更新中…",
+    "brazilFires": "ブラジルのホットスポット（24 時間）",
+    "species": "絶滅危惧種",
+    "noInfo": "更新情報はありません。"
+  },
+  "timeSlider": {
+    "title_other": "期間フィルター · NASA 火災 · 過去 {{count}} 日",
+    "range_other": "{{count}} 日間 · {{date}} まで",
+    "days_other": "{{count}} 日",
+    "ariaLabel": "火災履歴の日数"
+  },
+  "detail": {
+    "title": "地点の詳細",
+    "close": "詳細を閉じる",
+    "localWeather": "現地の気象",
+    "learnMore": "詳しく見る"
+  },
+  "points": {
+    "types": {
+      "lixo_marinho": "海洋ごみ",
+      "ameacada_gbif": "絶滅危惧種",
+      "evento_natural": "自然現象",
+      "estacao_ar": "大気観測所",
+      "incendio": "ホットスポット",
+      "sismo": "地震",
+      "geleira": "氷河"
+    },
+    "summary": {
+      "sismo": "マグニチュード {{magnitude}} の地震。このデータは地域の地震活動の把握に役立ちます。",
+      "sismoDepth": "深さ {{depth}} km、マグニチュード {{magnitude}} の地震。このデータは地域の地震活動の把握に役立ちます。",
+      "incendio": "衛星で検出されたホットスポット。山火事や野焼きの可能性があり、森林や集落との距離が重要です。",
+      "lixo_marinho": "各点は海洋ごみの個別の記録（観察または回収された物）で、トン単位の量ではありません。地図上に数字が表示される場合は、まとめられた記録の数を示します。ズームインすると 1 件ずつ表示されます。",
+      "ameacada_gbif": "危機にある種（{{category}}）。この地域の生物多様性には注意と保護が必要です。",
+      "evento_natural": "この座標で NASA EONET が記録した進行中の自然現象。",
+      "estacao_ar": "大気質観測所。測定される汚染物質は設置されたセンサーによって異なります。",
+      "geleira": "GLIMS 目録に登録された氷河。ズームインすると表示範囲内の輪郭がさらに表示されます。",
+      "default": "この座標で記録された環境イベント。"
+    },
+    "debrisObserved": "観察されたごみ",
+    "glacier": "氷河"
+  },
+  "details": {
+    "sismo": {
+      "depth": "深さ",
+      "tsunami": "津波警報が報告されています",
+      "viewUsgs": "USGS で見る →"
+    },
+    "incendio": {
+      "confidence": "信頼度",
+      "high": "高",
+      "nominal": "標準",
+      "low": "低"
+    },
+    "ocean": {
+      "whatIsTitle": "この点について",
+      "whatIsBefore": "海洋ごみの記録 1 件 — 重量（kg/トン）や体積では",
+      "whatIsNot": "ありません",
+      "whatIsAfter": "。EPA の調査で観察または回収された物 1 点を表します。",
+      "description": "説明",
+      "category": "EPA カテゴリー",
+      "seaState": "海況",
+      "observedAt": "観察日",
+      "source": "出典：EPA — 海洋ごみプログラム"
+    },
+    "geleira": {
+      "name": "名称",
+      "area": "面積",
+      "status": "状態",
+      "id": "GLIMS ID",
+      "sourceDate": "出典の日付",
+      "source": "出典：GLIMS — 世界氷河目録"
+    },
+    "especies": {
+      "species": "種",
+      "country": "国"
+    }
+  },
+  "meteo": {
+    "localContext": "現地の状況",
+    "tapToView": "タップすると {{coords}} の予報、履歴、大気質を表示します。",
+    "loadingForecast": "予報を読み込み中…",
+    "forecast": "現地の予報",
+    "temperature": "気温",
+    "humidity": "湿度",
+    "wind": "風",
+    "noForecast": "この座標の予報は利用できません。",
+    "loadingHistory": "履歴を読み込み中…",
+    "history": "最近の履歴",
+    "maxUnit": "°C 最高",
+    "min": "最低",
+    "loadingAir": "大気質を読み込み中…",
+    "airQuality": "大気質",
+    "closeLocation": "地点を閉じる",
+    "stationAir": "観測所の大気質",
+    "noMeasurements": "最近の測定値はありません。",
+    "noReadings": "この観測所には最近の測定値がありません。"
+  },
+  "coords": {
+    "north": "北",
+    "south": "南",
+    "east": "東",
+    "west": "西"
+  },
+  "errors": {
+    "unavailable": "データは一時的に利用できません",
+    "upstreamOffline": "外部ソースがオフラインです",
+    "noData": "この地域のデータはありません",
+    "badRequest": "このデータを取得できませんでした",
+    "loadFailed": "データを読み込めませんでした",
+    "unknown": "不明なエラー"
+  },
+  "report": {
+    "download": "PDF レポートをダウンロード",
+    "subtitle": "{{layer}} · レポートを作成する言語を選択してください。",
+    "languageGroup": "レポートの言語",
+    "cancel": "キャンセル",
+    "generate": "PDF を作成",
+    "generating": "PDF を作成中..."
+  },
+  "languages": {
+    "speakers": "~{{value}}",
+    "mostNative": "母語話者数が最多",
+    "names": {
+      "en": "英語",
+      "zh": "中国語（北京語）",
+      "hi": "ヒンディー語",
+      "es": "スペイン語",
+      "fr": "フランス語",
+      "ar": "現代標準アラビア語",
+      "bn": "ベンガル語",
+      "pt": "ポルトガル語",
+      "ru": "ロシア語",
+      "ur": "ウルドゥー語",
+      "id": "インドネシア語",
+      "de": "ドイツ語",
+      "ja": "日本語"
+    }
+  }
+}

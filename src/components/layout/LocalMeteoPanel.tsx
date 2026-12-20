@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { fetchMeteoForecast, fetchAirQuality, fetchMeteoArchive } from '../../api/endpoints/panel';
 import { fetchOpenAqLocationLatest, fetchOpenAqLocation } from '../../api/endpoints/openaq';
 import { PanelEmpty, PanelError, PanelLoading, PanelValue } from '../ui/PanelState';
@@ -20,6 +21,7 @@ export function LocalMeteoPanel({
   onClose,
   defaultExpanded = false,
 }: LocalMeteoPanelProps) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const archiveRange = archiveDateRange(7);
 
@@ -57,10 +59,10 @@ export function LocalMeteoPanel({
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="w-full flex items-center justify-between text-left"
+        className="w-full flex items-center justify-between text-start"
         aria-expanded={expanded}
       >
-        <span className="font-label text-outline uppercase text-xs">Contexto local</span>
+        <span className="font-label text-outline uppercase text-xs">{t('meteo.localContext')}</span>
         {expanded ? (
           <ChevronDown className="w-4 h-4 text-outline" />
         ) : (
@@ -70,8 +72,7 @@ export function LocalMeteoPanel({
 
       {!expanded && (
         <p className="text-xs text-on-surface-variant">
-          Toque para ver previsão, histórico e qualidade do ar em{' '}
-          {formatCoordinates(lat, lon)}.
+          {t('meteo.tapToView', { coords: formatCoordinates(lat, lon) })}
         </p>
       )}
 
@@ -79,43 +80,43 @@ export function LocalMeteoPanel({
         <div className="space-y-4">
           <p className="font-label-md text-secondary-container">{formatCoordinates(lat, lon)}</p>
 
-          {forecast.isLoading && <PanelLoading label="Carregando previsão…" />}
+          {forecast.isLoading && <PanelLoading label={t('meteo.loadingForecast')} />}
           {forecast.isError && <PanelError error={forecast.error} />}
           {meteo && (
             <div className="glass-panel rounded-lg p-3 space-y-2">
-              <p className="font-label text-outline uppercase">Previsão local</p>
-              <PanelValue label="Temperatura" value={meteo.temperature} unit="°C" />
-              <PanelValue label="Umidade" value={meteo.humidity} unit="%" decimals={0} />
-              <PanelValue label="Vento" value={meteo.windSpeed} unit="km/h" />
+              <p className="font-label text-outline uppercase">{t('meteo.forecast')}</p>
+              <PanelValue label={t('meteo.temperature')} value={meteo.temperature} unit="°C" />
+              <PanelValue label={t('meteo.humidity')} value={meteo.humidity} unit="%" decimals={0} />
+              <PanelValue label={t('meteo.wind')} value={meteo.windSpeed} unit="km/h" />
             </div>
           )}
           {!forecast.isLoading && !meteo && !forecast.isError && (
-            <PanelEmpty message="Previsão indisponível para esta coordenada." />
+            <PanelEmpty message={t('meteo.noForecast')} />
           )}
 
-          {archive.isLoading && <PanelLoading label="Carregando histórico…" />}
+          {archive.isLoading && <PanelLoading label={t('meteo.loadingHistory')} />}
           {archive.isError && <PanelError error={archive.error} />}
           {lastArchiveDay >= 0 && archiveDaily && (
             <div className="glass-panel rounded-lg p-3 space-y-2">
-              <p className="font-label text-outline uppercase">Histórico recente</p>
+              <p className="font-label text-outline uppercase">{t('meteo.history')}</p>
               <PanelValue
                 label={formatDateShort(archiveDaily.time?.[lastArchiveDay] ?? null)}
                 value={archiveDaily.temperature_2m_max?.[lastArchiveDay]}
-                unit="°C máx"
+                unit={t('meteo.maxUnit')}
               />
               <PanelValue
-                label="Mínima"
+                label={t('meteo.min')}
                 value={archiveDaily.temperature_2m_min?.[lastArchiveDay]}
                 unit="°C"
               />
             </div>
           )}
 
-          {air.isLoading && <PanelLoading label="Carregando qualidade do ar…" />}
+          {air.isLoading && <PanelLoading label={t('meteo.loadingAir')} />}
           {air.isError && <PanelError error={air.error} />}
           {aqi && (
             <div className="glass-panel rounded-lg p-3 space-y-2">
-              <p className="font-label text-outline uppercase">Qualidade do ar</p>
+              <p className="font-label text-outline uppercase">{t('meteo.airQuality')}</p>
               <PanelValue label="US AQI" value={aqi.usAqi} decimals={0} />
               <PanelValue label="PM2.5" value={aqi.pm25} unit="µg/m³" />
               <PanelValue label="PM10" value={aqi.pm10} unit="µg/m³" />
@@ -128,7 +129,7 @@ export function LocalMeteoPanel({
               onClick={onClose}
               className="text-xs text-outline hover:text-secondary-container"
             >
-              Fechar localização
+              {t('meteo.closeLocation')}
             </button>
           )}
         </div>
@@ -138,6 +139,7 @@ export function LocalMeteoPanel({
 }
 
 export function OpenAqPointDetail({ locationId }: { locationId: number }) {
+  const { t } = useTranslation();
   const location = useQuery({
     queryKey: ['openaq', 'location', locationId],
     queryFn: () => fetchOpenAqLocation(locationId),
@@ -151,13 +153,13 @@ export function OpenAqPointDetail({ locationId }: { locationId: number }) {
 
   if (location.isLoading || latest.isLoading) return <PanelLoading />;
   if (location.isError && latest.isError) return <PanelError error={latest.error} />;
-  if (!location.data && !latest.data) return <PanelEmpty message="Sem medições recentes." />;
+  if (!location.data && !latest.data) return <PanelEmpty message={t('meteo.noMeasurements')} />;
 
   const measurements = latest.data ? readOpenAqLatest(latest.data) : [];
 
   return (
     <div className="space-y-2 mt-2 border-t border-white/10 pt-4">
-      <p className="font-label text-outline uppercase">Qualidade do ar na estação</p>
+      <p className="font-label text-outline uppercase">{t('meteo.stationAir')}</p>
       {location.data && (
         <p className="text-sm text-on-surface">
           {location.data.name}
@@ -177,7 +179,7 @@ export function OpenAqPointDetail({ locationId }: { locationId: number }) {
           ))}
         </div>
       ) : (
-        <PanelEmpty message="Sem leituras recentes nesta estação." />
+        <PanelEmpty message={t('meteo.noReadings')} />
       )}
     </div>
   );

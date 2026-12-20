@@ -1,16 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { RefreshCw, Search } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import type { AppDomain } from '../../layers/types';
 import { useAppStore } from '../../store/useAppStore';
 import { parseCoordinates } from '../../lib/format';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
-const DOMAINS: { id: AppDomain; label: string }[] = [
-  { id: 'fire', label: 'Fogo' },
-  { id: 'ocean', label: 'Oceano' },
-  { id: 'climate', label: 'Clima' },
-  { id: 'forests', label: 'Florestas' },
-];
+const DOMAINS: AppDomain[] = ['fire', 'ocean', 'climate', 'forests'];
 
 interface TopBarProps {
   activeDomain: AppDomain;
@@ -18,19 +15,20 @@ interface TopBarProps {
 }
 
 export function TopBar({ activeDomain, onDomainChange }: TopBarProps) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const setPickedLocation = useAppStore((s) => s.setPickedLocation);
   const [coordInput, setCoordInput] = useState('');
-  const [coordError, setCoordError] = useState<string | null>(null);
+  const [hasCoordError, setHasCoordError] = useState(false);
 
   function handleCoordSearch(e: FormEvent) {
     e.preventDefault();
     const parsed = parseCoordinates(coordInput);
     if (!parsed) {
-      setCoordError('Formato: lat lon (ex.: -23.55 -46.63)');
+      setHasCoordError(true);
       return;
     }
-    setCoordError(null);
+    setHasCoordError(false);
     setPickedLocation(parsed);
   }
 
@@ -39,7 +37,7 @@ export function TopBar({ activeDomain, onDomainChange }: TopBarProps) {
       <div className="flex items-center gap-4 md:gap-8">
         <div className="text-2xl font-bold text-on-surface tracking-tight">BioScan</div>
         <div className="hidden md:flex items-center gap-6">
-          {DOMAINS.map(({ id, label }) => (
+          {DOMAINS.map((id) => (
             <button
               key={id}
               type="button"
@@ -50,7 +48,7 @@ export function TopBar({ activeDomain, onDomainChange }: TopBarProps) {
                   : 'text-on-surface-variant hover:text-secondary'
               }`}
             >
-              {label}
+              {t(`domains.${id}.short`)}
             </button>
           ))}
         </div>
@@ -61,20 +59,21 @@ export function TopBar({ activeDomain, onDomainChange }: TopBarProps) {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-outline w-4 h-4" />
           <input
             className="border-b border-outline/30 focus:border-secondary-container focus:ring-0 text-on-surface pl-9 pr-4 py-1.5 rounded-none outline-none font-label-md placeholder:text-outline w-48 transition-colors bg-transparent"
-            placeholder="lat lon (ex. -23.55 -46.63)"
+            placeholder={t('topBar.searchPlaceholder')}
             type="text"
-            aria-label="Pesquisar coordenadas"
+            aria-label={t('topBar.searchLabel')}
             value={coordInput}
             onChange={(e) => setCoordInput(e.target.value)}
           />
-          {coordError && (
-            <p className="absolute top-full left-0 text-[10px] text-error-container mt-1">{coordError}</p>
+          {hasCoordError && (
+            <p className="absolute top-full left-0 text-[10px] text-error-container mt-1">{t('topBar.searchError')}</p>
           )}
         </form>
+        <LanguageSwitcher />
         <button
           type="button"
           className="text-secondary hover:text-secondary-container transition-colors p-1"
-          aria-label="Atualizar dados"
+          aria-label={t('topBar.refresh')}
           onClick={() => queryClient.invalidateQueries()}
         >
           <RefreshCw className="w-5 h-5" />

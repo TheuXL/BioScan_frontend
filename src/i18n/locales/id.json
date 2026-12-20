@@ -1,0 +1,361 @@
+{
+  "app": {
+    "footer": "BioScan · Pemantauan lingkungan global",
+    "globeLabel": "Globe bumi interaktif"
+  },
+  "common": {
+    "loading": "Memuat…",
+    "close": "Tutup",
+    "event": "Peristiwa",
+    "pollutant": "Polutan",
+    "onMap": "Di peta",
+    "noOccurrences": "Tidak ada kejadian di lapisan ini.",
+    "ofTotal": "dari total {{total}}",
+    "selectLayer": "Aktifkan lapisan untuk melihat analisis data di peta."
+  },
+  "topBar": {
+    "searchPlaceholder": "lat lon (mis. -23.55 -46.63)",
+    "searchLabel": "Cari koordinat",
+    "searchError": "Format: lat lon (mis. -23.55 -46.63)",
+    "refresh": "Perbarui data",
+    "language": "Bahasa situs"
+  },
+  "domains": {
+    "fire": {
+      "short": "Api",
+      "label": "Api & Gempa",
+      "analysis": "Api, panas, dan gempa"
+    },
+    "ocean": {
+      "short": "Laut",
+      "label": "Laut & Es",
+      "analysis": "Laut dan es"
+    },
+    "climate": {
+      "short": "Iklim",
+      "label": "Iklim",
+      "analysis": "Iklim dan udara"
+    },
+    "forests": {
+      "short": "Hutan",
+      "label": "Hutan",
+      "analysis": "Hutan dan kehidupan"
+    }
+  },
+  "sidebar": {
+    "title": "Lapisan lingkungan",
+    "subtitle": "{{domain}} · Pemantauan global",
+    "tabs": {
+      "layers": "Lapisan",
+      "analysis": "Analisis",
+      "monitoring": "Pemantauan"
+    },
+    "noLayers": "Tidak ada lapisan globe di domain ini. Lihat panel samping.",
+    "showLayers": "Lapisan",
+    "collapse": "Ciutkan"
+  },
+  "layers": {
+    "count": {
+      "showing": "Menampilkan {{count}} dari {{total}}",
+      "onMap": "{{count}} di peta"
+    },
+    "unavailable": "Tidak tersedia",
+    "retry": "Coba lagi",
+    "emptyRegion": "Tidak ada data di wilayah ini",
+    "sismos": {
+      "name": "Gempa bumi",
+      "description": "Peristiwa seismik terbaru (USGS)",
+      "point": "Setiap titik = 1 peristiwa seismik (ukuran dan warna = magnitudo)",
+      "unit": "gempa",
+      "cluster": "Gelembung mengelompokkan gempa; warna individu = magnitudo",
+      "zoomHint": "Perbesar untuk melihat gempa satu per satu"
+    },
+    "incendio-nasa": {
+      "name": "Kebakaran NASA",
+      "description": "Titik panas FIRMS hampir real-time",
+      "point": "Bara = 1 titik panas (NASA FIRMS). Kecerahan/warna = intensitas (FRP).",
+      "unit": "titik panas",
+      "cluster": "Area bercahaya = kelompok titik panas; warna = rata-rata FRP kelompok",
+      "zoomHint": "Perbesar untuk melihat bara satu per satu"
+    },
+    "eventos-naturais": {
+      "name": "Peristiwa alam",
+      "description": "Badai, gunung api, kebakaran — NASA EONET",
+      "point": "Setiap titik = 1 peristiwa alam NASA EONET (badai, gunung api, kebakaran…)",
+      "unit": "peristiwa",
+      "cluster": "Gelembung lebih besar = lebih banyak peristiwa terkelompok",
+      "zoomHint": "Perbesar untuk melihat peristiwa satu per satu"
+    },
+    "lixo-marinho-epa": {
+      "name": "Sampah laut EPA",
+      "description": "Sampah laut yang dicatat oleh EPA",
+      "point": "Setiap titik = 1 catatan sampah laut (benda yang diamati atau dikumpulkan)",
+      "unit": "catatan",
+      "cluster": "Gelembung lebih besar = lebih banyak catatan terkelompok di area",
+      "zoomHint": "Perbesar untuk melihat setiap catatan satu per satu"
+    },
+    "geleiras-glims": {
+      "name": "Gletser GLIMS",
+      "description": "Kontur dan inventaris gletser (GLIMS)",
+      "point": "Setiap titik = 1 gletser terkatalog (GLIMS)",
+      "unit": "gletser",
+      "cluster": "Gelembung lebih besar = lebih banyak gletser terkelompok",
+      "zoomHint": "Perbesar di wilayah gletser untuk memuat lebih banyak kontur"
+    },
+    "estacoes-openaq": {
+      "name": "Stasiun udara (OpenAQ)",
+      "description": "Stasiun kualitas udara dengan koordinat",
+      "point": "Setiap titik = 1 stasiun kualitas udara (OpenAQ)",
+      "unit": "stasiun",
+      "cluster": "Gelembung lebih besar = lebih banyak stasiun terkelompok",
+      "zoomHint": "Perbesar untuk melihat setiap stasiun"
+    },
+    "especies-ameacadas": {
+      "name": "Spesies terancam",
+      "description": "Kejadian GBIF menurut kategori IUCN",
+      "point": "Setiap titik = 1 kejadian spesies terancam (GBIF / IUCN)",
+      "unit": "kejadian",
+      "cluster": "Gelembung mengelompokkan kejadian; warna = kategori IUCN",
+      "zoomHint": "Perbesar untuk melihat setiap kejadian"
+    }
+  },
+  "legend": {
+    "density": "Kepadatan",
+    "intensity": "Intensitas",
+    "size": {
+      "few": "Sedikit",
+      "dozens": "Puluhan",
+      "hundreds": "Ratusan+",
+      "many": "Banyak"
+    },
+    "fire": {
+      "low": "FRP rendah (< 5)",
+      "moderate": "FRP sedang (5–20)",
+      "high": "FRP tinggi (20–50)",
+      "intense": "FRP intens (≥ 50)"
+    },
+    "quake": {
+      "low": "M < 4,5",
+      "mid": "M 4,5–6",
+      "high": "M ≥ 6"
+    },
+    "species": {
+      "cr": "CR — Kritis",
+      "en": "EN — Genting",
+      "vu": "VU — Rentan",
+      "other": "Kategori lain"
+    }
+  },
+  "panels": {
+    "selectLayer": "Aktifkan lapisan di bilah samping untuk melihat indikator di peta.",
+    "fire": {
+      "title": "Ikhtisar",
+      "hotspotsInView": "Titik panas di tampilan ini",
+      "ofPeriod": "dari {{total}} dalam periode",
+      "detectedBySatellite": "Terdeteksi satelit (NASA FIRMS)",
+      "maxFrp": "FRP maksimum",
+      "highConfidence": "Keyakinan tinggi",
+      "avgFrp": "FRP rata-rata",
+      "topRegion": "Wilayah paling aktif",
+      "recentQuakes": "Gempa terbaru",
+      "quakeLegend": "Warna dan ukuran = magnitudo",
+      "loadingEvents": "Memuat peristiwa…",
+      "activeEvents": "Peristiwa alam aktif",
+      "noEvents": "Saat ini tidak ada peristiwa alam aktif."
+    },
+    "ocean": {
+      "title": "Laut & es",
+      "subtitle": "Lapisan aktif di tampilan ini",
+      "debrisRecords": "Catatan sampah laut",
+      "topRegions": "Wilayah dengan catatan terbanyak",
+      "noDebris": "Tidak ada catatan sampah laut di tampilan ini.",
+      "glaciersInView": "Gletser di tampilan",
+      "zoomGlaciers": "Perbesar di wilayah gletser untuk melihat kontur GLIMS."
+    },
+    "climate": {
+      "title": "Kualitas udara",
+      "stations": "Stasiun di peta",
+      "pollutants": "Polutan yang dipantau",
+      "pollutantsSub": "Jenis polusi yang diukur jaringan"
+    },
+    "forests": {
+      "title": "Keanekaragaman hayati",
+      "speciesAtRisk": "Spesies berisiko"
+    }
+  },
+  "analysis": {
+    "fire": {
+      "hotspots": "Titik panas",
+      "quakes": "Gempa bumi",
+      "analyzingQuakes": "Menganalisis gempa…",
+      "seismicActivity": "Aktivitas seismik",
+      "last24h": "24 jam terakhir",
+      "globalEvents": "Peristiwa tercatat secara global",
+      "analyzingEvents": "Menganalisis peristiwa…",
+      "activeEvents": "Peristiwa alam aktif"
+    },
+    "ocean": {
+      "debris": "Sampah laut",
+      "records": "Catatan",
+      "pointsOnMap": "{{count}} titik di peta",
+      "topRegions": "Wilayah dengan catatan terbanyak",
+      "glaciers": "Gletser GLIMS",
+      "inView": "Di tampilan",
+      "glaciersSub": "Kontur di wilayah terlihat — perbesar untuk memuat lebih banyak",
+      "noRecords": "Tidak ada catatan di lapisan ini.",
+      "zoomGlaciers": "Perbesar di wilayah gletser."
+    },
+    "climate": {
+      "analyzing": "Menganalisis…",
+      "stations": "Stasiun udara",
+      "pollutants": "Polutan",
+      "monitoredTypes": "Jenis yang dipantau",
+      "globalNetwork": "Diukur oleh jaringan global"
+    },
+    "forests": {
+      "speciesAtRisk": "Spesies berisiko"
+    }
+  },
+  "monitoring": {
+    "selectLayer": "Aktifkan lapisan untuk melihat pembaruan.",
+    "title": "Pembaruan data aktif",
+    "fires": "Kebakaran",
+    "updating": "Memperbarui…",
+    "brazilFires": "Titik panas di Brasil (24 jam)",
+    "species": "Spesies terancam",
+    "noInfo": "Tidak ada informasi pembaruan."
+  },
+  "timeSlider": {
+    "title_other": "Filter waktu · Kebakaran NASA · {{count}} hari terakhir",
+    "range_other": "{{count}} hari · hingga {{date}}",
+    "days_other": "{{count}} hari",
+    "ariaLabel": "Hari riwayat kebakaran"
+  },
+  "detail": {
+    "title": "Detail titik",
+    "close": "Tutup detail",
+    "localWeather": "Cuaca lokal",
+    "learnMore": "Pelajari lebih lanjut"
+  },
+  "points": {
+    "types": {
+      "lixo_marinho": "Sampah laut",
+      "ameacada_gbif": "Spesies terancam",
+      "evento_natural": "Peristiwa alam",
+      "estacao_ar": "Stasiun udara",
+      "incendio": "Titik panas",
+      "sismo": "Gempa bumi",
+      "geleira": "Gletser"
+    },
+    "summary": {
+      "sismo": "Gempa bumi bermagnitudo {{magnitude}}. Data ini membantu memahami aktivitas seismik di wilayah tersebut.",
+      "sismoDepth": "Gempa bumi bermagnitudo {{magnitude}} pada kedalaman {{depth}} km. Data ini membantu memahami aktivitas seismik di wilayah tersebut.",
+      "incendio": "Titik panas terdeteksi satelit. Dapat menandakan kebakaran atau pembakaran lahan — kedekatan dengan hutan dan permukiman sangat penting.",
+      "lixo_marinho": "Setiap titik adalah satu catatan sampah laut (benda yang diamati atau dikumpulkan), bukan jumlah dalam ton. Angka di peta, jika terlihat, menunjukkan berapa banyak catatan yang dikelompokkan — perbesar untuk melihat masing-masing.",
+      "ameacada_gbif": "Spesies berisiko ({{category}}). Keanekaragaman hayati di wilayah ini membutuhkan perhatian dan perlindungan.",
+      "evento_natural": "Peristiwa alam aktif yang dicatat oleh NASA EONET di koordinat ini.",
+      "estacao_ar": "Stasiun pemantauan kualitas udara. Polutan yang diukur bergantung pada sensor yang terpasang.",
+      "geleira": "Gletser yang terkatalog dalam inventaris GLIMS. Memperbesar tampilan menunjukkan lebih banyak kontur di wilayah yang terlihat.",
+      "default": "Peristiwa lingkungan yang tercatat di koordinat ini."
+    },
+    "debrisObserved": "Sampah teramati",
+    "glacier": "Gletser"
+  },
+  "details": {
+    "sismo": {
+      "depth": "Kedalaman",
+      "tsunami": "Peringatan tsunami dilaporkan",
+      "viewUsgs": "Lihat di USGS →"
+    },
+    "incendio": {
+      "confidence": "Keyakinan",
+      "high": "Tinggi",
+      "nominal": "Nominal",
+      "low": "Rendah"
+    },
+    "ocean": {
+      "whatIsTitle": "Apa titik ini",
+      "whatIsBefore": "Satu catatan sampah laut — ",
+      "whatIsNot": "bukan",
+      "whatIsAfter": " berat (kg/ton) maupun volume. Ini mewakili satu benda yang diamati atau dikumpulkan dalam ekspedisi EPA.",
+      "description": "Deskripsi",
+      "category": "Kategori EPA",
+      "seaState": "Kondisi laut",
+      "observedAt": "Tanggal pengamatan",
+      "source": "Sumber: EPA — program sampah laut"
+    },
+    "geleira": {
+      "name": "Nama",
+      "area": "Luas",
+      "status": "Status",
+      "id": "ID GLIMS",
+      "sourceDate": "Tanggal sumber",
+      "source": "Sumber: GLIMS — inventaris gletser global"
+    },
+    "especies": {
+      "species": "Spesies",
+      "country": "Negara"
+    }
+  },
+  "meteo": {
+    "localContext": "Konteks lokal",
+    "tapToView": "Ketuk untuk melihat prakiraan, riwayat, dan kualitas udara di {{coords}}.",
+    "loadingForecast": "Memuat prakiraan…",
+    "forecast": "Prakiraan lokal",
+    "temperature": "Suhu",
+    "humidity": "Kelembapan",
+    "wind": "Angin",
+    "noForecast": "Prakiraan tidak tersedia untuk koordinat ini.",
+    "loadingHistory": "Memuat riwayat…",
+    "history": "Riwayat terbaru",
+    "maxUnit": "°C maks",
+    "min": "Minimum",
+    "loadingAir": "Memuat kualitas udara…",
+    "airQuality": "Kualitas udara",
+    "closeLocation": "Tutup lokasi",
+    "stationAir": "Kualitas udara di stasiun",
+    "noMeasurements": "Tidak ada pengukuran terbaru.",
+    "noReadings": "Tidak ada pembacaan terbaru di stasiun ini."
+  },
+  "coords": {
+    "north": "U",
+    "south": "S",
+    "east": "T",
+    "west": "B"
+  },
+  "errors": {
+    "unavailable": "Data sementara tidak tersedia",
+    "upstreamOffline": "Sumber eksternal offline",
+    "noData": "Tidak ada data untuk wilayah ini",
+    "badRequest": "Data ini tidak dapat diperoleh",
+    "loadFailed": "Data tidak dapat dimuat",
+    "unknown": "Kesalahan tidak diketahui"
+  },
+  "report": {
+    "download": "Unduh laporan PDF",
+    "subtitle": "{{layer}} · Pilih bahasa untuk laporan yang akan dibuat.",
+    "languageGroup": "Bahasa laporan",
+    "cancel": "Batal",
+    "generate": "Buat PDF",
+    "generating": "Membuat PDF..."
+  },
+  "languages": {
+    "speakers": "~{{value}}",
+    "mostNative": "jumlah penutur asli terbanyak",
+    "names": {
+      "en": "Bahasa Inggris",
+      "zh": "Bahasa Mandarin",
+      "hi": "Bahasa Hindi",
+      "es": "Bahasa Spanyol",
+      "fr": "Bahasa Prancis",
+      "ar": "Bahasa Arab Standar Modern",
+      "bn": "Bahasa Bengali",
+      "pt": "Bahasa Portugis",
+      "ru": "Bahasa Rusia",
+      "ur": "Bahasa Urdu",
+      "id": "Bahasa Indonesia",
+      "de": "Bahasa Jerman",
+      "ja": "Bahasa Jepang"
+    }
+  }
+}

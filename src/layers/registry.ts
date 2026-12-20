@@ -34,8 +34,6 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   {
     id: 'sismos',
     dominio: 'fire',
-    nomeExibicao: 'Sismos',
-    descricaoCurta: 'Eventos sísmicos recentes (USGS)',
     mode: 'pontoGloboV1',
     endpoint: '/api/globe/sismos',
     defaultQuery: { limit: GLOBE_DEFAULT_LIMIT },
@@ -48,8 +46,6 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   {
     id: 'incendio-nasa',
     dominio: 'fire',
-    nomeExibicao: 'Incêndios NASA',
-    descricaoCurta: 'Focos de calor FIRMS em tempo quase real',
     mode: 'pontoGloboV1',
     endpoint: '/api/fire/nasa',
     defaultQuery: {},
@@ -62,8 +58,6 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   {
     id: 'eventos-naturais',
     dominio: 'fire',
-    nomeExibicao: 'Eventos naturais',
-    descricaoCurta: 'Tempestades, vulcões, incêndios — NASA EONET',
     mode: 'pontoGloboV1',
     endpoint: '/api/events',
     defaultQuery: { limit: GLOBE_DEFAULT_LIMIT, status: 'open' },
@@ -74,8 +68,6 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   {
     id: 'lixo-marinho-epa',
     dominio: 'ocean',
-    nomeExibicao: 'Lixo marinho EPA',
-    descricaoCurta: 'Detritos marinhos registados pela EPA',
     mode: 'pontoGloboV1',
     endpoint: '/api/ocean/epa',
     defaultQuery: {},
@@ -87,8 +79,6 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   {
     id: 'geleiras-glims',
     dominio: 'ocean',
-    nomeExibicao: 'Geleiras GLIMS',
-    descricaoCurta: 'Contornos e inventário de geleiras (GLIMS)',
     mode: 'pontoGloboV1',
     endpoint: '/api/globe/geleiras',
     defaultQuery: { limit: GLOBE_DEFAULT_LIMIT, layer: 'outlines' },
@@ -101,8 +91,6 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   {
     id: 'estacoes-openaq',
     dominio: 'climate',
-    nomeExibicao: 'Estações de ar (OpenAQ)',
-    descricaoCurta: 'Estações de qualidade do ar com coordenadas',
     mode: 'pontoGloboV1',
     endpoint: '/api/openaq/locations',
     defaultQuery: { limit: GLOBE_DEFAULT_LIMIT },
@@ -114,8 +102,6 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   {
     id: 'especies-ameacadas',
     dominio: 'forests',
-    nomeExibicao: 'Espécies ameaçadas',
-    descricaoCurta: 'Ocorrências GBIF por categoria IUCN',
     mode: 'pontoGloboV1',
     endpoint: '/api/globe/especies-ameacadas',
     defaultQuery: { limit: GLOBE_DEFAULT_LIMIT },
@@ -128,21 +114,10 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
   },
 ];
 
-const DOMAIN_LABELS: Record<AppDomain, string> = {
-  fire: 'Fogo & Sismos',
-  ocean: 'Oceano & Gelo',
-  climate: 'Clima',
-  forests: 'Florestas',
-};
-
 export function getLayerById(id: string): GlobeLayerDefinition | undefined {
   return LAYER_REGISTRY.find((layer) => layer.id === id);
 }
 
 export function getLayersByDomain(domain: AppDomain): GlobeLayerDefinition[] {
   return LAYER_REGISTRY.filter((layer) => layer.dominio === domain);
-}
-
-export function getDomainLabel(domain: AppDomain): string {
-  return DOMAIN_LABELS[domain];
 }

@@ -1,10 +1,12 @@
 import { useCallback, useState } from 'react';
 import { FileDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { humanApiError } from '../../api/client';
 import { downloadLayerReport } from '../../api/endpoints/reports';
 import { useLayerQueryParams } from '../../hooks/useLayerQueryParams';
-import { DEFAULT_REPORT_LANGUAGE } from '../../lib/reportLanguages';
-import type { ReportLanguage, ReportLayerId } from '../../layers/types';
+import { currentLanguage } from '../../i18n';
+import type { AppLanguage } from '../../i18n/languages';
+import type { ReportLayerId } from '../../layers/types';
 import { ReportLanguageModal } from './ReportLanguageModal';
 
 interface LayerReportButtonProps {
@@ -14,9 +16,10 @@ interface LayerReportButtonProps {
 }
 
 export function LayerReportButton({ layerId, layerName, reportId }: LayerReportButtonProps) {
+  const { t } = useTranslation();
   const { queryParams } = useLayerQueryParams(layerId);
   const [isOpen, setIsOpen] = useState(false);
-  const [language, setLanguage] = useState<ReportLanguage>(DEFAULT_REPORT_LANGUAGE);
+  const [language, setLanguage] = useState<AppLanguage | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,7 +28,7 @@ export function LayerReportButton({ layerId, layerName, reportId }: LayerReportB
     setError(null);
   }, []);
 
-  const handleDownload = async (selected: ReportLanguage) => {
+  const handleDownload = async (selected: AppLanguage) => {
     setLanguage(selected);
     setIsDownloading(true);
     setError(null);
@@ -50,12 +53,12 @@ export function LayerReportButton({ layerId, layerName, reportId }: LayerReportB
         }}
       >
         <FileDown className="w-3 h-3" />
-        Baixar relatório PDF
+        {t('report.download')}
       </button>
       {isOpen && (
         <ReportLanguageModal
           layerName={layerName}
-          initialLanguage={language}
+          initialLanguage={language ?? currentLanguage()}
           isDownloading={isDownloading}
           error={error}
           onConfirm={(selected) => void handleDownload(selected)}
