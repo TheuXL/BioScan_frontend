@@ -1,4 +1,5 @@
 import type { PontoGloboV1 } from '../api/types/globe';
+import type { EnsoFrequency } from '../api/types/enso';
 import { formatLocale, i18n } from '../i18n';
 
 function hemispheres(lat: number, lon: number): { latDir: string; lonDir: string } {
@@ -34,8 +35,27 @@ export function formatDateShort(iso: string | null): string {
   }).format(new Date(iso));
 }
 
-export function formatDateMedium(value: string): string {
-  return new Intl.DateTimeFormat(formatLocale(), { dateStyle: 'medium' }).format(new Date(value));
+export function formatDateMedium(value: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat(formatLocale(), { dateStyle: 'medium', timeZone }).format(new Date(value));
+}
+
+export function formatEnsoPeriod(iso: string, frequency: EnsoFrequency): string {
+  if (frequency === 'weekly') return formatDateMedium(iso, 'UTC');
+  const center = new Date(iso);
+  const monthAt = (offset: number) =>
+    new Date(Date.UTC(center.getUTCFullYear(), center.getUTCMonth() + offset, 1));
+  const month = new Intl.DateTimeFormat(formatLocale(), { month: 'short', timeZone: 'UTC' });
+  const year = new Intl.DateTimeFormat(formatLocale(), { year: 'numeric', timeZone: 'UTC' });
+  return `${month.format(monthAt(-1))}–${month.format(monthAt(1))} ${year.format(monthAt(1))}`;
+}
+
+export function formatAnomaly(value: number): string {
+  const formatted = value.toLocaleString(formatLocale(), {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
+    signDisplay: 'exceptZero',
+  });
+  return `${formatted} °C`;
 }
 
 export function formatRelativeTime(iso: string | null): string {

@@ -2,7 +2,7 @@ import type { RespostaCamadaGloboV1 } from '../api/types/globe';
 
 export type LayerDataMode = 'pontoGloboV1' | 'geoJson' | 'series';
 export type LayerStatus = 'idle' | 'loading' | 'success' | 'error' | 'empty';
-export type AppDomain = 'fire' | 'ocean' | 'climate' | 'forests';
+export type AppDomain = 'fire' | 'ocean' | 'climate' | 'forests' | 'enso';
 export type ReportLayerId = 'incendio' | 'ameacada_gbif' | 'sismo' | 'lixo_marinho' | 'geleira';
 
 export interface GlobeLayerDefinition {

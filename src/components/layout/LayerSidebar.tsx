@@ -6,6 +6,7 @@ import {
   Thermometer,
   TreePine,
   Flame,
+  ThermometerSun,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LayerToggle } from '../layers/LayerToggle';
@@ -25,6 +26,7 @@ const DOMAIN_ICONS: Record<AppDomain, typeof Flame> = {
   ocean: Waves,
   climate: Thermometer,
   forests: TreePine,
+  enso: ThermometerSun,
 };
 
 interface LayerSidebarProps {

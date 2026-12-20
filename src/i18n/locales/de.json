@@ -40,6 +40,11 @@
       "short": "Wälder",
       "label": "Wälder",
       "analysis": "Wälder und Leben"
+    },
+    "enso": {
+      "short": "El Niño",
+      "label": "El Niño & La Niña",
+      "analysis": "El Niño und La Niña"
     }
   },
   "sidebar": {
@@ -183,6 +188,49 @@
       "speciesAtRisk": "Gefährdete Arten"
     }
   },
+  "enso": {
+    "title": "El Niño / La Niña (ENSO)",
+    "subtitle": "Äquatorialer Pazifik · offizielle NOAA-Indizes",
+    "phase": {
+      "el_nino": "El Niño",
+      "neutral": "Neutral",
+      "la_nina": "La Niña"
+    },
+    "intensity": {
+      "weak": "schwach",
+      "moderate": "mäßig",
+      "strong": "stark",
+      "very_strong": "sehr stark"
+    },
+    "intensityLabel": "Intensität: {{intensity}}",
+    "established": "Episode etabliert seit {{start}} · aufeinanderfolgende Perioden: {{seasons}}",
+    "emerging": "{{phase}}-Bedingungen seit {{start}}, noch keine etablierte Episode",
+    "neutralHint": "Der äquatoriale Pazifik liegt im neutralen Bereich, zwischen −0,5 °C und +0,5 °C.",
+    "peak": "Höhepunkt der Episode: {{value}} ({{period}})",
+    "indices": {
+      "roni": "RONI (offiziell)",
+      "oni": "ONI",
+      "nino34_weekly": "Niño 3.4 wöchentlich"
+    },
+    "trend": {
+      "rising": "Steigend",
+      "falling": "Fallend",
+      "stable": "Stabil"
+    },
+    "roniNote": "RONI ist der offizielle Index der NOAA. Er rechnet die Erwärmung der gesamten Tropen heraus und liegt daher unter dem ONI.",
+    "source": "Quelle: {{source}} · aktualisiert {{time}}",
+    "chart": {
+      "title": "Indexverlauf",
+      "range": {
+        "10": "10 Jahre",
+        "30": "30 Jahre",
+        "all": "Gesamte Reihe"
+      },
+      "ariaLabel": "Diagramm der Reihe {{index}}",
+      "latest": "Letzter Wert: {{value}} ({{period}})",
+      "thresholds": "Gestrichelte Linien: Schwelle von ±0,5 °C zwischen El Niño (darüber) und La Niña (darunter)."
+    }
+  },
   "analysis": {
     "fire": {
       "hotspots": "Hotspots",
@@ -214,6 +262,9 @@
     },
     "forests": {
       "speciesAtRisk": "Gefährdete Arten"
+    },
+    "enso": {
+      "seePanel": "ENSO-Status und Indexverlauf werden im Panel neben dem Globus angezeigt."
     }
   },
   "monitoring": {

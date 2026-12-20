@@ -7,7 +7,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { parseCoordinates } from '../../lib/format';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
-const DOMAINS: AppDomain[] = ['fire', 'ocean', 'climate', 'forests'];
+const DOMAINS: AppDomain[] = ['fire', 'ocean', 'climate', 'forests', 'enso'];
 
 interface TopBarProps {
   activeDomain: AppDomain;

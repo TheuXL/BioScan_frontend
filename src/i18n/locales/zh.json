@@ -40,6 +40,11 @@
       "short": "森林",
       "label": "森林",
       "analysis": "森林与生物"
+    },
+    "enso": {
+      "short": "厄尔尼诺",
+      "label": "厄尔尼诺与拉尼娜",
+      "analysis": "厄尔尼诺与拉尼娜"
     }
   },
   "sidebar": {
@@ -183,6 +188,49 @@
       "speciesAtRisk": "濒危物种"
     }
   },
+  "enso": {
+    "title": "厄尔尼诺 / 拉尼娜（ENSO）",
+    "subtitle": "赤道太平洋 · NOAA 官方指数",
+    "phase": {
+      "el_nino": "厄尔尼诺",
+      "neutral": "中性",
+      "la_nina": "拉尼娜"
+    },
+    "intensity": {
+      "weak": "弱",
+      "moderate": "中等",
+      "strong": "强",
+      "very_strong": "极强"
+    },
+    "intensityLabel": "强度：{{intensity}}",
+    "established": "事件自 {{start}} 起确立 · 连续季节数：{{seasons}}",
+    "emerging": "自 {{start}} 起出现{{phase}}状态，尚未确立为事件",
+    "neutralHint": "赤道太平洋处于中性范围，介于 −0.5 °C 与 +0.5 °C 之间。",
+    "peak": "事件峰值：{{value}}（{{period}}）",
+    "indices": {
+      "roni": "RONI（官方）",
+      "oni": "ONI",
+      "nino34_weekly": "Niño 3.4 周值"
+    },
+    "trend": {
+      "rising": "上升",
+      "falling": "下降",
+      "stable": "稳定"
+    },
+    "roniNote": "RONI 是 NOAA 的官方指数。它扣除了整个热带地区的变暖，因此数值低于 ONI。",
+    "source": "来源：{{source}} · 更新于{{time}}",
+    "chart": {
+      "title": "指数历史",
+      "range": {
+        "10": "10 年",
+        "30": "30 年",
+        "all": "完整序列"
+      },
+      "ariaLabel": "{{index}} 序列图",
+      "latest": "最新值：{{value}}（{{period}}）",
+      "thresholds": "虚线：±0.5 °C 阈值，高于为厄尔尼诺，低于为拉尼娜。"
+    }
+  },
   "analysis": {
     "fire": {
       "hotspots": "热点",
@@ -214,6 +262,9 @@
     },
     "forests": {
       "speciesAtRisk": "濒危物种"
+    },
+    "enso": {
+      "seePanel": "ENSO 状态和指数历史显示在地球仪旁的面板中。"
     }
   },
   "monitoring": {

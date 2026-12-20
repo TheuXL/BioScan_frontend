@@ -40,6 +40,11 @@
       "short": "Hutan",
       "label": "Hutan",
       "analysis": "Hutan dan kehidupan"
+    },
+    "enso": {
+      "short": "El Niño",
+      "label": "El Niño & La Niña",
+      "analysis": "El Niño dan La Niña"
     }
   },
   "sidebar": {
@@ -183,6 +188,49 @@
       "speciesAtRisk": "Spesies berisiko"
     }
   },
+  "enso": {
+    "title": "El Niño / La Niña (ENSO)",
+    "subtitle": "Pasifik ekuator · indeks resmi NOAA",
+    "phase": {
+      "el_nino": "El Niño",
+      "neutral": "Netral",
+      "la_nina": "La Niña"
+    },
+    "intensity": {
+      "weak": "lemah",
+      "moderate": "sedang",
+      "strong": "kuat",
+      "very_strong": "sangat kuat"
+    },
+    "intensityLabel": "Intensitas: {{intensity}}",
+    "established": "Episode terbentuk sejak {{start}} · musim berturut-turut: {{seasons}}",
+    "emerging": "Kondisi {{phase}} sejak {{start}}, belum menjadi episode yang terbentuk",
+    "neutralHint": "Pasifik ekuator berada di rentang netral, antara −0,5 °C dan +0,5 °C.",
+    "peak": "Puncak episode: {{value}} ({{period}})",
+    "indices": {
+      "roni": "RONI (resmi)",
+      "oni": "ONI",
+      "nino34_weekly": "Niño 3.4 mingguan"
+    },
+    "trend": {
+      "rising": "Naik",
+      "falling": "Turun",
+      "stable": "Stabil"
+    },
+    "roniNote": "RONI adalah indeks resmi NOAA. Indeks ini mengurangi pemanasan seluruh wilayah tropis, sehingga nilainya lebih rendah dari ONI.",
+    "source": "Sumber: {{source}} · diperbarui {{time}}",
+    "chart": {
+      "title": "Riwayat indeks",
+      "range": {
+        "10": "10 tahun",
+        "30": "30 tahun",
+        "all": "Seri lengkap"
+      },
+      "ariaLabel": "Grafik seri {{index}}",
+      "latest": "Nilai terbaru: {{value}} ({{period}})",
+      "thresholds": "Garis putus-putus: ambang ±0,5 °C yang memisahkan El Niño (di atas) dan La Niña (di bawah)."
+    }
+  },
   "analysis": {
     "fire": {
       "hotspots": "Titik panas",
@@ -214,6 +262,9 @@
     },
     "forests": {
       "speciesAtRisk": "Spesies berisiko"
+    },
+    "enso": {
+      "seePanel": "Status ENSO dan riwayat indeks ditampilkan di panel di samping globe."
     }
   },
   "monitoring": {
