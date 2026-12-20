@@ -4,6 +4,7 @@ import type { GlobeLayerDefinition } from '../../layers/types';
 import { useAppStore } from '../../store/useAppStore';
 import { getLayerVisualMeta } from '../../layers/visualMeta';
 import { formatLayerCount } from '../../lib/format';
+import { LayerReportButton } from './LayerReportButton';
 
 interface LayerToggleProps {
   layer: GlobeLayerDefinition;
@@ -68,6 +69,13 @@ export function LayerToggle({ layer }: LayerToggleProps) {
           )}
           {status === 'empty' && isActive && (
             <p className="text-xs text-outline mt-1">Sem dados nesta região</p>
+          )}
+          {isActive && layer.reportId && (
+            <LayerReportButton
+              layerId={layer.id}
+              layerName={layer.nomeExibicao}
+              reportId={layer.reportId}
+            />
           )}
         </div>
       </label>
