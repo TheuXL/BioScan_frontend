@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Flame, Waves, Thermometer, TreePine } from 'lucide-react';
+import { Flame, Waves, Thermometer, ThermometerSun, TreePine } from 'lucide-react';
 import type { AppDomain } from '../../layers/types';
 import type { RespostaCamadaGloboV1 } from '../../api/types/globe';
 import { fetchEvents } from '../../api/endpoints/events';
@@ -252,6 +252,7 @@ const DOMAIN_ICONS: Record<AppDomain, typeof Flame> = {
   ocean: Waves,
   climate: Thermometer,
   forests: TreePine,
+  enso: ThermometerSun,
 };
 
 export function AnalysisTab({ domain }: AnalysisTabProps) {
@@ -265,7 +266,8 @@ export function AnalysisTab({ domain }: AnalysisTabProps) {
         <Icon className="w-3.5 h-3.5 text-secondary-container" />
         {t(`domains.${domain}.analysis`)}
       </p>
-      {!hasActive && <SelectLayerPrompt />}
+      {domain === 'enso' && <PanelEmpty message={t('analysis.enso.seePanel')} />}
+      {!hasActive && domain !== 'enso' && <SelectLayerPrompt />}
       {hasActive && domain === 'fire' && <FireAnalysis />}
       {hasActive && domain === 'ocean' && <OceanAnalysis />}
       {hasActive && domain === 'climate' && <ClimateAnalysis />}

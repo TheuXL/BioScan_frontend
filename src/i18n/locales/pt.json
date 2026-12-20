@@ -40,6 +40,11 @@
       "short": "Florestas",
       "label": "Florestas",
       "analysis": "Florestas e vida"
+    },
+    "enso": {
+      "short": "El Niño",
+      "label": "El Niño & La Niña",
+      "analysis": "El Niño e La Niña"
     }
   },
   "sidebar": {
@@ -183,6 +188,49 @@
       "speciesAtRisk": "Espécies em risco"
     }
   },
+  "enso": {
+    "title": "El Niño / La Niña (ENSO)",
+    "subtitle": "Pacífico equatorial · índices oficiais da NOAA",
+    "phase": {
+      "el_nino": "El Niño",
+      "neutral": "Neutro",
+      "la_nina": "La Niña"
+    },
+    "intensity": {
+      "weak": "fraca",
+      "moderate": "moderada",
+      "strong": "forte",
+      "very_strong": "muito forte"
+    },
+    "intensityLabel": "Intensidade: {{intensity}}",
+    "established": "Episódio estabelecido desde {{start}} · trimestres seguidos: {{seasons}}",
+    "emerging": "Condições de {{phase}} desde {{start}}, ainda sem episódio estabelecido",
+    "neutralHint": "O Pacífico equatorial está na faixa neutra, entre −0,5 °C e +0,5 °C.",
+    "peak": "Pico do episódio: {{value}} ({{period}})",
+    "indices": {
+      "roni": "RONI (oficial)",
+      "oni": "ONI",
+      "nino34_weekly": "Niño 3.4 semanal"
+    },
+    "trend": {
+      "rising": "Em alta",
+      "falling": "Em queda",
+      "stable": "Estável"
+    },
+    "roniNote": "O RONI é o índice oficial da NOAA. Ele desconta o aquecimento de todo o trópico, por isso fica abaixo do ONI.",
+    "source": "Fonte: {{source}} · atualizado {{time}}",
+    "chart": {
+      "title": "Histórico dos índices",
+      "range": {
+        "10": "10 anos",
+        "30": "30 anos",
+        "all": "Série completa"
+      },
+      "ariaLabel": "Gráfico da série {{index}}",
+      "latest": "Último valor: {{value}} ({{period}})",
+      "thresholds": "Linhas tracejadas: limite de ±0,5 °C que separa El Niño (acima) e La Niña (abaixo)."
+    }
+  },
   "analysis": {
     "fire": {
       "hotspots": "Focos de calor",
@@ -214,6 +262,9 @@
     },
     "forests": {
       "speciesAtRisk": "Espécies em risco"
+    },
+    "enso": {
+      "seePanel": "O estado do ENSO e o histórico dos índices aparecem no painel ao lado do globo."
     }
   },
   "monitoring": {

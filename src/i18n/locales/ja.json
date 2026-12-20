@@ -40,6 +40,11 @@
       "short": "森林",
       "label": "森林",
       "analysis": "森林と生物"
+    },
+    "enso": {
+      "short": "エルニーニョ",
+      "label": "エルニーニョとラニーニャ",
+      "analysis": "エルニーニョとラニーニャ"
     }
   },
   "sidebar": {
@@ -183,6 +188,49 @@
       "speciesAtRisk": "危機にある種"
     }
   },
+  "enso": {
+    "title": "エルニーニョ / ラニーニャ（ENSO）",
+    "subtitle": "赤道太平洋 · NOAA 公式指数",
+    "phase": {
+      "el_nino": "エルニーニョ",
+      "neutral": "中立",
+      "la_nina": "ラニーニャ"
+    },
+    "intensity": {
+      "weak": "弱",
+      "moderate": "中程度",
+      "strong": "強",
+      "very_strong": "非常に強い"
+    },
+    "intensityLabel": "強度：{{intensity}}",
+    "established": "{{start}} からイベントが確立 · 連続シーズン数：{{seasons}}",
+    "emerging": "{{start}} から{{phase}}の状態、まだイベントとして確立していません",
+    "neutralHint": "赤道太平洋は中立の範囲（−0.5 °C～+0.5 °C）にあります。",
+    "peak": "イベントのピーク：{{value}}（{{period}}）",
+    "indices": {
+      "roni": "RONI（公式）",
+      "oni": "ONI",
+      "nino34_weekly": "Niño 3.4 週次"
+    },
+    "trend": {
+      "rising": "上昇",
+      "falling": "下降",
+      "stable": "横ばい"
+    },
+    "roniNote": "RONI は NOAA の公式指数です。熱帯全体の昇温を差し引くため、ONI より低い値になります。",
+    "source": "出典：{{source}} · 更新 {{time}}",
+    "chart": {
+      "title": "指数の推移",
+      "range": {
+        "10": "10 年",
+        "30": "30 年",
+        "all": "全期間"
+      },
+      "ariaLabel": "{{index}} の系列グラフ",
+      "latest": "最新値：{{value}}（{{period}}）",
+      "thresholds": "破線：±0.5 °C のしきい値。上がエルニーニョ、下がラニーニャ。"
+    }
+  },
   "analysis": {
     "fire": {
       "hotspots": "ホットスポット",
@@ -214,6 +262,9 @@
     },
     "forests": {
       "speciesAtRisk": "危機にある種"
+    },
+    "enso": {
+      "seePanel": "ENSO の状態と指数の推移は地球儀の横のパネルに表示されます。"
     }
   },
   "monitoring": {

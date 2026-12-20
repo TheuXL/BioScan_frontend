@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { GlassCard } from '../ui/GlassCard';
 import { DataChip } from '../ui/DataChip';
+import { EnsoPanel } from '../enso/EnsoPanel';
 import { PanelEmpty, PanelError, PanelLoading, PanelValue } from '../ui/PanelState';
 import type { AppDomain } from '../../layers/types';
 import type { RespostaCamadaGloboV1 } from '../../api/types/globe';
@@ -290,6 +291,14 @@ export function DomainPanel({ domain }: DomainPanelProps) {
   const hasActive = useHasActiveDomainLayers(domain);
   const wrapper =
     'relative z-20 flex-1 flex flex-col items-end p-4 md:p-8 gap-4 pt-8 pointer-events-none w-full max-w-sm ml-auto';
+
+  if (domain === 'enso') {
+    return (
+      <div className={`${wrapper} max-h-[calc(100dvh-7rem)] overflow-y-auto pointer-events-auto`}>
+        <EnsoPanel />
+      </div>
+    );
+  }
 
   if (!hasActive) {
     return (

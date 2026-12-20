@@ -40,6 +40,11 @@
       "short": "Forests",
       "label": "Forests",
       "analysis": "Forests and wildlife"
+    },
+    "enso": {
+      "short": "El Niño",
+      "label": "El Niño & La Niña",
+      "analysis": "El Niño and La Niña"
     }
   },
   "sidebar": {
@@ -183,6 +188,49 @@
       "speciesAtRisk": "Species at risk"
     }
   },
+  "enso": {
+    "title": "El Niño / La Niña (ENSO)",
+    "subtitle": "Equatorial Pacific · official NOAA indices",
+    "phase": {
+      "el_nino": "El Niño",
+      "neutral": "Neutral",
+      "la_nina": "La Niña"
+    },
+    "intensity": {
+      "weak": "weak",
+      "moderate": "moderate",
+      "strong": "strong",
+      "very_strong": "very strong"
+    },
+    "intensityLabel": "Intensity: {{intensity}}",
+    "established": "Episode established since {{start}} · consecutive seasons: {{seasons}}",
+    "emerging": "{{phase}} conditions since {{start}}, no established episode yet",
+    "neutralHint": "The equatorial Pacific is in the neutral range, between −0.5 °C and +0.5 °C.",
+    "peak": "Episode peak: {{value}} ({{period}})",
+    "indices": {
+      "roni": "RONI (official)",
+      "oni": "ONI",
+      "nino34_weekly": "Niño 3.4 weekly"
+    },
+    "trend": {
+      "rising": "Rising",
+      "falling": "Falling",
+      "stable": "Stable"
+    },
+    "roniNote": "RONI is NOAA's official index. It removes the warming of the whole tropics, so it reads lower than ONI.",
+    "source": "Source: {{source}} · updated {{time}}",
+    "chart": {
+      "title": "Index history",
+      "range": {
+        "10": "10 years",
+        "30": "30 years",
+        "all": "Full series"
+      },
+      "ariaLabel": "{{index}} series chart",
+      "latest": "Latest value: {{value}} ({{period}})",
+      "thresholds": "Dashed lines: the ±0.5 °C threshold separating El Niño (above) from La Niña (below)."
+    }
+  },
   "analysis": {
     "fire": {
       "hotspots": "Hotspots",
@@ -214,6 +262,9 @@
     },
     "forests": {
       "speciesAtRisk": "Species at risk"
+    },
+    "enso": {
+      "seePanel": "ENSO status and index history are shown in the panel next to the globe."
     }
   },
   "monitoring": {

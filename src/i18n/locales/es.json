@@ -40,6 +40,11 @@
       "short": "Bosques",
       "label": "Bosques",
       "analysis": "Bosques y vida"
+    },
+    "enso": {
+      "short": "El Niño",
+      "label": "El Niño y La Niña",
+      "analysis": "El Niño y La Niña"
     }
   },
   "sidebar": {
@@ -183,6 +188,49 @@
       "speciesAtRisk": "Especies en riesgo"
     }
   },
+  "enso": {
+    "title": "El Niño / La Niña (ENSO)",
+    "subtitle": "Pacífico ecuatorial · índices oficiales de la NOAA",
+    "phase": {
+      "el_nino": "El Niño",
+      "neutral": "Neutral",
+      "la_nina": "La Niña"
+    },
+    "intensity": {
+      "weak": "débil",
+      "moderate": "moderada",
+      "strong": "fuerte",
+      "very_strong": "muy fuerte"
+    },
+    "intensityLabel": "Intensidad: {{intensity}}",
+    "established": "Episodio establecido desde {{start}} · trimestres consecutivos: {{seasons}}",
+    "emerging": "Condiciones de {{phase}} desde {{start}}, aún sin episodio establecido",
+    "neutralHint": "El Pacífico ecuatorial está en el rango neutral, entre −0,5 °C y +0,5 °C.",
+    "peak": "Pico del episodio: {{value}} ({{period}})",
+    "indices": {
+      "roni": "RONI (oficial)",
+      "oni": "ONI",
+      "nino34_weekly": "Niño 3.4 semanal"
+    },
+    "trend": {
+      "rising": "En aumento",
+      "falling": "En descenso",
+      "stable": "Estable"
+    },
+    "roniNote": "El RONI es el índice oficial de la NOAA. Descuenta el calentamiento de todo el trópico, por eso queda por debajo del ONI.",
+    "source": "Fuente: {{source}} · actualizado {{time}}",
+    "chart": {
+      "title": "Historial de los índices",
+      "range": {
+        "10": "10 años",
+        "30": "30 años",
+        "all": "Serie completa"
+      },
+      "ariaLabel": "Gráfico de la serie {{index}}",
+      "latest": "Último valor: {{value}} ({{period}})",
+      "thresholds": "Líneas discontinuas: umbral de ±0,5 °C que separa El Niño (arriba) de La Niña (abajo)."
+    }
+  },
   "analysis": {
     "fire": {
       "hotspots": "Focos de calor",
@@ -214,6 +262,9 @@
     },
     "forests": {
       "speciesAtRisk": "Especies en riesgo"
+    },
+    "enso": {
+      "seePanel": "El estado del ENSO y el historial de los índices aparecen en el panel junto al globo."
     }
   },
   "monitoring": {
