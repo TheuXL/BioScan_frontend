@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Flame, Thermometer, Trash2 } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { GlassCard } from '../ui/GlassCard';
@@ -10,6 +11,7 @@ import { fetchOpenAqParameters } from '../../api/endpoints/openaq';
 import { getLayerById } from '../../layers/registry';
 import { topDebrisRegions } from '../../lib/panelData';
 import { formatLayerCount } from '../../lib/format';
+import { computeFireInsights, formatFrp } from '../../layers/incendio-nasa/fireInsights';
 import {
   useHasActiveDomainLayers,
   useIsLayerActive,
@@ -34,6 +36,7 @@ function FirePanel() {
   const eventsActive = useIsLayerActive('eventos-naturais');
   const fireCounts = useLayerCount('incendio-nasa');
   const sismosCounts = useLayerCount('sismos');
+  const queryClient = useQueryClient();
 
   const events = useQuery({
     queryKey: ['panel', 'events', 'open'],
@@ -42,23 +45,71 @@ function FirePanel() {
     staleTime: 120_000,
   });
 
+  const fireInsights = useMemo(() => {
+    if (!fireActive || !fireCounts?.count) return null;
+    const fireCached = queryClient.getQueriesData<RespostaCamadaGloboV1>({
+      queryKey: ['layer', 'incendio-nasa'],
+    });
+    const firePontos = fireCached.flatMap(([, data]) => data?.pontos ?? []);
+    if (firePontos.length === 0) return null;
+    return computeFireInsights(firePontos);
+  }, [fireActive, fireCounts?.count, queryClient]);
+
   return (
     <GlassCard active className="w-full pointer-events-auto">
       <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-2">
         <h3 className="text-lg font-medium">Panorama</h3>
-        {fireActive && fireCounts?.count != null && (
-          <span className="font-label text-outline uppercase">{fireCounts.count} focos</span>
-        )}
+        <Flame className="w-5 h-5 text-error-container opacity-80" />
       </div>
       <div className="flex flex-col gap-4">
         {fireActive && fireCounts && (
-          <div className="flex justify-between items-end">
+          <div className="space-y-3">
             <PanelValue
-              label="Focos de calor"
+              label="Focos nesta vista"
               value={fireCounts.count}
-              sub={formatLayerCount(fireCounts.count)}
+              decimals={0}
+              sub={
+                fireCounts.totalMatching != null && fireCounts.totalMatching > fireCounts.count
+                  ? `de ${fireCounts.totalMatching.toLocaleString('pt-BR')} no período`
+                  : 'Detectados por satélite (NASA FIRMS)'
+              }
             />
-            <Flame className="w-6 h-6 text-error-container opacity-80" />
+            {fireInsights && (
+              <div className="grid grid-cols-2 gap-2">
+                {fireInsights.maxFrp != null && (
+                  <div className="glass-panel rounded-lg p-2">
+                    <p className="font-label text-outline uppercase text-[10px]">FRP máximo</p>
+                    <p className="text-sm font-semibold text-on-surface">
+                      {formatFrp(fireInsights.maxFrp)}
+                    </p>
+                  </div>
+                )}
+                {fireInsights.highConfidencePct != null && (
+                  <div className="glass-panel rounded-lg p-2">
+                    <p className="font-label text-outline uppercase text-[10px]">Confiança alta</p>
+                    <p className="text-sm font-semibold text-on-surface">
+                      {fireInsights.highConfidencePct}%
+                    </p>
+                  </div>
+                )}
+                {fireInsights.avgFrp != null && (
+                  <div className="glass-panel rounded-lg p-2">
+                    <p className="font-label text-outline uppercase text-[10px]">FRP médio</p>
+                    <p className="text-sm font-semibold text-on-surface">
+                      {formatFrp(fireInsights.avgFrp)}
+                    </p>
+                  </div>
+                )}
+                {fireInsights.topRegionLabel && (
+                  <div className="glass-panel rounded-lg p-2 col-span-2">
+                    <p className="font-label text-outline uppercase text-[10px]">Região mais ativa</p>
+                    <p className="text-sm font-semibold text-on-surface">
+                      {fireInsights.topRegionLabel}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -66,7 +117,8 @@ function FirePanel() {
           <PanelValue
             label="Sismos recentes"
             value={sismosCounts.count}
-            sub={formatLayerCount(sismosCounts.count)}
+            decimals={0}
+            sub="Cor e tamanho = magnitude"
           />
         )}
 
@@ -119,13 +171,13 @@ function OceanPanel() {
     <GlassCard active className="w-full pointer-events-auto">
       <div className="mb-4">
         <h3 className="text-lg font-medium">Oceano & gelo</h3>
-        <p className="font-label text-on-surface-variant">Camadas activas nesta vista</p>
+        <p className="font-label text-on-surface-variant">Camadas ativas nesta vista</p>
       </div>
       <div className="space-y-4">
         {oceanActive && counts && (
           <>
             <PanelValue
-              label="Registos de detritos"
+              label="Registros de detritos"
               value={counts.count}
               sub={formatLayerCount(counts.count)}
             />

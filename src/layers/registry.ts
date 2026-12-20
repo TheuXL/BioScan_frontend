@@ -42,6 +42,7 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
     corAccent: '#FFD166',
     disponivel: true,
     supportsViewportFilter: true,
+    reportId: 'sismo',
     fetchFn: (q) => fetchSismos(Number(q?.limit ?? GLOBE_DEFAULT_LIMIT), q),
   },
   {
@@ -52,9 +53,10 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
     mode: 'pontoGloboV1',
     endpoint: '/api/fire/nasa',
     defaultQuery: {},
-    corAccent: '#FF4444',
+    corAccent: '#FF6B2C',
     disponivel: true,
     supportsTimeFilter: true,
+    reportId: 'incendio',
     fetchFn: (q) => fetchFireLayer(q),
   },
   {
@@ -65,7 +67,7 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
     mode: 'pontoGloboV1',
     endpoint: '/api/events',
     defaultQuery: { limit: GLOBE_DEFAULT_LIMIT, status: 'open' },
-    corAccent: '#FF8C42',
+    corAccent: '#F97316',
     disponivel: true,
     fetchFn: (q) => fetchEonetLayer(q),
   },
@@ -79,6 +81,7 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
     defaultQuery: {},
     corAccent: '#43D8F2',
     disponivel: true,
+    reportId: 'lixo_marinho',
     fetchFn: (q) => fetchOceanLayer(q),
   },
   {
@@ -92,6 +95,7 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
     corAccent: '#B8ECFF',
     disponivel: true,
     supportsViewportFilter: true,
+    reportId: 'geleira',
     fetchFn: (q) => fetchGeleiras(Number(q?.limit ?? GLOBE_DEFAULT_LIMIT), q),
   },
   {
@@ -119,6 +123,7 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
     disponivel: true,
     requiresMongo: true,
     supportsViewportFilter: true,
+    reportId: 'ameacada_gbif',
     fetchFn: (q) => fetchEspeciesAmeacadas(Number(q?.limit ?? GLOBE_DEFAULT_LIMIT), q),
   },
 ];

@@ -6,16 +6,9 @@ import { useAppStore } from '../store/useAppStore';
 import { useGlobeContext } from '../globe/GlobeContext';
 import { renderLayerPoints, removeLayer } from '../globe/layerRenderer';
 import { humanApiError } from '../api/client';
-import {
-  buildApiBboxQuery,
-  buildGlimsBboxQuery,
-  buildUsgsBboxQuery,
-  GLOBE_DEFAULT_LIMIT,
-  isWorldView,
-  maxRenderedForZoom,
-  selectPointsForViewport,
-} from '../lib/globeLimits';
+import { selectPointsForViewport } from '../lib/globeLimits';
 import { useVisibleBbox } from './useVisibleBbox';
+import { useLayerQueryParams } from './useLayerQueryParams';
 
 function isViewerAlive(viewer: Viewer | null): viewer is Viewer {
   return Boolean(viewer && !viewer.isDestroyed() && viewer.scene);
@@ -26,34 +19,10 @@ function LayerQuery({ layerId }: { layerId: string }) {
   const { viewer } = useGlobeContext();
   const setLayerStatus = useAppStore((s) => s.setLayerStatus);
   const setLayerCount = useAppStore((s) => s.setLayerCount);
-  const fireDateRange = useAppStore((s) => s.fireDateRange);
   const visibleBbox = useAppStore((s) => s.visibleBbox);
   const cameraHeight = useAppStore((s) => s.cameraHeight);
   const renderKeyRef = useRef('');
-
-  const usesApiBbox = Boolean(layer?.supportsViewportFilter);
-  const world = isWorldView(visibleBbox, cameraHeight);
-  const renderLimit = maxRenderedForZoom(cameraHeight);
-
-  const apiBboxQuery = useMemo(() => {
-    if (!usesApiBbox || !visibleBbox || world) return undefined;
-    if (layerId === 'sismos') return buildUsgsBboxQuery(visibleBbox);
-    if (layerId === 'geleiras-glims') return buildGlimsBboxQuery(visibleBbox);
-    return buildApiBboxQuery(visibleBbox);
-  }, [usesApiBbox, visibleBbox, world, layerId]);
-
-  const queryParams = {
-    ...layer?.defaultQuery,
-    ...(usesApiBbox
-      ? {
-          limit: world ? GLOBE_DEFAULT_LIMIT : Math.max(renderLimit, GLOBE_DEFAULT_LIMIT),
-          ...apiBboxQuery,
-        }
-      : {}),
-    ...(layerId === 'incendio-nasa' && fireDateRange
-      ? { startDate: fireDateRange.startDate, endDate: fireDateRange.endDate }
-      : {}),
-  };
+  const { queryParams, usesApiBbox, apiBboxQuery } = useLayerQueryParams(layerId);
 
   const query = useQuery({
     queryKey: ['layer', layerId, queryParams],
