@@ -7,10 +7,11 @@ import {
   TreePine,
   Flame,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { LayerToggle } from '../layers/LayerToggle';
 import { AnalysisTab } from './AnalysisTab';
 import { MonitoringTab } from './MonitoringTab';
-import { getLayersByDomain, getDomainLabel } from '../../layers/registry';
+import { getLayersByDomain } from '../../layers/registry';
 import type { AppDomain, SidebarTab } from '../../layers/types';
 
 const TAB_ICONS = {
@@ -26,12 +27,6 @@ const DOMAIN_ICONS: Record<AppDomain, typeof Flame> = {
   forests: TreePine,
 };
 
-const TAB_LABELS: Record<SidebarTab, string> = {
-  layers: 'Camadas',
-  analysis: 'Análise',
-  monitoring: 'Monitoramento',
-};
-
 interface LayerSidebarProps {
   domain: AppDomain;
   activeTab: SidebarTab;
@@ -40,6 +35,7 @@ interface LayerSidebarProps {
 }
 
 export function LayerSidebar({ domain, activeTab, onTabChange, mobile = false }: LayerSidebarProps) {
+  const { t } = useTranslation();
   const layers = getLayersByDomain(domain);
   const DomainIcon = DOMAIN_ICONS[domain];
 
@@ -54,9 +50,9 @@ export function LayerSidebar({ domain, activeTab, onTabChange, mobile = false }:
           <DomainIcon className="w-5 h-5 text-secondary-container" />
         </div>
         <div>
-          <h2 className="text-lg font-medium text-on-surface">Camadas ambientais</h2>
+          <h2 className="text-lg font-medium text-on-surface">{t('sidebar.title')}</h2>
           <p className="font-label text-on-surface-variant">
-            {getDomainLabel(domain)} · Monitoramento global
+            {t('sidebar.subtitle', { domain: t(`domains.${domain}.label`) })}
           </p>
         </div>
       </div>
@@ -76,7 +72,7 @@ export function LayerSidebar({ domain, activeTab, onTabChange, mobile = false }:
               }`}
             >
               <Icon className="w-4 h-4" />
-              {TAB_LABELS[tab]}
+              {t(`sidebar.tabs.${tab}`)}
             </button>
           );
         })}
@@ -86,7 +82,7 @@ export function LayerSidebar({ domain, activeTab, onTabChange, mobile = false }:
         <div className="flex-1 overflow-y-auto flex flex-col gap-2 min-h-0">
           {layers.length === 0 ? (
             <p className="text-sm text-on-surface-variant px-2">
-              Nenhuma camada de globo neste domínio. Consulte os painéis laterais.
+              {t('sidebar.noLayers')}
             </p>
           ) : (
             layers.map((layer) => <LayerToggle key={layer.id} layer={layer} />)

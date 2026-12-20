@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FileDown, Loader2, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/Button';
-import { REPORT_LANGUAGE_OPTIONS } from '../../lib/reportLanguages';
-import type { ReportLanguage } from '../../layers/types';
+import { LANGUAGE_OPTIONS, type AppLanguage } from '../../i18n/languages';
+import { formatCompact } from '../../lib/format';
 
 interface ReportLanguageModalProps {
   layerName: string;
-  initialLanguage: ReportLanguage;
+  initialLanguage: AppLanguage;
   isDownloading: boolean;
   error: string | null;
-  onConfirm: (language: ReportLanguage) => void;
+  onConfirm: (language: AppLanguage) => void;
   onClose: () => void;
 }
 
@@ -22,7 +23,8 @@ export function ReportLanguageModal({
   onConfirm,
   onClose,
 }: ReportLanguageModalProps) {
-  const [language, setLanguage] = useState<ReportLanguage>(initialLanguage);
+  const { t } = useTranslation();
+  const [language, setLanguage] = useState<AppLanguage>(initialLanguage);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -47,10 +49,10 @@ export function ReportLanguageModal({
         <div className="flex items-start justify-between gap-4 p-5 pb-3">
           <div>
             <h2 id="report-language-title" className="text-lg font-medium text-on-surface">
-              Baixar relatório PDF
+              {t('report.download')}
             </h2>
             <p className="text-xs text-on-surface-variant mt-1">
-              {layerName} · Escolha o idioma em que o relatório será gerado.
+              {t('report.subtitle', { layer: layerName })}
             </p>
           </div>
           <button
@@ -58,7 +60,7 @@ export function ReportLanguageModal({
             onClick={onClose}
             disabled={isDownloading}
             className="text-outline hover:text-secondary-container p-1 disabled:opacity-50"
-            aria-label="Fechar"
+            aria-label={t('common.close')}
           >
             <X className="w-4 h-4" />
           </button>
@@ -66,10 +68,10 @@ export function ReportLanguageModal({
 
         <div
           role="radiogroup"
-          aria-label="Idioma do relatório"
+          aria-label={t('report.languageGroup')}
           className="grid grid-cols-1 sm:grid-cols-2 gap-2 px-5 overflow-y-auto"
         >
-          {REPORT_LANGUAGE_OPTIONS.map((option) => {
+          {LANGUAGE_OPTIONS.map((option) => {
             const selected = option.code === language;
             return (
               <button
@@ -79,19 +81,28 @@ export function ReportLanguageModal({
                 aria-checked={selected}
                 disabled={isDownloading}
                 onClick={() => setLanguage(option.code)}
-                className={`rounded-lg border px-3 py-2 text-left transition-colors ${
+                className={`rounded-lg border px-3 py-2 text-start transition-colors ${
                   selected
                     ? 'border-secondary-container bg-secondary-container/10'
                     : 'border-outline-variant hover:border-secondary-container/50'
                 }`}
               >
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm font-medium text-on-surface">{option.name}</span>
-                  <span className="text-sm text-secondary-container" lang={option.code}>
+                  <span className="text-sm font-medium text-on-surface">
+                    {t(`languages.names.${option.code}`)}
+                  </span>
+                  <span
+                    className="text-sm text-secondary-container"
+                    lang={option.locale}
+                    dir={option.dir}
+                  >
                     {option.nativeName}
                   </span>
                 </span>
-                <span className="block font-label text-outline mt-0.5">{option.speakers}</span>
+                <span className="block font-label text-outline mt-0.5">
+                  {t('languages.speakers', { value: formatCompact(option.speakers) })}
+                  {option.mostNative && ` (${t('languages.mostNative')})`}
+                </span>
               </button>
             );
           })}
@@ -101,7 +112,7 @@ export function ReportLanguageModal({
           {error && <p className="text-xs text-error">{error}</p>}
           <div className="flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={isDownloading}>
-              Cancelar
+              {t('report.cancel')}
             </Button>
             <Button type="button" onClick={() => onConfirm(language)} disabled={isDownloading}>
               {isDownloading ? (
@@ -109,7 +120,7 @@ export function ReportLanguageModal({
               ) : (
                 <FileDown className="w-4 h-4" />
               )}
-              {isDownloading ? 'Gerando PDF...' : 'Gerar PDF'}
+              {isDownloading ? t('report.generating') : t('report.generate')}
             </Button>
           </div>
         </div>

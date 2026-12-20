@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Layers, ChevronUp, ChevronDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { TopBar } from './TopBar';
 import { LayerSidebar } from './LayerSidebar';
 import { DetailPanel } from './DetailPanel';
@@ -15,6 +16,7 @@ import { fetchGlobeIndex, fetchHealth } from '../../api/endpoints/globe';
 import { LAYER_REGISTRY } from '../../layers/registry';
 
 export function AppShell() {
+  const { t } = useTranslation();
   const activeDomain = useAppStore((s) => s.activeDomain);
   const setDomain = useAppStore((s) => s.setDomain);
   const sidebarTab = useAppStore((s) => s.ui.sidebarTab);
@@ -87,7 +89,7 @@ export function AppShell() {
               aria-controls="mobile-layers-sheet"
             >
               <Layers className="w-4 h-4 text-secondary-container" />
-              Camadas
+              {t('sidebar.showLayers')}
               <ChevronUp className="w-4 h-4 text-outline" />
             </button>
           </div>
@@ -105,7 +107,7 @@ export function AppShell() {
               aria-expanded
               aria-controls="mobile-layers-sheet"
             >
-              Recolher
+              {t('sidebar.collapse')}
               <ChevronDown className="w-3.5 h-3.5" />
             </button>
             <LayerSidebar

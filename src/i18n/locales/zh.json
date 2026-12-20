@@ -1,0 +1,361 @@
+{
+  "app": {
+    "footer": "BioScan · 全球环境监测",
+    "globeLabel": "交互式地球仪"
+  },
+  "common": {
+    "loading": "加载中…",
+    "close": "关闭",
+    "event": "事件",
+    "pollutant": "污染物",
+    "onMap": "地图上",
+    "noOccurrences": "此图层暂无记录。",
+    "ofTotal": "共 {{total}} 个",
+    "selectLayer": "启用一个图层以查看地图数据分析。"
+  },
+  "topBar": {
+    "searchPlaceholder": "纬度 经度（例：-23.55 -46.63）",
+    "searchLabel": "搜索坐标",
+    "searchError": "格式：纬度 经度（例：-23.55 -46.63）",
+    "refresh": "刷新数据",
+    "language": "网站语言"
+  },
+  "domains": {
+    "fire": {
+      "short": "火灾",
+      "label": "火灾与地震",
+      "analysis": "火灾、热点与地震"
+    },
+    "ocean": {
+      "short": "海洋",
+      "label": "海洋与冰川",
+      "analysis": "海洋与冰川"
+    },
+    "climate": {
+      "short": "气候",
+      "label": "气候",
+      "analysis": "气候与空气"
+    },
+    "forests": {
+      "short": "森林",
+      "label": "森林",
+      "analysis": "森林与生物"
+    }
+  },
+  "sidebar": {
+    "title": "环境图层",
+    "subtitle": "{{domain}} · 全球监测",
+    "tabs": {
+      "layers": "图层",
+      "analysis": "分析",
+      "monitoring": "监测"
+    },
+    "noLayers": "此领域没有地球仪图层。请查看侧边面板。",
+    "showLayers": "图层",
+    "collapse": "收起"
+  },
+  "layers": {
+    "count": {
+      "showing": "显示 {{count}} / {{total}}",
+      "onMap": "地图上 {{count}} 个"
+    },
+    "unavailable": "不可用",
+    "retry": "重试",
+    "emptyRegion": "此区域无数据",
+    "sismos": {
+      "name": "地震",
+      "description": "近期地震事件（USGS）",
+      "point": "每个点 = 1 次地震（大小和颜色 = 震级）",
+      "unit": "次地震",
+      "cluster": "气泡聚合地震；单点颜色 = 震级",
+      "zoomHint": "放大以查看单次地震"
+    },
+    "incendio-nasa": {
+      "name": "NASA 火灾",
+      "description": "近实时 FIRMS 热点",
+      "point": "火点 = 1 个热点（NASA FIRMS）。亮度/颜色 = 强度（FRP）。",
+      "unit": "个热点",
+      "cluster": "光斑 = 热点群；颜色 = 群组平均 FRP",
+      "zoomHint": "放大以查看单个火点"
+    },
+    "eventos-naturais": {
+      "name": "自然事件",
+      "description": "风暴、火山、火灾 — NASA EONET",
+      "point": "每个点 = 1 个 NASA EONET 自然事件（风暴、火山、火灾…）",
+      "unit": "个事件",
+      "cluster": "气泡越大 = 聚合的事件越多",
+      "zoomHint": "放大以查看单个事件"
+    },
+    "lixo-marinho-epa": {
+      "name": "EPA 海洋垃圾",
+      "description": "EPA 记录的海洋垃圾",
+      "point": "每个点 = 1 条海洋垃圾记录（观测或回收的物品）",
+      "unit": "条记录",
+      "cluster": "气泡越大 = 该区域聚合的记录越多",
+      "zoomHint": "放大以逐条查看记录"
+    },
+    "geleiras-glims": {
+      "name": "GLIMS 冰川",
+      "description": "冰川轮廓与编目（GLIMS）",
+      "point": "每个点 = 1 座已编目冰川（GLIMS）",
+      "unit": "座冰川",
+      "cluster": "气泡越大 = 聚合的冰川越多",
+      "zoomHint": "在冰川区域放大以加载更多轮廓"
+    },
+    "estacoes-openaq": {
+      "name": "空气监测站（OpenAQ）",
+      "description": "带坐标的空气质量监测站",
+      "point": "每个点 = 1 个空气质量监测站（OpenAQ）",
+      "unit": "个站点",
+      "cluster": "气泡越大 = 聚合的站点越多",
+      "zoomHint": "放大以查看每个站点"
+    },
+    "especies-ameacadas": {
+      "name": "受威胁物种",
+      "description": "按 IUCN 类别划分的 GBIF 记录",
+      "point": "每个点 = 1 条受威胁物种记录（GBIF / IUCN）",
+      "unit": "条记录",
+      "cluster": "气泡聚合记录；颜色 = IUCN 类别",
+      "zoomHint": "放大以查看每条记录"
+    }
+  },
+  "legend": {
+    "density": "密度",
+    "intensity": "强度",
+    "size": {
+      "few": "少量",
+      "dozens": "数十",
+      "hundreds": "数百+",
+      "many": "大量"
+    },
+    "fire": {
+      "low": "FRP 低（< 5）",
+      "moderate": "FRP 中（5–20）",
+      "high": "FRP 高（20–50）",
+      "intense": "FRP 极高（≥ 50）"
+    },
+    "quake": {
+      "low": "M < 4.5",
+      "mid": "M 4.5–6",
+      "high": "M ≥ 6"
+    },
+    "species": {
+      "cr": "CR — 极危",
+      "en": "EN — 濒危",
+      "vu": "VU — 易危",
+      "other": "其他类别"
+    }
+  },
+  "panels": {
+    "selectLayer": "在侧边栏启用一个图层以查看地图指标。",
+    "fire": {
+      "title": "概览",
+      "hotspotsInView": "当前视图热点",
+      "ofPeriod": "期间共 {{total}} 个",
+      "detectedBySatellite": "卫星探测（NASA FIRMS）",
+      "maxFrp": "最大 FRP",
+      "highConfidence": "高置信度",
+      "avgFrp": "平均 FRP",
+      "topRegion": "最活跃区域",
+      "recentQuakes": "近期地震",
+      "quakeLegend": "颜色和大小 = 震级",
+      "loadingEvents": "正在加载事件…",
+      "activeEvents": "活跃自然事件",
+      "noEvents": "目前没有活跃的自然事件。"
+    },
+    "ocean": {
+      "title": "海洋与冰川",
+      "subtitle": "当前视图中的活动图层",
+      "debrisRecords": "垃圾记录",
+      "topRegions": "记录最多的区域",
+      "noDebris": "当前视图中没有垃圾记录。",
+      "glaciersInView": "视图中的冰川",
+      "zoomGlaciers": "在冰川区域放大以查看 GLIMS 轮廓。"
+    },
+    "climate": {
+      "title": "空气质量",
+      "stations": "地图上的站点",
+      "pollutants": "监测的污染物",
+      "pollutantsSub": "监测网络测量的污染类型"
+    },
+    "forests": {
+      "title": "生物多样性",
+      "speciesAtRisk": "濒危物种"
+    }
+  },
+  "analysis": {
+    "fire": {
+      "hotspots": "热点",
+      "quakes": "地震",
+      "analyzingQuakes": "正在分析地震…",
+      "seismicActivity": "地震活动",
+      "last24h": "过去 24 小时",
+      "globalEvents": "全球记录的事件",
+      "analyzingEvents": "正在分析事件…",
+      "activeEvents": "活跃自然事件"
+    },
+    "ocean": {
+      "debris": "海洋垃圾",
+      "records": "记录",
+      "pointsOnMap": "地图上 {{count}} 个点",
+      "topRegions": "记录最多的区域",
+      "glaciers": "GLIMS 冰川",
+      "inView": "视图中",
+      "glaciersSub": "可见区域内的轮廓 — 放大以加载更多",
+      "noRecords": "此图层暂无记录。",
+      "zoomGlaciers": "在冰川区域放大。"
+    },
+    "climate": {
+      "analyzing": "分析中…",
+      "stations": "空气监测站",
+      "pollutants": "污染物",
+      "monitoredTypes": "监测类型",
+      "globalNetwork": "由全球网络测量"
+    },
+    "forests": {
+      "speciesAtRisk": "濒危物种"
+    }
+  },
+  "monitoring": {
+    "selectLayer": "启用一个图层以查看更新。",
+    "title": "活动数据更新",
+    "fires": "火灾",
+    "updating": "更新中…",
+    "brazilFires": "巴西热点（24 小时）",
+    "species": "受威胁物种",
+    "noInfo": "暂无更新信息。"
+  },
+  "timeSlider": {
+    "title_other": "时间筛选 · NASA 火灾 · 最近 {{count}} 天",
+    "range_other": "{{count}} 天 · 截至 {{date}}",
+    "days_other": "{{count}} 天",
+    "ariaLabel": "火灾历史天数"
+  },
+  "detail": {
+    "title": "点位详情",
+    "close": "关闭详情",
+    "localWeather": "本地天气",
+    "learnMore": "了解更多"
+  },
+  "points": {
+    "types": {
+      "lixo_marinho": "海洋垃圾",
+      "ameacada_gbif": "受威胁物种",
+      "evento_natural": "自然事件",
+      "estacao_ar": "空气监测站",
+      "incendio": "热点",
+      "sismo": "地震",
+      "geleira": "冰川"
+    },
+    "summary": {
+      "sismo": "M{{magnitude}} 级地震。这些数据有助于了解该地区的地震活动。",
+      "sismoDepth": "M{{magnitude}} 级地震，震源深度 {{depth}} km。这些数据有助于了解该地区的地震活动。",
+      "incendio": "卫星探测到的热点。可能表示野火或烧荒 — 需关注其与森林和社区的距离。",
+      "lixo_marinho": "每个点是一条单独的海洋垃圾记录（观测或回收的物品），而非以吨计的数量。地图上可见的数字表示聚合的记录数 — 放大即可逐条查看。",
+      "ameacada_gbif": "受威胁物种（{{category}}）。该地区的生物多样性需要关注和保护。",
+      "evento_natural": "NASA EONET 在此坐标记录的活跃自然事件。",
+      "estacao_ar": "空气质量监测站。测量的污染物取决于安装的传感器。",
+      "geleira": "GLIMS 编目中的冰川。放大可在可见区域显示更多轮廓。",
+      "default": "在此坐标记录的环境事件。"
+    },
+    "debrisObserved": "观测到的垃圾",
+    "glacier": "冰川"
+  },
+  "details": {
+    "sismo": {
+      "depth": "深度",
+      "tsunami": "已报告海啸预警",
+      "viewUsgs": "在 USGS 查看 →"
+    },
+    "incendio": {
+      "confidence": "置信度",
+      "high": "高",
+      "nominal": "标称",
+      "low": "低"
+    },
+    "ocean": {
+      "whatIsTitle": "这个点是什么",
+      "whatIsBefore": "一条单独的海洋垃圾记录 — ",
+      "whatIsNot": "不",
+      "whatIsAfter": "代表重量（kg/吨）或体积。它表示在 EPA 考察中观测或回收的一件物品。",
+      "description": "描述",
+      "category": "EPA 类别",
+      "seaState": "海况",
+      "observedAt": "观测日期",
+      "source": "来源：EPA — 海洋垃圾计划"
+    },
+    "geleira": {
+      "name": "名称",
+      "area": "面积",
+      "status": "状态",
+      "id": "GLIMS ID",
+      "sourceDate": "来源日期",
+      "source": "来源：GLIMS — 全球冰川编目"
+    },
+    "especies": {
+      "species": "物种",
+      "country": "国家"
+    }
+  },
+  "meteo": {
+    "localContext": "本地概况",
+    "tapToView": "点击查看 {{coords}} 的预报、历史和空气质量。",
+    "loadingForecast": "正在加载预报…",
+    "forecast": "本地预报",
+    "temperature": "温度",
+    "humidity": "湿度",
+    "wind": "风",
+    "noForecast": "此坐标暂无预报。",
+    "loadingHistory": "正在加载历史…",
+    "history": "近期历史",
+    "maxUnit": "°C 最高",
+    "min": "最低",
+    "loadingAir": "正在加载空气质量…",
+    "airQuality": "空气质量",
+    "closeLocation": "关闭位置",
+    "stationAir": "站点空气质量",
+    "noMeasurements": "暂无近期测量。",
+    "noReadings": "此站点暂无近期读数。"
+  },
+  "coords": {
+    "north": "北",
+    "south": "南",
+    "east": "东",
+    "west": "西"
+  },
+  "errors": {
+    "unavailable": "数据暂时不可用",
+    "upstreamOffline": "外部数据源离线",
+    "noData": "此区域无数据",
+    "badRequest": "无法获取这些数据",
+    "loadFailed": "无法加载数据",
+    "unknown": "未知错误"
+  },
+  "report": {
+    "download": "下载 PDF 报告",
+    "subtitle": "{{layer}} · 选择生成报告的语言。",
+    "languageGroup": "报告语言",
+    "cancel": "取消",
+    "generate": "生成 PDF",
+    "generating": "正在生成 PDF..."
+  },
+  "languages": {
+    "speakers": "~{{value}}",
+    "mostNative": "母语使用者最多",
+    "names": {
+      "en": "英语",
+      "zh": "普通话（中文）",
+      "hi": "印地语",
+      "es": "西班牙语",
+      "fr": "法语",
+      "ar": "现代标准阿拉伯语",
+      "bn": "孟加拉语",
+      "pt": "葡萄牙语",
+      "ru": "俄语",
+      "ur": "乌尔都语",
+      "id": "印度尼西亚语",
+      "de": "德语",
+      "ja": "日语"
+    }
+  }
+}

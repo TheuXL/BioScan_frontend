@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { fetchFiresSyncStatus, fetchFiresByCountry } from '../../api/endpoints/fire';
 import { fetchExtinctionSyncStatus } from '../../api/endpoints/globe';
 import { PanelEmpty, PanelLoading } from '../ui/PanelState';
@@ -22,6 +23,7 @@ function readFireCountryCount(data: Record<string, unknown>): number | null {
 }
 
 export function MonitoringTab() {
+  const { t } = useTranslation();
   const fireActive = useIsLayerActive('incendio-nasa');
   const speciesActive = useIsLayerActive('especies-ameacadas');
 
@@ -54,7 +56,7 @@ export function MonitoringTab() {
   if (!fireActive && !speciesActive) {
     return (
       <div className="px-2">
-        <PanelEmpty message="Ative uma camada para ver atualizações." />
+        <PanelEmpty message={t('monitoring.selectLayer')} />
       </div>
     );
   }
@@ -63,33 +65,33 @@ export function MonitoringTab() {
 
   return (
     <div className="flex flex-col gap-3 px-2 overflow-y-auto">
-      <p className="text-xs text-on-surface-variant px-1">Atualização dos dados ativos</p>
+      <p className="text-xs text-on-surface-variant px-1">{t('monitoring.title')}</p>
 
       {fireActive && fireSync.data && (
         <SyncRow
-          label="Incêndios"
+          label={t('monitoring.fires')}
           value={
             fireSync.data.lastSyncTime
               ? formatDate(fireSync.data.lastSyncTime)
               : fireSync.data.isRunning
-                ? 'Atualizando…'
+                ? t('monitoring.updating')
                 : '—'
           }
         />
       )}
 
       {fireActive && brFires != null && (
-        <SyncRow label="Focos no Brasil (24h)" value={formatInteger(brFires)} />
+        <SyncRow label={t('monitoring.brazilFires')} value={formatInteger(brFires)} />
       )}
 
       {speciesActive && extinctionSync.data?.lastSyncTime && (
         <SyncRow
-          label="Espécies ameaçadas"
+          label={t('monitoring.species')}
           value={formatDate(extinctionSync.data.lastSyncTime)}
         />
       )}
 
-      {!hasAny && <PanelEmpty message="Sem informação de atualização disponível." />}
+      {!hasAny && <PanelEmpty message={t('monitoring.noInfo')} />}
     </div>
   );
 }
