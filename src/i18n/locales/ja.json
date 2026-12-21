@@ -207,10 +207,25 @@
     "emerging": "{{start}} から{{phase}}の状態、まだイベントとして確立していません",
     "neutralHint": "赤道太平洋は中立の範囲（−0.5 °C～+0.5 °C）にあります。",
     "peak": "イベントのピーク：{{value}}（{{period}}）",
+    "agreement": "{{total}} 指数中 {{agreeing}} 指数が一致",
+    "official": {
+      "current": "CPC 公式ステータス：{{status}}",
+      "status": {
+        "not_active": "有効な警報なし",
+        "el_nino_watch": "エルニーニョ監視",
+        "el_nino_advisory": "エルニーニョ注意報",
+        "final_el_nino_advisory": "エルニーニョ最終注意報",
+        "la_nina_watch": "ラニーニャ監視",
+        "la_nina_advisory": "ラニーニャ注意報",
+        "final_la_nina_advisory": "ラニーニャ最終注意報"
+      }
+    },
     "indices": {
       "roni": "RONI（公式）",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 週次"
+      "nino34_weekly": "Niño 3.4 週次",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "上昇",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "{{index}} の系列グラフ",
       "latest": "最新値：{{value}}（{{period}}）",
-      "thresholds": "破線：±0.5 °C のしきい値。上がエルニーニョ、下がラニーニャ。"
+      "thresholds": "破線：±0.5 °C のしきい値。上がエルニーニョ、下がラニーニャ。",
+      "thresholdsInverted": "SOI は符号が逆です：−0.5 未満はエルニーニョ、+0.5 超はラニーニャに対応します。"
+    },
+    "forecast": {
+      "title": "公式予測",
+      "issued": "CPC/NOAA · {{date}} 発表",
+      "synopsis": "公式概要（英語）",
+      "probabilities": "3か月期間ごとの確率",
+      "probabilityAria": "{{period}}：ラニーニャ {{laNina}}、中立 {{neutral}}、エルニーニョ {{elNino}}",
+      "nextIssue": "次回更新：{{date}}",
+      "discussionLink": "CPC 公式ディスカッション",
+      "iriLink": "モデル予測（IRI）"
+    },
+    "episodes": {
+      "title": "過去のイベントと比較",
+      "subtitle": "現在のイベントと同じ位相で最も強いイベントの RONI ピーク",
+      "seasons": "3か月期間：{{seasons}}",
+      "current": "継続中"
     }
   },
   "analysis": {

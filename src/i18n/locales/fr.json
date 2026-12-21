@@ -207,10 +207,25 @@
     "emerging": "Conditions {{phase}} depuis {{start}}, pas encore d'épisode établi",
     "neutralHint": "Le Pacifique équatorial est dans la plage neutre, entre −0,5 °C et +0,5 °C.",
     "peak": "Pic de l'épisode : {{value}} ({{period}})",
+    "agreement": "{{agreeing}} indices sur {{total}} concordent",
+    "official": {
+      "current": "Statut officiel du CPC : {{status}}",
+      "status": {
+        "not_active": "Aucune alerte active",
+        "el_nino_watch": "Veille El Niño",
+        "el_nino_advisory": "Avis El Niño",
+        "final_el_nino_advisory": "Avis final El Niño",
+        "la_nina_watch": "Veille La Niña",
+        "la_nina_advisory": "Avis La Niña",
+        "final_la_nina_advisory": "Avis final La Niña"
+      }
+    },
     "indices": {
       "roni": "RONI (officiel)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 hebdomadaire"
+      "nino34_weekly": "Niño 3.4 hebdomadaire",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "En hausse",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "Graphique de la série {{index}}",
       "latest": "Dernière valeur : {{value}} ({{period}})",
-      "thresholds": "Lignes pointillées : seuil de ±0,5 °C séparant El Niño (au-dessus) de La Niña (en dessous)."
+      "thresholds": "Lignes pointillées : seuil de ±0,5 °C séparant El Niño (au-dessus) de La Niña (en dessous).",
+      "thresholdsInverted": "Pour le SOI, le signe est inversé : sous −0,5 il accompagne El Niño, au-dessus de +0,5 La Niña."
+    },
+    "forecast": {
+      "title": "Prévision officielle",
+      "issued": "CPC/NOAA · publiée le {{date}}",
+      "synopsis": "Résumé officiel (en anglais)",
+      "probabilities": "Probabilité par trimestre",
+      "probabilityAria": "{{period}} : La Niña {{laNina}}, Neutre {{neutral}}, El Niño {{elNino}}",
+      "nextIssue": "Prochaine mise à jour : {{date}}",
+      "discussionLink": "Discussion officielle du CPC",
+      "iriLink": "Prévisions des modèles (IRI)"
+    },
+    "episodes": {
+      "title": "Comparer aux épisodes historiques",
+      "subtitle": "Pic du RONI de l’épisode actuel et des plus forts de la même phase",
+      "seasons": "trimestres : {{seasons}}",
+      "current": "en cours"
     }
   },
   "analysis": {

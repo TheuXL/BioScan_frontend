@@ -3,13 +3,14 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { fetchEnsoIndex } from '../../api/endpoints/enso';
 import type { EnsoIndexName } from '../../api/types/enso';
-import { formatAnomaly, formatEnsoPeriod } from '../../lib/format';
+import { formatEnsoPeriod, formatEnsoValue, isCelsiusEnsoIndex } from '../../lib/format';
 import { GlassCard } from '../ui/GlassCard';
 import { PanelEmpty, PanelError, PanelLoading } from '../ui/PanelState';
 import { EnsoLineChart } from './EnsoLineChart';
 
 const ENSO_THRESHOLD = 0.5;
-const CHART_INDICES: EnsoIndexName[] = ['roni', 'oni', 'nino34_weekly'];
+const CHART_INDICES: EnsoIndexName[] = ['roni', 'oni', 'nino34_weekly', 'mei', 'soi'];
+const INVERTED_INDICES = new Set<EnsoIndexName>(['soi']);
 const RANGES = { '10': 10, '30': 30, all: null } as const;
 
 type RangeId = keyof typeof RANGES;
@@ -41,6 +42,7 @@ export function EnsoIndicesChart() {
   const [index, setIndex] = useState<EnsoIndexName>('roni');
   const [range, setRange] = useState<RangeId>('30');
   const from = rangeStart(range);
+  const inverted = INVERTED_INDICES.has(index);
 
   const series = useQuery({
     queryKey: ['enso', 'index', index, from],
@@ -73,15 +75,19 @@ export function EnsoIndicesChart() {
           <EnsoLineChart
             points={points}
             threshold={ENSO_THRESHOLD}
+            celsius={isCelsiusEnsoIndex(index)}
+            inverted={inverted}
             ariaLabel={t('enso.chart.ariaLabel', { index: t(`enso.indices.${index}`) })}
           />
           <p className="text-xs text-on-surface">
             {t('enso.chart.latest', {
-              value: formatAnomaly(latest.value),
+              value: formatEnsoValue(latest.value, index),
               period: formatEnsoPeriod(latest.date, frequency),
             })}
           </p>
-          <p className="text-[10px] text-outline">{t('enso.chart.thresholds')}</p>
+          <p className="text-[10px] text-outline">
+            {t(inverted ? 'enso.chart.thresholdsInverted' : 'enso.chart.thresholds')}
+          </p>
         </div>
       )}
     </GlassCard>

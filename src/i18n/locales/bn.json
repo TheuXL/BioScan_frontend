@@ -207,10 +207,25 @@
     "emerging": "{{start}} থেকে {{phase}} পরিস্থিতি, এখনও প্রতিষ্ঠিত ঘটনা নয়",
     "neutralHint": "নিরক্ষীয় প্রশান্ত মহাসাগর নিরপেক্ষ সীমায় আছে, −0.5 °C থেকে +0.5 °C-এর মধ্যে।",
     "peak": "ঘটনার শীর্ষ: {{value}} ({{period}})",
+    "agreement": "{{total}}টির মধ্যে {{agreeing}}টি সূচক একমত",
+    "official": {
+      "current": "CPC-র সরকারি অবস্থা: {{status}}",
+      "status": {
+        "not_active": "কোনো সক্রিয় সতর্কতা নেই",
+        "el_nino_watch": "এল নিনো পর্যবেক্ষণ",
+        "el_nino_advisory": "এল নিনো সতর্কতা",
+        "final_el_nino_advisory": "চূড়ান্ত এল নিনো সতর্কতা",
+        "la_nina_watch": "লা নিনা পর্যবেক্ষণ",
+        "la_nina_advisory": "লা নিনা সতর্কতা",
+        "final_la_nina_advisory": "চূড়ান্ত লা নিনা সতর্কতা"
+      }
+    },
     "indices": {
       "roni": "RONI (সরকারি)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 সাপ্তাহিক"
+      "nino34_weekly": "Niño 3.4 সাপ্তাহিক",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "বাড়ছে",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "{{index}} সিরিজের চার্ট",
       "latest": "সর্বশেষ মান: {{value}} ({{period}})",
-      "thresholds": "ড্যাশ রেখা: ±0.5 °C সীমা, উপরে এল নিনো ও নিচে লা নিনা।"
+      "thresholds": "ড্যাশ রেখা: ±0.5 °C সীমা, উপরে এল নিনো ও নিচে লা নিনা।",
+      "thresholdsInverted": "SOI-তে চিহ্ন উল্টো: −0.5-এর নিচে এল নিনো এবং +0.5-এর ওপরে লা নিনার সঙ্গে যুক্ত।"
+    },
+    "forecast": {
+      "title": "সরকারি পূর্বাভাস",
+      "issued": "CPC/NOAA · {{date}} তারিখে প্রকাশিত",
+      "synopsis": "সরকারি সারাংশ (ইংরেজিতে)",
+      "probabilities": "প্রতি তিন মাসের সম্ভাবনা",
+      "probabilityAria": "{{period}}: লা নিনা {{laNina}}, নিরপেক্ষ {{neutral}}, এল নিনো {{elNino}}",
+      "nextIssue": "পরবর্তী হালনাগাদ: {{date}}",
+      "discussionLink": "CPC-র সরকারি আলোচনা",
+      "iriLink": "মডেলের পূর্বাভাস (IRI)"
+    },
+    "episodes": {
+      "title": "অতীতের ঘটনার সঙ্গে তুলনা",
+      "subtitle": "বর্তমান ঘটনা ও একই পর্যায়ের সবচেয়ে শক্তিশালী ঘটনাগুলোর RONI শীর্ষ",
+      "seasons": "তিন মাসের সময়কাল: {{seasons}}",
+      "current": "চলমান"
     }
   },
   "analysis": {

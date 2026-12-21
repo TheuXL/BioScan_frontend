@@ -1,4 +1,4 @@
-import { ExternalLink, ThermometerSun } from 'lucide-react';
+import { ThermometerSun } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { fetchEnsoStatus } from '../../api/endpoints/enso';
@@ -6,6 +6,8 @@ import type { EnsoStatus } from '../../api/types/enso';
 import { formatAnomaly, formatEnsoPeriod, formatRelativeTime } from '../../lib/format';
 import { GlassCard } from '../ui/GlassCard';
 import { PanelError, PanelLoading } from '../ui/PanelState';
+import { EnsoAgreement } from './EnsoAgreement';
+import { EnsoExternalLink } from './EnsoExternalLink';
 import { EnsoIndexValue } from './EnsoIndexValue';
 import { EnsoPhaseBadge } from './EnsoPhaseBadge';
 
@@ -49,7 +51,13 @@ function EnsoStatusBody({ status }: { status: EnsoStatus }) {
           </span>
         )}
       </div>
+      {status.officialStatus && (
+        <p className="text-xs text-on-surface-variant">
+          {t('enso.official.current', { status: t(`enso.official.status.${status.officialStatus}`) })}
+        </p>
+      )}
       <EnsoSummary status={status} />
+      <EnsoAgreement agreement={status.agreement} />
       <div className="grid grid-cols-2 gap-2">
         {latest.roni && <EnsoIndexValue label={t('enso.indices.roni')} value={latest.roni} frequency="seasonal" />}
         {latest.oni && <EnsoIndexValue label={t('enso.indices.oni')} value={latest.oni} frequency="seasonal" />}
@@ -64,15 +72,10 @@ function EnsoStatusBody({ status }: { status: EnsoStatus }) {
         )}
       </div>
       <p className="text-[11px] text-outline">{t('enso.roniNote')}</p>
-      <a
+      <EnsoExternalLink
         href={status.sourceUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="flex items-center gap-1 text-[11px] text-outline hover:text-secondary transition-colors"
-      >
-        {t('enso.source', { source: status.source, time: formatRelativeTime(status.updatedAt) })}
-        <ExternalLink className="w-3 h-3" aria-hidden />
-      </a>
+        label={t('enso.source', { source: status.source, time: formatRelativeTime(status.updatedAt) })}
+      />
     </div>
   );
 }

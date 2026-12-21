@@ -4,12 +4,28 @@ export type EnsoIndexName =
   | 'nino12_weekly'
   | 'nino3_weekly'
   | 'nino34_weekly'
-  | 'nino4_weekly';
+  | 'nino4_weekly'
+  | 'mei'
+  | 'soi'
+  | 'soi_eq'
+  | 'trade_cpac'
+  | 'trade_epac'
+  | 'trade_wpac'
+  | 'olr'
+  | 'u200';
 
-export type EnsoFrequency = 'seasonal' | 'weekly';
+export type EnsoFrequency = 'seasonal' | 'bimonthly' | 'monthly' | 'weekly';
 export type EnsoPhase = 'el_nino' | 'neutral' | 'la_nina';
 export type EnsoIntensity = 'weak' | 'moderate' | 'strong' | 'very_strong';
 export type EnsoTrend = 'rising' | 'falling' | 'stable';
+export type EnsoAlertStatus =
+  | 'not_active'
+  | 'el_nino_watch'
+  | 'el_nino_advisory'
+  | 'final_el_nino_advisory'
+  | 'la_nina_watch'
+  | 'la_nina_advisory'
+  | 'final_la_nina_advisory';
 
 export interface EnsoValue {
   date: string;
@@ -19,9 +35,27 @@ export interface EnsoValue {
 }
 
 export interface EnsoEpisode {
+  phase: EnsoPhase;
   start: EnsoValue;
+  end: EnsoValue;
   seasons: number;
   peak: EnsoValue;
+  intensity: EnsoIntensity;
+  established: boolean;
+  ongoing: boolean;
+}
+
+export interface EnsoVote {
+  index: EnsoIndexName;
+  value: number;
+  phase: EnsoPhase;
+  agrees: boolean;
+}
+
+export interface EnsoAgreement {
+  agreeing: number;
+  total: number;
+  votes: EnsoVote[];
 }
 
 export interface EnsoStatus {
@@ -29,12 +63,17 @@ export interface EnsoStatus {
   intensity: EnsoIntensity | null;
   established: boolean;
   trend: EnsoTrend | null;
+  agreement: EnsoAgreement;
+  officialStatus: EnsoAlertStatus | null;
+  nextOutlookAt: string | null;
   primaryIndex: EnsoIndexName;
   episode: EnsoEpisode | null;
   latest: {
     roni: EnsoValue | null;
     oni: EnsoValue | null;
     nino34Weekly: EnsoValue | null;
+    mei: EnsoValue | null;
+    soi: EnsoValue | null;
   };
   source: string;
   sourceUrl: string;
@@ -48,4 +87,31 @@ export interface EnsoSeries {
   sourceUrl: string | null;
   count: number;
   points: EnsoValue[];
+}
+
+export interface EnsoEpisodesResponse {
+  count: number;
+  episodes: EnsoEpisode[];
+}
+
+export interface EnsoProbability {
+  season: string;
+  date: string;
+  laNina: number;
+  neutral: number;
+  elNino: number;
+}
+
+export interface EnsoForecast {
+  issuedAt: string;
+  alertStatus: string;
+  officialStatus: EnsoAlertStatus | null;
+  synopsis: string;
+  discussionText: string;
+  nextIssue: string | null;
+  probabilitiesIssuedAt: string;
+  probabilities: EnsoProbability[];
+  sources: { name: string; url: string }[];
+  iriUrl: string;
+  updatedAt: string | null;
 }

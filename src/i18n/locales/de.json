@@ -207,10 +207,25 @@
     "emerging": "{{phase}}-Bedingungen seit {{start}}, noch keine etablierte Episode",
     "neutralHint": "Der äquatoriale Pazifik liegt im neutralen Bereich, zwischen −0,5 °C und +0,5 °C.",
     "peak": "Höhepunkt der Episode: {{value}} ({{period}})",
+    "agreement": "{{agreeing}} von {{total}} Indizes stimmen überein",
+    "official": {
+      "current": "Offizieller CPC-Status: {{status}}",
+      "status": {
+        "not_active": "Keine aktive Warnung",
+        "el_nino_watch": "El-Niño-Beobachtung",
+        "el_nino_advisory": "El-Niño-Warnung",
+        "final_el_nino_advisory": "Abschließende El-Niño-Warnung",
+        "la_nina_watch": "La-Niña-Beobachtung",
+        "la_nina_advisory": "La-Niña-Warnung",
+        "final_la_nina_advisory": "Abschließende La-Niña-Warnung"
+      }
+    },
     "indices": {
       "roni": "RONI (offiziell)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 wöchentlich"
+      "nino34_weekly": "Niño 3.4 wöchentlich",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "Steigend",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "Diagramm der Reihe {{index}}",
       "latest": "Letzter Wert: {{value}} ({{period}})",
-      "thresholds": "Gestrichelte Linien: Schwelle von ±0,5 °C zwischen El Niño (darüber) und La Niña (darunter)."
+      "thresholds": "Gestrichelte Linien: Schwelle von ±0,5 °C zwischen El Niño (darüber) und La Niña (darunter).",
+      "thresholdsInverted": "Beim SOI ist das Vorzeichen umgekehrt: unter −0,5 geht er mit El Niño einher, über +0,5 mit La Niña."
+    },
+    "forecast": {
+      "title": "Offizielle Prognose",
+      "issued": "CPC/NOAA · veröffentlicht am {{date}}",
+      "synopsis": "Offizielle Zusammenfassung (Englisch)",
+      "probabilities": "Wahrscheinlichkeit je Dreimonatszeitraum",
+      "probabilityAria": "{{period}}: La Niña {{laNina}}, Neutral {{neutral}}, El Niño {{elNino}}",
+      "nextIssue": "Nächste Aktualisierung: {{date}}",
+      "discussionLink": "Offizielle CPC-Diskussion",
+      "iriLink": "Modellprognosen (IRI)"
+    },
+    "episodes": {
+      "title": "Vergleich mit früheren Episoden",
+      "subtitle": "RONI-Höchstwert der aktuellen Episode und der stärksten derselben Phase",
+      "seasons": "Dreimonatszeiträume: {{seasons}}",
+      "current": "laufend"
     }
   },
   "analysis": {

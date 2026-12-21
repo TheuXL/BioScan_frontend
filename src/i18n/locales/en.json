@@ -207,10 +207,25 @@
     "emerging": "{{phase}} conditions since {{start}}, no established episode yet",
     "neutralHint": "The equatorial Pacific is in the neutral range, between −0.5 °C and +0.5 °C.",
     "peak": "Episode peak: {{value}} ({{period}})",
+    "agreement": "{{agreeing}} of {{total}} indices agree",
+    "official": {
+      "current": "CPC official status: {{status}}",
+      "status": {
+        "not_active": "No active alert",
+        "el_nino_watch": "El Niño Watch",
+        "el_nino_advisory": "El Niño Advisory",
+        "final_el_nino_advisory": "Final El Niño Advisory",
+        "la_nina_watch": "La Niña Watch",
+        "la_nina_advisory": "La Niña Advisory",
+        "final_la_nina_advisory": "Final La Niña Advisory"
+      }
+    },
     "indices": {
       "roni": "RONI (official)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 weekly"
+      "nino34_weekly": "Niño 3.4 weekly",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "Rising",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "{{index}} series chart",
       "latest": "Latest value: {{value}} ({{period}})",
-      "thresholds": "Dashed lines: the ±0.5 °C threshold separating El Niño (above) from La Niña (below)."
+      "thresholds": "Dashed lines: the ±0.5 °C threshold separating El Niño (above) from La Niña (below).",
+      "thresholdsInverted": "The SOI sign is inverted: below −0.5 goes with El Niño and above +0.5 with La Niña."
+    },
+    "forecast": {
+      "title": "Official outlook",
+      "issued": "CPC/NOAA · issued {{date}}",
+      "synopsis": "Official synopsis",
+      "probabilities": "Probability by season",
+      "probabilityAria": "{{period}}: La Niña {{laNina}}, Neutral {{neutral}}, El Niño {{elNino}}",
+      "nextIssue": "Next update: {{date}}",
+      "discussionLink": "CPC official discussion",
+      "iriLink": "Model forecasts (IRI)"
+    },
+    "episodes": {
+      "title": "Compare with past episodes",
+      "subtitle": "RONI peak of the current episode and the strongest of the same phase",
+      "seasons": "seasons: {{seasons}}",
+      "current": "ongoing"
     }
   },
   "analysis": {
