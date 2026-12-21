@@ -207,10 +207,25 @@
     "emerging": "ظروف {{phase}} منذ {{start}}، ولم يُثبت الحدث بعد",
     "neutralHint": "المحيط الهادئ الاستوائي في النطاق المحايد، بين −0.5 °C و+0.5 °C.",
     "peak": "ذروة الحدث: {{value}} ({{period}})",
+    "agreement": "{{agreeing}} من {{total}} مؤشرات متفقة",
+    "official": {
+      "current": "الحالة الرسمية لـ CPC: {{status}}",
+      "status": {
+        "not_active": "لا يوجد تنبيه نشط",
+        "el_nino_watch": "مراقبة إل نينيو",
+        "el_nino_advisory": "تنبيه إل نينيو",
+        "final_el_nino_advisory": "تنبيه إل نينيو النهائي",
+        "la_nina_watch": "مراقبة لا نينيا",
+        "la_nina_advisory": "تنبيه لا نينيا",
+        "final_la_nina_advisory": "تنبيه لا نينيا النهائي"
+      }
+    },
     "indices": {
       "roni": "RONI (رسمي)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 أسبوعي"
+      "nino34_weekly": "Niño 3.4 أسبوعي",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "في ارتفاع",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "مخطط سلسلة {{index}}",
       "latest": "آخر قيمة: {{value}} ({{period}})",
-      "thresholds": "الخطوط المتقطعة: عتبة ±0.5 °C التي تفصل إل نينيو (أعلى) عن لا نينيا (أسفل)."
+      "thresholds": "الخطوط المتقطعة: عتبة ±0.5 °C التي تفصل إل نينيو (أعلى) عن لا نينيا (أسفل).",
+      "thresholdsInverted": "إشارة SOI معكوسة: ما دون −0.5 يرافق إل نينيو وما فوق +0.5 يرافق لا نينيا."
+    },
+    "forecast": {
+      "title": "التوقعات الرسمية",
+      "issued": "CPC/NOAA · صدرت في {{date}}",
+      "synopsis": "الملخص الرسمي (بالإنجليزية)",
+      "probabilities": "الاحتمال لكل فترة ثلاثة أشهر",
+      "probabilityAria": "{{period}}: لا نينيا {{laNina}}، محايد {{neutral}}، إل نينيو {{elNino}}",
+      "nextIssue": "التحديث التالي: {{date}}",
+      "discussionLink": "النقاش الرسمي لـ CPC",
+      "iriLink": "توقعات النماذج (IRI)"
+    },
+    "episodes": {
+      "title": "مقارنة بالأحداث التاريخية",
+      "subtitle": "ذروة RONI في الحدث الحالي وأقوى أحداث المرحلة نفسها",
+      "seasons": "فترات ثلاثة أشهر: {{seasons}}",
+      "current": "جارٍ"
     }
   },
   "analysis": {

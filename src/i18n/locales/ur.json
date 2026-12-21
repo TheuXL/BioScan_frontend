@@ -207,10 +207,25 @@
     "emerging": "{{start}} سے {{phase}} کی صورتحال، ابھی واقعہ قائم نہیں ہوا",
     "neutralHint": "استوائی بحرالکاہل غیر جانبدار حد میں ہے، −0.5 °C اور +0.5 °C کے درمیان۔",
     "peak": "واقعے کی انتہا: {{value}} ({{period}})",
+    "agreement": "{{total}} میں سے {{agreeing}} اشاریے متفق ہیں",
+    "official": {
+      "current": "CPC کی سرکاری حیثیت: {{status}}",
+      "status": {
+        "not_active": "کوئی فعال انتباہ نہیں",
+        "el_nino_watch": "ال نینو نگرانی",
+        "el_nino_advisory": "ال نینو انتباہ",
+        "final_el_nino_advisory": "حتمی ال نینو انتباہ",
+        "la_nina_watch": "لا نینا نگرانی",
+        "la_nina_advisory": "لا نینا انتباہ",
+        "final_la_nina_advisory": "حتمی لا نینا انتباہ"
+      }
+    },
     "indices": {
       "roni": "RONI (سرکاری)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 ہفتہ وار"
+      "nino34_weekly": "Niño 3.4 ہفتہ وار",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "بڑھ رہا ہے",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "{{index}} سلسلے کا چارٹ",
       "latest": "تازہ ترین قدر: {{value}} ({{period}})",
-      "thresholds": "ٹوٹی لکیریں: ±0.5 °C کی حد، اوپر ال نینو اور نیچے لا نینا۔"
+      "thresholds": "ٹوٹی لکیریں: ±0.5 °C کی حد، اوپر ال نینو اور نیچے لا نینا۔",
+      "thresholdsInverted": "SOI میں علامت الٹی ہے: −0.5 سے نیچے ال نینو اور +0.5 سے اوپر لا نینا سے جڑا ہے۔"
+    },
+    "forecast": {
+      "title": "سرکاری پیش گوئی",
+      "issued": "CPC/NOAA · {{date}} کو جاری",
+      "synopsis": "سرکاری خلاصہ (انگریزی میں)",
+      "probabilities": "ہر سہ ماہی مدت کا امکان",
+      "probabilityAria": "{{period}}: لا نینا {{laNina}}، غیر جانبدار {{neutral}}، ال نینو {{elNino}}",
+      "nextIssue": "اگلی تازہ کاری: {{date}}",
+      "discussionLink": "CPC کی سرکاری بحث",
+      "iriLink": "ماڈلز کی پیش گوئیاں (IRI)"
+    },
+    "episodes": {
+      "title": "ماضی کے واقعات سے موازنہ",
+      "subtitle": "موجودہ واقعے اور اسی مرحلے کے سب سے طاقتور واقعات کا RONI عروج",
+      "seasons": "سہ ماہی مدتیں: {{seasons}}",
+      "current": "جاری"
     }
   },
   "analysis": {

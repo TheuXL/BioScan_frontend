@@ -207,10 +207,25 @@
     "emerging": "Condiciones de {{phase}} desde {{start}}, aún sin episodio establecido",
     "neutralHint": "El Pacífico ecuatorial está en el rango neutral, entre −0,5 °C y +0,5 °C.",
     "peak": "Pico del episodio: {{value}} ({{period}})",
+    "agreement": "{{agreeing}} de {{total}} índices coinciden",
+    "official": {
+      "current": "Estado oficial del CPC: {{status}}",
+      "status": {
+        "not_active": "Sin alerta activa",
+        "el_nino_watch": "Vigilancia de El Niño",
+        "el_nino_advisory": "Advertencia de El Niño",
+        "final_el_nino_advisory": "Advertencia final de El Niño",
+        "la_nina_watch": "Vigilancia de La Niña",
+        "la_nina_advisory": "Advertencia de La Niña",
+        "final_la_nina_advisory": "Advertencia final de La Niña"
+      }
+    },
     "indices": {
       "roni": "RONI (oficial)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 semanal"
+      "nino34_weekly": "Niño 3.4 semanal",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "En aumento",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "Gráfico de la serie {{index}}",
       "latest": "Último valor: {{value}} ({{period}})",
-      "thresholds": "Líneas discontinuas: umbral de ±0,5 °C que separa El Niño (arriba) de La Niña (abajo)."
+      "thresholds": "Líneas discontinuas: umbral de ±0,5 °C que separa El Niño (arriba) de La Niña (abajo).",
+      "thresholdsInverted": "En el SOI el signo es inverso: por debajo de −0,5 acompaña a El Niño y por encima de +0,5, a La Niña."
+    },
+    "forecast": {
+      "title": "Pronóstico oficial",
+      "issued": "CPC/NOAA · emitido el {{date}}",
+      "synopsis": "Resumen oficial (en inglés)",
+      "probabilities": "Probabilidad por trimestre",
+      "probabilityAria": "{{period}}: La Niña {{laNina}}, Neutral {{neutral}}, El Niño {{elNino}}",
+      "nextIssue": "Próxima actualización: {{date}}",
+      "discussionLink": "Discusión oficial del CPC",
+      "iriLink": "Pronósticos de los modelos (IRI)"
+    },
+    "episodes": {
+      "title": "Comparar con episodios históricos",
+      "subtitle": "Pico del RONI en el episodio actual y en los más fuertes de la misma fase",
+      "seasons": "trimestres: {{seasons}}",
+      "current": "en curso"
     }
   },
   "analysis": {

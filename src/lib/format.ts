@@ -1,5 +1,5 @@
 import type { PontoGloboV1 } from '../api/types/globe';
-import type { EnsoFrequency } from '../api/types/enso';
+import type { EnsoFrequency, EnsoIndexName } from '../api/types/enso';
 import { formatLocale, i18n } from '../i18n';
 
 function hemispheres(lat: number, lon: number): { latDir: string; lonDir: string } {
@@ -39,6 +39,23 @@ export function formatDateMedium(value: string, timeZone?: string): string {
   return new Intl.DateTimeFormat(formatLocale(), { dateStyle: 'medium', timeZone }).format(new Date(value));
 }
 
+const ENSO_PERIOD_MONTHS: Record<Exclude<EnsoFrequency, 'weekly'>, [number, number]> = {
+  seasonal: [-1, 1],
+  bimonthly: [-1, 0],
+  monthly: [0, 0],
+};
+
+const UNITLESS_ENSO_INDICES = new Set<EnsoIndexName>([
+  'mei',
+  'soi',
+  'soi_eq',
+  'trade_cpac',
+  'trade_epac',
+  'trade_wpac',
+  'olr',
+  'u200',
+]);
+
 export function formatEnsoPeriod(iso: string, frequency: EnsoFrequency): string {
   if (frequency === 'weekly') return formatDateMedium(iso, 'UTC');
   const center = new Date(iso);
@@ -46,16 +63,30 @@ export function formatEnsoPeriod(iso: string, frequency: EnsoFrequency): string 
     new Date(Date.UTC(center.getUTCFullYear(), center.getUTCMonth() + offset, 1));
   const month = new Intl.DateTimeFormat(formatLocale(), { month: 'short', timeZone: 'UTC' });
   const year = new Intl.DateTimeFormat(formatLocale(), { year: 'numeric', timeZone: 'UTC' });
-  return `${month.format(monthAt(-1))}–${month.format(monthAt(1))} ${year.format(monthAt(1))}`;
+  const [first, last] = ENSO_PERIOD_MONTHS[frequency];
+  const months = first === last ? month.format(monthAt(first)) : `${month.format(monthAt(first))}–${month.format(monthAt(last))}`;
+  return `${months} ${year.format(monthAt(last))}`;
 }
 
-export function formatAnomaly(value: number): string {
+export function formatAnomaly(value: number, celsius = true): string {
   const formatted = value.toLocaleString(formatLocale(), {
     minimumFractionDigits: 1,
     maximumFractionDigits: 2,
     signDisplay: 'exceptZero',
   });
-  return `${formatted} °C`;
+  return celsius ? `${formatted} °C` : formatted;
+}
+
+export function isCelsiusEnsoIndex(index: EnsoIndexName): boolean {
+  return !UNITLESS_ENSO_INDICES.has(index);
+}
+
+export function formatEnsoValue(value: number, index: EnsoIndexName): string {
+  return formatAnomaly(value, isCelsiusEnsoIndex(index));
+}
+
+export function formatPercent(value: number): string {
+  return new Intl.NumberFormat(formatLocale(), { style: 'percent', maximumFractionDigits: 0 }).format(value / 100);
 }
 
 export function formatRelativeTime(iso: string | null): string {

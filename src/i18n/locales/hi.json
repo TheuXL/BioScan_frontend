@@ -207,10 +207,25 @@
     "emerging": "{{start}} से {{phase}} की स्थितियाँ, अभी कोई स्थापित घटना नहीं",
     "neutralHint": "भूमध्यरेखीय प्रशांत तटस्थ सीमा में है, −0.5 °C और +0.5 °C के बीच।",
     "peak": "घटना का शिखर: {{value}} ({{period}})",
+    "agreement": "{{total}} में से {{agreeing}} सूचकांक सहमत हैं",
+    "official": {
+      "current": "CPC की आधिकारिक स्थिति: {{status}}",
+      "status": {
+        "not_active": "कोई सक्रिय चेतावनी नहीं",
+        "el_nino_watch": "एल नीनो निगरानी",
+        "el_nino_advisory": "एल नीनो चेतावनी",
+        "final_el_nino_advisory": "अंतिम एल नीनो चेतावनी",
+        "la_nina_watch": "ला नीना निगरानी",
+        "la_nina_advisory": "ला नीना चेतावनी",
+        "final_la_nina_advisory": "अंतिम ला नीना चेतावनी"
+      }
+    },
     "indices": {
       "roni": "RONI (आधिकारिक)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 साप्ताहिक"
+      "nino34_weekly": "Niño 3.4 साप्ताहिक",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "बढ़ रहा है",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "{{index}} शृंखला का चार्ट",
       "latest": "नवीनतम मान: {{value}} ({{period}})",
-      "thresholds": "धराशायी रेखाएँ: ±0.5 °C की सीमा, ऊपर एल नीनो और नीचे ला नीना।"
+      "thresholds": "धराशायी रेखाएँ: ±0.5 °C की सीमा, ऊपर एल नीनो और नीचे ला नीना।",
+      "thresholdsInverted": "SOI में चिह्न उल्टा है: −0.5 से नीचे एल नीनो और +0.5 से ऊपर ला नीना से जुड़ा है।"
+    },
+    "forecast": {
+      "title": "आधिकारिक पूर्वानुमान",
+      "issued": "CPC/NOAA · {{date}} को जारी",
+      "synopsis": "आधिकारिक सारांश (अंग्रेज़ी में)",
+      "probabilities": "हर तीन महीने की अवधि की संभावना",
+      "probabilityAria": "{{period}}: ला नीना {{laNina}}, तटस्थ {{neutral}}, एल नीनो {{elNino}}",
+      "nextIssue": "अगला अपडेट: {{date}}",
+      "discussionLink": "CPC की आधिकारिक चर्चा",
+      "iriLink": "मॉडल पूर्वानुमान (IRI)"
+    },
+    "episodes": {
+      "title": "पिछली घटनाओं से तुलना",
+      "subtitle": "मौजूदा घटना और उसी चरण की सबसे प्रबल घटनाओं का RONI शिखर",
+      "seasons": "तीन-मासिक अवधियाँ: {{seasons}}",
+      "current": "जारी"
     }
   },
   "analysis": {

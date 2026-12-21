@@ -207,10 +207,25 @@
     "emerging": "Condições de {{phase}} desde {{start}}, ainda sem episódio estabelecido",
     "neutralHint": "O Pacífico equatorial está na faixa neutra, entre −0,5 °C e +0,5 °C.",
     "peak": "Pico do episódio: {{value}} ({{period}})",
+    "agreement": "{{agreeing}} de {{total}} índices concordam",
+    "official": {
+      "current": "Status oficial do CPC: {{status}}",
+      "status": {
+        "not_active": "Sem alerta ativo",
+        "el_nino_watch": "Vigilância de El Niño",
+        "el_nino_advisory": "Alerta de El Niño",
+        "final_el_nino_advisory": "Alerta final de El Niño",
+        "la_nina_watch": "Vigilância de La Niña",
+        "la_nina_advisory": "Alerta de La Niña",
+        "final_la_nina_advisory": "Alerta final de La Niña"
+      }
+    },
     "indices": {
       "roni": "RONI (oficial)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 semanal"
+      "nino34_weekly": "Niño 3.4 semanal",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "Em alta",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "Gráfico da série {{index}}",
       "latest": "Último valor: {{value}} ({{period}})",
-      "thresholds": "Linhas tracejadas: limite de ±0,5 °C que separa El Niño (acima) e La Niña (abaixo)."
+      "thresholds": "Linhas tracejadas: limite de ±0,5 °C que separa El Niño (acima) e La Niña (abaixo).",
+      "thresholdsInverted": "No SOI o sinal é invertido: abaixo de −0,5 acompanha o El Niño e acima de +0,5, a La Niña."
+    },
+    "forecast": {
+      "title": "Previsão oficial",
+      "issued": "CPC/NOAA · emitida em {{date}}",
+      "synopsis": "Resumo oficial (em inglês)",
+      "probabilities": "Probabilidade por trimestre",
+      "probabilityAria": "{{period}}: La Niña {{laNina}}, Neutro {{neutral}}, El Niño {{elNino}}",
+      "nextIssue": "Próxima atualização: {{date}}",
+      "discussionLink": "Discussão oficial do CPC",
+      "iriLink": "Previsões dos modelos (IRI)"
+    },
+    "episodes": {
+      "title": "Comparar com episódios históricos",
+      "subtitle": "Pico do RONI no episódio atual e nos mais fortes da mesma fase",
+      "seasons": "trimestres: {{seasons}}",
+      "current": "em curso"
     }
   },
   "analysis": {

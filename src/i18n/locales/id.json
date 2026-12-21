@@ -207,10 +207,25 @@
     "emerging": "Kondisi {{phase}} sejak {{start}}, belum menjadi episode yang terbentuk",
     "neutralHint": "Pasifik ekuator berada di rentang netral, antara −0,5 °C dan +0,5 °C.",
     "peak": "Puncak episode: {{value}} ({{period}})",
+    "agreement": "{{agreeing}} dari {{total}} indeks sepakat",
+    "official": {
+      "current": "Status resmi CPC: {{status}}",
+      "status": {
+        "not_active": "Tidak ada peringatan aktif",
+        "el_nino_watch": "Pemantauan El Niño",
+        "el_nino_advisory": "Peringatan El Niño",
+        "final_el_nino_advisory": "Peringatan akhir El Niño",
+        "la_nina_watch": "Pemantauan La Niña",
+        "la_nina_advisory": "Peringatan La Niña",
+        "final_la_nina_advisory": "Peringatan akhir La Niña"
+      }
+    },
     "indices": {
       "roni": "RONI (resmi)",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 mingguan"
+      "nino34_weekly": "Niño 3.4 mingguan",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "Naik",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "Grafik seri {{index}}",
       "latest": "Nilai terbaru: {{value}} ({{period}})",
-      "thresholds": "Garis putus-putus: ambang ±0,5 °C yang memisahkan El Niño (di atas) dan La Niña (di bawah)."
+      "thresholds": "Garis putus-putus: ambang ±0,5 °C yang memisahkan El Niño (di atas) dan La Niña (di bawah).",
+      "thresholdsInverted": "Tanda SOI terbalik: di bawah −0,5 menyertai El Niño dan di atas +0,5 menyertai La Niña."
+    },
+    "forecast": {
+      "title": "Prakiraan resmi",
+      "issued": "CPC/NOAA · diterbitkan {{date}}",
+      "synopsis": "Ringkasan resmi (bahasa Inggris)",
+      "probabilities": "Peluang per periode tiga bulan",
+      "probabilityAria": "{{period}}: La Niña {{laNina}}, Netral {{neutral}}, El Niño {{elNino}}",
+      "nextIssue": "Pembaruan berikutnya: {{date}}",
+      "discussionLink": "Diskusi resmi CPC",
+      "iriLink": "Prakiraan model (IRI)"
+    },
+    "episodes": {
+      "title": "Bandingkan dengan episode historis",
+      "subtitle": "Puncak RONI episode saat ini dan episode terkuat pada fase yang sama",
+      "seasons": "periode tiga bulan: {{seasons}}",
+      "current": "berlangsung"
     }
   },
   "analysis": {

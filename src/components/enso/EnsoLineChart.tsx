@@ -8,9 +8,12 @@ interface EnsoLineChartProps {
   points: EnsoValue[];
   threshold: number;
   ariaLabel: string;
+  celsius?: boolean;
+  inverted?: boolean;
 }
 
-export function EnsoLineChart({ points, threshold, ariaLabel }: EnsoLineChartProps) {
+export function EnsoLineChart({ points, threshold, ariaLabel, celsius = true, inverted = false }: EnsoLineChartProps) {
+  const elNinoThreshold = inverted ? -threshold : threshold;
   const values = points.map((point) => point.value);
   const max = Math.max(threshold, ...values);
   const min = Math.min(-threshold, ...values);
@@ -27,8 +30,8 @@ export function EnsoLineChart({ points, threshold, ariaLabel }: EnsoLineChartPro
     <div dir="ltr">
       <div className="flex gap-2">
         <div className="flex flex-col justify-between text-[10px] text-outline shrink-0 w-14 text-end">
-          <span>{formatAnomaly(max)}</span>
-          <span>{formatAnomaly(min)}</span>
+          <span>{formatAnomaly(max, celsius)}</span>
+          <span>{formatAnomaly(min, celsius)}</span>
         </div>
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -41,8 +44,8 @@ export function EnsoLineChart({ points, threshold, ariaLabel }: EnsoLineChartPro
           <line
             x1={0}
             x2={WIDTH}
-            y1={y(threshold)}
-            y2={y(threshold)}
+            y1={y(elNinoThreshold)}
+            y2={y(elNinoThreshold)}
             strokeDasharray="4 4"
             className="stroke-alert-orange/60"
             vectorEffect="non-scaling-stroke"
@@ -50,8 +53,8 @@ export function EnsoLineChart({ points, threshold, ariaLabel }: EnsoLineChartPro
           <line
             x1={0}
             x2={WIDTH}
-            y1={y(-threshold)}
-            y2={y(-threshold)}
+            y1={y(-elNinoThreshold)}
+            y2={y(-elNinoThreshold)}
             strokeDasharray="4 4"
             className="stroke-secondary-container/60"
             vectorEffect="non-scaling-stroke"

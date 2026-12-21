@@ -207,10 +207,25 @@
     "emerging": "自 {{start}} 起出现{{phase}}状态，尚未确立为事件",
     "neutralHint": "赤道太平洋处于中性范围，介于 −0.5 °C 与 +0.5 °C 之间。",
     "peak": "事件峰值：{{value}}（{{period}}）",
+    "agreement": "{{total}} 个指数中有 {{agreeing}} 个一致",
+    "official": {
+      "current": "CPC 官方状态：{{status}}",
+      "status": {
+        "not_active": "无有效警报",
+        "el_nino_watch": "厄尔尼诺观察",
+        "el_nino_advisory": "厄尔尼诺警报",
+        "final_el_nino_advisory": "厄尔尼诺最终警报",
+        "la_nina_watch": "拉尼娜观察",
+        "la_nina_advisory": "拉尼娜警报",
+        "final_la_nina_advisory": "拉尼娜最终警报"
+      }
+    },
     "indices": {
       "roni": "RONI（官方）",
       "oni": "ONI",
-      "nino34_weekly": "Niño 3.4 周值"
+      "nino34_weekly": "Niño 3.4 周值",
+      "mei": "MEI",
+      "soi": "SOI"
     },
     "trend": {
       "rising": "上升",
@@ -228,7 +243,24 @@
       },
       "ariaLabel": "{{index}} 序列图",
       "latest": "最新值：{{value}}（{{period}}）",
-      "thresholds": "虚线：±0.5 °C 阈值，高于为厄尔尼诺，低于为拉尼娜。"
+      "thresholds": "虚线：±0.5 °C 阈值，高于为厄尔尼诺，低于为拉尼娜。",
+      "thresholdsInverted": "SOI 的符号相反：低于 −0.5 对应厄尔尼诺，高于 +0.5 对应拉尼娜。"
+    },
+    "forecast": {
+      "title": "官方预测",
+      "issued": "CPC/NOAA · 发布于 {{date}}",
+      "synopsis": "官方摘要（英文）",
+      "probabilities": "各三个月时段的概率",
+      "probabilityAria": "{{period}}：拉尼娜 {{laNina}}，中性 {{neutral}}，厄尔尼诺 {{elNino}}",
+      "nextIssue": "下次更新：{{date}}",
+      "discussionLink": "CPC 官方讨论",
+      "iriLink": "模式预测（IRI）"
+    },
+    "episodes": {
+      "title": "与历史事件比较",
+      "subtitle": "当前事件及同相位最强事件的 RONI 峰值",
+      "seasons": "三个月时段：{{seasons}}",
+      "current": "进行中"
     }
   },
   "analysis": {
