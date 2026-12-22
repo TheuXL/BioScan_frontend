@@ -345,6 +345,35 @@
       "globalTemperature": "Anomali suhu global ({{period}}): {{value}}",
       "note": "Titik api dari satelit dan peristiwa alam yang masih berlangsung, dikelompokkan ke wilayah menurut area perkiraan. Peringatan: yang berlaku sekarang.",
       "sources": "Sumber: {{fires}}, {{temperature}}"
+    },
+    "news": {
+      "title": "Berita",
+      "subtitle": "Judul tentang El Niño dan La Niña",
+      "empty": "Tidak ada berita terbaru tentang fenomena ini.",
+      "stale": "Daftar diperbarui {{time}}. Pengumpulan terakhir gagal atau tertunda.",
+      "meta": "{{source}} · {{date}}",
+      "note": "Hanya judul, media, tanggal, dan tautan. Isi tetap di situs asal.",
+      "source": "Sumber: {{source}} · {{time}}"
+    },
+    "explainer": {
+      "title": "Apa itu ENSO",
+      "subtitle": "Bacaan singkat tentang laut, atmosfer, dan Brasil",
+      "what": {
+        "title": "Fenomenanya",
+        "body": "ENSO adalah keterkaitan laut dan atmosfer di Pasifik ekuatorial. El Niño menghangatkan perairan tengah dan timur; La Niña memperkuat pendinginan. Fase netral berada di antara kedua ekstrem itu."
+      },
+      "ocean": {
+        "title": "Laut dan atmosfer",
+        "body": "Pada El Niño angin pasat melemah dan air hangat bergeser ke timur. Indeks utama BioScan adalah RONI NOAA: El Niño mulai +0,5 °C dan La Niña mulai −0,5 °C."
+      },
+      "brazil": {
+        "title": "Yang biasanya terjadi di Brasil",
+        "body": "Beberapa bulan kemudian, pola khas El Niño adalah kekeringan di Utara dan sebagian Timur Laut, hujan tidak teratur di Tengah dan Tenggara, serta hujan di atas rata-rata di Selatan. La Niña cenderung membalik pola itu. Ini kecenderungan, bukan prakiraan cuaca lokal."
+      },
+      "reading": {
+        "title": "Cara membaca panel",
+        "body": "Status saat ini dan indeks bersifat terukur. Prakiraan resmi berasal dari CPC. Harapan regional menggabungkan pola historis dengan anomali musiman. Peringatan berasal dari INMET. Berita hanya menampilkan judul, media, tanggal, dan tautan."
+      }
     }
   },
   "analysis": {

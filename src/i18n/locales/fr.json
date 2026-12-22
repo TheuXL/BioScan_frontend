@@ -345,6 +345,35 @@
       "globalTemperature": "Anomalie de température mondiale ({{period}}) : {{value}}",
       "note": "Feux détectés par satellite et événements naturels en cours, attribués aux régions par zone approximative. Alertes : en vigueur maintenant.",
       "sources": "Sources : {{fires}}, {{temperature}}"
+    },
+    "news": {
+      "title": "Actualités",
+      "subtitle": "Titres sur El Niño et La Niña",
+      "empty": "Aucune actualité récente sur le phénomène.",
+      "stale": "Liste mise à jour {{time}}. La dernière collecte a échoué ou a été retardée.",
+      "meta": "{{source}} · {{date}}",
+      "note": "Uniquement le titre, le média, la date et le lien. Le contenu reste sur le site d’origine.",
+      "source": "Source : {{source}} · {{time}}"
+    },
+    "explainer": {
+      "title": "Qu’est-ce que l’ENSO",
+      "subtitle": "Une lecture courte de l’océan, de l’atmosphère et du Brésil",
+      "what": {
+        "title": "Le phénomène",
+        "body": "L’ENSO est le couplage entre l’océan et l’atmosphère dans le Pacifique équatorial. El Niño réchauffe les eaux du centre et de l’est ; La Niña renforce le refroidissement. La phase neutre se situe entre ces extrêmes."
+      },
+      "ocean": {
+        "title": "Océan et atmosphère",
+        "body": "Pendant El Niño, les alizés faiblissent et l’eau chaude se déplace vers l’est. L’indice principal de BioScan est le RONI de la NOAA : El Niño à partir de +0,5 °C et La Niña à partir de −0,5 °C."
+      },
+      "brazil": {
+        "title": "Ce qui se produit souvent au Brésil",
+        "body": "Des mois plus tard, le schéma typique d’El Niño est la sécheresse au Nord et dans une partie du Nordeste, des pluies irrégulières au Centre et au Sudeste, et des pluies au-dessus de la moyenne au Sud. La Niña tend à inverser ce schéma. C’est une tendance, pas une prévision météo locale."
+      },
+      "reading": {
+        "title": "Comment lire le panneau",
+        "body": "L’état actuel et les indices sont mesurés. La prévision officielle vient du CPC. L’attente régionale combine le schéma historique et l’anomalie saisonnière. Les alertes viennent de l’INMET. Les actualités n’affichent que le titre, le média, la date et le lien."
+      }
     }
   },
   "analysis": {
