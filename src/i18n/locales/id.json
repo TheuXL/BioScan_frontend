@@ -261,6 +261,90 @@
       "subtitle": "Puncak RONI episode saat ini dan episode terkuat pada fase yang sama",
       "seasons": "periode tiga bulan: {{seasons}}",
       "current": "berlangsung"
+    },
+    "brazil": {
+      "title": "Dampak di Brasil",
+      "subtitle": "Pola historis dan prakiraan musiman per wilayah",
+      "intro": "Apa yang biasanya dibawa {{phase}} pada {{season}} dan apa yang ditunjukkan prakiraan untuk 3 bulan ke depan.",
+      "neutral": "Fase netral: tidak ada pola dampak yang khas. Prakiraan musiman per wilayah tetap berlaku.",
+      "pattern": "Pola khas: curah hujan {{rain}}, suhu {{temperature}}",
+      "outOfSeason": "Di luar musim dengan dampak terkuat di wilayah ini.",
+      "noPattern": "Tidak ada pola khas untuk fase saat ini.",
+      "forecast": "Prakiraan musiman (anomali)",
+      "month": "Bulan",
+      "rain": "Hujan",
+      "temperature": "Suhu",
+      "noForecast": "Prakiraan musiman belum tersedia.",
+      "alerts": "Peringatan INMET aktif: {{count}}",
+      "showOnGlobe": "Lihat di globe",
+      "disclaimer": "Pola historis berdasarkan publikasi CPTEC/INPE dan INMET. Prakiraan musiman bersifat probabilistik dan tidak menggantikan peringatan resmi.",
+      "attribution": "Prakiraan: {{name}} ({{license}}), dijalankan pada {{date}}",
+      "region": {
+        "north": "Utara",
+        "northeast": "Timur Laut",
+        "midwest": "Barat Tengah",
+        "southeast": "Tenggara",
+        "south": "Selatan"
+      },
+      "season": {
+        "DJF": "Des–Feb",
+        "MAM": "Mar–Mei",
+        "JJA": "Jun–Agu",
+        "SON": "Sep–Nov"
+      },
+      "level": {
+        "above": "di atas normal",
+        "below": "di bawah normal",
+        "normal": "normal",
+        "irregular": "tidak teratur"
+      },
+      "risk": {
+        "drought": "Kekeringan",
+        "low_rivers": "Sungai surut",
+        "fire": "Kebakaran",
+        "smoke": "Asap",
+        "heat": "Panas",
+        "heavy_rain": "Hujan lebat",
+        "flood": "Banjir"
+      },
+      "agreement": {
+        "confirms": "Prakiraan sesuai",
+        "diverges": "Prakiraan berbeda",
+        "neutral": "Tidak ada sinyal jelas"
+      }
+    },
+    "alerts": {
+      "title": "Peringatan INMET",
+      "subtitle": "Peringatan cuaca resmi yang berlaku dan akan datang",
+      "allRegions": "Semua",
+      "allGroups": "Semua",
+      "activeUntil": "Berlaku hingga {{end}}",
+      "startsAt": "Dari {{start}} hingga {{end}}",
+      "stale": "INMET tidak merespons; menampilkan pembacaan terakhir ({{time}}).",
+      "empty": "Tidak ada peringatan INMET untuk filter ini.",
+      "source": "Sumber: {{source}} · dibaca {{time}}",
+      "cemaden": "Peta risiko CEMADEN",
+      "group": {
+        "rain": "Hujan",
+        "dry": "Cuaca kering",
+        "other": "Lainnya"
+      },
+      "severity": {
+        "potential_danger": "Potensi bahaya",
+        "danger": "Bahaya",
+        "great_danger": "Bahaya besar"
+      }
+    },
+    "signals": {
+      "title": "Sinyal teramati",
+      "subtitle": "{{days}} hari terakhir, per wilayah",
+      "region": "Wilayah",
+      "fires": "Titik api",
+      "events": "Peristiwa",
+      "alerts": "Peringatan",
+      "globalTemperature": "Anomali suhu global ({{period}}): {{value}}",
+      "note": "Titik api dari satelit dan peristiwa alam yang masih berlangsung, dikelompokkan ke wilayah menurut area perkiraan. Peringatan: yang berlaku sekarang.",
+      "sources": "Sumber: {{fires}}, {{temperature}}"
     }
   },
   "analysis": {

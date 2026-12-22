@@ -77,6 +77,14 @@ export function formatAnomaly(value: number, celsius = true): string {
   return celsius ? `${formatted} °C` : formatted;
 }
 
+export function formatRainAnomaly(value: number): string {
+  const formatted = value.toLocaleString(formatLocale(), {
+    maximumFractionDigits: 0,
+    signDisplay: 'exceptZero',
+  });
+  return `${formatted} mm`;
+}
+
 export function isCelsiusEnsoIndex(index: EnsoIndexName): boolean {
   return !UNITLESS_ENSO_INDICES.has(index);
 }

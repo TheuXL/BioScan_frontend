@@ -261,6 +261,90 @@
       "subtitle": "Pico del RONI en el episodio actual y en los más fuertes de la misma fase",
       "seasons": "trimestres: {{seasons}}",
       "current": "en curso"
+    },
+    "brazil": {
+      "title": "Impacto en Brasil",
+      "subtitle": "Patrón histórico y pronóstico estacional por región",
+      "intro": "Lo que {{phase}} suele traer en {{season}} y lo que indica el pronóstico para los próximos 3 meses.",
+      "neutral": "Fase neutral: no hay un patrón típico de impacto. El pronóstico estacional sigue siendo válido por región.",
+      "pattern": "Patrón típico: lluvia {{rain}}, temperatura {{temperature}}",
+      "outOfSeason": "Fuera de la estación de mayor impacto en esta región.",
+      "noPattern": "Sin patrón típico para la fase actual.",
+      "forecast": "Pronóstico estacional (anomalía)",
+      "month": "Mes",
+      "rain": "Lluvia",
+      "temperature": "Temp.",
+      "noForecast": "Pronóstico estacional aún no disponible.",
+      "alerts": "Avisos activos del INMET: {{count}}",
+      "showOnGlobe": "Ver en el globo",
+      "disclaimer": "Patrón histórico basado en publicaciones del CPTEC/INPE y del INMET. El pronóstico estacional es probabilístico y no sustituye los avisos oficiales.",
+      "attribution": "Pronóstico: {{name}} ({{license}}), ejecutado el {{date}}",
+      "region": {
+        "north": "Norte",
+        "northeast": "Nordeste",
+        "midwest": "Centro-Oeste",
+        "southeast": "Sudeste",
+        "south": "Sur"
+      },
+      "season": {
+        "DJF": "dic–feb",
+        "MAM": "mar–may",
+        "JJA": "jun–ago",
+        "SON": "sep–nov"
+      },
+      "level": {
+        "above": "por encima de lo normal",
+        "below": "por debajo de lo normal",
+        "normal": "normal",
+        "irregular": "irregular"
+      },
+      "risk": {
+        "drought": "Sequía",
+        "low_rivers": "Ríos bajos",
+        "fire": "Fuego",
+        "smoke": "Humo",
+        "heat": "Calor",
+        "heavy_rain": "Lluvia intensa",
+        "flood": "Inundación"
+      },
+      "agreement": {
+        "confirms": "El pronóstico confirma",
+        "diverges": "El pronóstico diverge",
+        "neutral": "Sin señal clara"
+      }
+    },
+    "alerts": {
+      "title": "Avisos del INMET",
+      "subtitle": "Avisos meteorológicos oficiales vigentes y próximos",
+      "allRegions": "Todas",
+      "allGroups": "Todos",
+      "activeUntil": "Vigente hasta {{end}}",
+      "startsAt": "Del {{start}} al {{end}}",
+      "stale": "El INMET no respondió; se muestra la última lectura ({{time}}).",
+      "empty": "No hay avisos del INMET para este filtro.",
+      "source": "Fuente: {{source}} · leído {{time}}",
+      "cemaden": "Mapa de riesgos del CEMADEN",
+      "group": {
+        "rain": "Lluvia",
+        "dry": "Tiempo seco",
+        "other": "Otros"
+      },
+      "severity": {
+        "potential_danger": "Peligro potencial",
+        "danger": "Peligro",
+        "great_danger": "Gran peligro"
+      }
+    },
+    "signals": {
+      "title": "Señales observadas",
+      "subtitle": "Últimos {{days}} días, por región",
+      "region": "Región",
+      "fires": "Focos",
+      "events": "Eventos",
+      "alerts": "Avisos",
+      "globalTemperature": "Anomalía global de temperatura ({{period}}): {{value}}",
+      "note": "Focos detectados por satélite y eventos naturales abiertos, asignados a las regiones por área aproximada. Avisos: vigentes ahora.",
+      "sources": "Fuentes: {{fires}}, {{temperature}}"
     }
   },
   "analysis": {
