@@ -345,6 +345,35 @@
       "globalTemperature": "Global temperature anomaly ({{period}}): {{value}}",
       "note": "Satellite fire detections and open natural events, assigned to regions by approximate area. Alerts: in effect now.",
       "sources": "Sources: {{fires}}, {{temperature}}"
+    },
+    "news": {
+      "title": "News",
+      "subtitle": "Headlines about El Niño and La Niña",
+      "empty": "No recent news about the phenomenon.",
+      "stale": "List updated {{time}}. The latest collection failed or was delayed.",
+      "meta": "{{source}} · {{date}}",
+      "note": "Title, outlet, date and link only. The full story stays on the original site.",
+      "source": "Source: {{source}} · {{time}}"
+    },
+    "explainer": {
+      "title": "What ENSO is",
+      "subtitle": "A short reading of the ocean, the atmosphere and Brazil",
+      "what": {
+        "title": "The phenomenon",
+        "body": "ENSO is the coupling of ocean and atmosphere in the equatorial Pacific. El Niño warms the central and eastern waters; La Niña reinforces the cooling. The neutral phase sits between those extremes."
+      },
+      "ocean": {
+        "title": "Ocean and atmosphere",
+        "body": "In El Niño the trade winds weaken and warm water shifts east. BioScan’s main index is NOAA’s RONI: El Niño from +0.5 °C and La Niña from −0.5 °C."
+      },
+      "brazil": {
+        "title": "What usually happens in Brazil",
+        "body": "Months later, a typical El Niño pattern is drought in the North and parts of the Northeast, irregular rain in the Center and Southeast, and above-average rain in the South. La Niña tends to reverse that pattern. This is a tendency, not a local weather forecast."
+      },
+      "reading": {
+        "title": "How to read the panel",
+        "body": "Current state and indices are measured. The official forecast comes from CPC. Regional expectation combines the historical pattern with the seasonal anomaly. Alerts are from INMET. News shows only title, outlet, date and link."
+      }
     }
   },
   "analysis": {

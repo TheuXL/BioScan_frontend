@@ -345,6 +345,35 @@
       "globalTemperature": "Globale Temperaturanomalie ({{period}}): {{value}}",
       "note": "Satelliten-Brandherde und offene Naturereignisse, den Regionen nach ungefährer Fläche zugeordnet. Warnungen: jetzt gültig.",
       "sources": "Quellen: {{fires}}, {{temperature}}"
+    },
+    "news": {
+      "title": "Nachrichten",
+      "subtitle": "Schlagzeilen zu El Niño und La Niña",
+      "empty": "Keine aktuellen Nachrichten zu dem Phänomen.",
+      "stale": "Liste aktualisiert {{time}}. Die letzte Sammlung ist fehlgeschlagen oder verzögert.",
+      "meta": "{{source}} · {{date}}",
+      "note": "Nur Titel, Medium, Datum und Link. Der Inhalt bleibt auf der Originalseite.",
+      "source": "Quelle: {{source}} · {{time}}"
+    },
+    "explainer": {
+      "title": "Was ENSO ist",
+      "subtitle": "Eine kurze Lesart von Ozean, Atmosphäre und Brasilien",
+      "what": {
+        "title": "Das Phänomen",
+        "body": "ENSO ist die Kopplung von Ozean und Atmosphäre im äquatorialen Pazifik. El Niño erwärmt die zentralen und östlichen Gewässer; La Niña verstärkt die Abkühlung. Die neutrale Phase liegt zwischen diesen Extremen."
+      },
+      "ocean": {
+        "title": "Ozean und Atmosphäre",
+        "body": "Bei El Niño schwächen sich die Passatwinde ab und warmes Wasser wandert nach Osten. Der Hauptindex von BioScan ist der RONI der NOAA: El Niño ab +0,5 °C und La Niña ab −0,5 °C."
+      },
+      "brazil": {
+        "title": "Was in Brasilien meist geschieht",
+        "body": "Monate später bringt ein typisches El-Niño-Muster Trockenheit im Norden und Teilen des Nordostens, unregelmäßigen Regen im Zentrum und Südosten und überdurchschnittlichen Regen im Süden. La Niña kehrt dieses Muster oft um. Das ist eine Tendenz, keine lokale Wettervorhersage."
+      },
+      "reading": {
+        "title": "So lesen Sie das Panel",
+        "body": "Aktueller Zustand und Indizes sind gemessen. Die offizielle Prognose kommt vom CPC. Die regionale Erwartung verbindet das historische Muster mit der saisonalen Anomalie. Die Warnungen stammen vom INMET. Nachrichten zeigen nur Titel, Medium, Datum und Link."
+      }
     }
   },
   "analysis": {

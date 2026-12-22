@@ -226,6 +226,23 @@ export interface EnsoSignals {
   } | null;
 }
 
+export interface EnsoNewsItem {
+  title: string;
+  sourceName: string;
+  publishedAt: string;
+  link: string;
+}
+
+export interface EnsoNewsResponse {
+  count: number;
+  limit: number;
+  stale: boolean;
+  fetchedAt: string | null;
+  source: string;
+  sourceUrl: string;
+  items: EnsoNewsItem[];
+}
+
 export interface EnsoForecast {
   issuedAt: string;
   alertStatus: string;

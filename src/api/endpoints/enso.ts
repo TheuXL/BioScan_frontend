@@ -6,6 +6,7 @@ import type {
   EnsoEpisodesResponse,
   EnsoForecast,
   EnsoIndexName,
+  EnsoNewsResponse,
   EnsoSeries,
   EnsoSignals,
   EnsoStatus,
@@ -37,4 +38,8 @@ export function fetchEnsoAlerts(filters: EnsoAlertFilters) {
 
 export function fetchEnsoSignals(days: number) {
   return apiGet<EnsoSignals>('/api/enso/signals', { days });
+}
+
+export function fetchEnsoNews(limit: number) {
+  return apiGet<EnsoNewsResponse>('/api/enso/news', { limit });
 }

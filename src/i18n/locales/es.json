@@ -345,6 +345,35 @@
       "globalTemperature": "Anomalía global de temperatura ({{period}}): {{value}}",
       "note": "Focos detectados por satélite y eventos naturales abiertos, asignados a las regiones por área aproximada. Avisos: vigentes ahora.",
       "sources": "Fuentes: {{fires}}, {{temperature}}"
+    },
+    "news": {
+      "title": "Noticias",
+      "subtitle": "Titulares sobre El Niño y La Niña",
+      "empty": "No hay noticias recientes sobre el fenómeno.",
+      "stale": "Lista actualizada {{time}}. La última recolección falló o se retrasó.",
+      "meta": "{{source}} · {{date}}",
+      "note": "Solo título, medio, fecha y enlace. El contenido permanece en el sitio de origen.",
+      "source": "Fuente: {{source}} · {{time}}"
+    },
+    "explainer": {
+      "title": "Qué es el ENSO",
+      "subtitle": "Una lectura breve del océano, la atmósfera y Brasil",
+      "what": {
+        "title": "El fenómeno",
+        "body": "ENSO es el acoplamiento entre el océano y la atmósfera en el Pacífico ecuatorial. El Niño calienta las aguas del centro y del este; La Niña refuerza el enfriamiento. La fase neutra queda entre esos extremos."
+      },
+      "ocean": {
+        "title": "Océano y atmósfera",
+        "body": "En El Niño los alisios se debilitan y el agua cálida se desplaza hacia el este. El índice principal de BioScan es el RONI de la NOAA: El Niño desde +0,5 °C y La Niña desde −0,5 °C."
+      },
+      "brazil": {
+        "title": "Lo que suele ocurrir en Brasil",
+        "body": "Meses después, el patrón típico de El Niño es sequía en el Norte y parte del Nordeste, lluvia irregular en el Centro y el Sudeste, y lluvia por encima de la media en el Sur. La Niña tiende a invertir ese diseño. Es una tendencia, no un pronóstico local del tiempo."
+      },
+      "reading": {
+        "title": "Cómo leer el panel",
+        "body": "El estado actual y los índices están medidos. El pronóstico oficial viene del CPC. La expectativa regional combina el patrón histórico con la anomalía estacional. Los avisos son del INMET. Las noticias muestran solo título, medio, fecha y enlace."
+      }
     }
   },
   "analysis": {
