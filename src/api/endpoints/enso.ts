@@ -1,5 +1,15 @@
 import { apiGet } from '../client';
-import type { EnsoEpisodesResponse, EnsoForecast, EnsoIndexName, EnsoSeries, EnsoStatus } from '../types/enso';
+import type {
+  BrazilOutlook,
+  EnsoAlertFilters,
+  EnsoAlertsResponse,
+  EnsoEpisodesResponse,
+  EnsoForecast,
+  EnsoIndexName,
+  EnsoSeries,
+  EnsoSignals,
+  EnsoStatus,
+} from '../types/enso';
 
 export function fetchEnsoStatus() {
   return apiGet<EnsoStatus>('/api/enso');
@@ -15,4 +25,16 @@ export function fetchEnsoForecast() {
 
 export function fetchEnsoEpisodes(limit: number) {
   return apiGet<EnsoEpisodesResponse>('/api/enso/episodes', { limit });
+}
+
+export function fetchEnsoBrazilOutlook() {
+  return apiGet<BrazilOutlook>('/api/enso/brazil-outlook');
+}
+
+export function fetchEnsoAlerts(filters: EnsoAlertFilters) {
+  return apiGet<EnsoAlertsResponse>('/api/enso/alerts', { ...filters });
+}
+
+export function fetchEnsoSignals(days: number) {
+  return apiGet<EnsoSignals>('/api/enso/signals', { days });
 }

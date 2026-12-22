@@ -261,6 +261,90 @@
       "subtitle": "現在のイベントと同じ位相で最も強いイベントの RONI ピーク",
       "seasons": "3か月期間：{{seasons}}",
       "current": "継続中"
+    },
+    "brazil": {
+      "title": "ブラジルへの影響",
+      "subtitle": "地域別の過去のパターンと季節予報",
+      "intro": "{{phase}}が{{season}}に通常もたらす影響と、今後3か月の予報。",
+      "neutral": "中立フェーズ：典型的な影響パターンはありません。地域別の季節予報は引き続き有効です。",
+      "pattern": "典型的なパターン：降水量 {{rain}}、気温 {{temperature}}",
+      "outOfSeason": "この地域で影響が最も強い季節ではありません。",
+      "noPattern": "現在のフェーズには典型的なパターンがありません。",
+      "forecast": "季節予報（偏差）",
+      "month": "月",
+      "rain": "降水",
+      "temperature": "気温",
+      "noForecast": "季節予報はまだ利用できません。",
+      "alerts": "INMET の発令中の警報：{{count}}",
+      "showOnGlobe": "地球儀で見る",
+      "disclaimer": "過去のパターンは CPTEC/INPE と INMET の公表資料に基づきます。季節予報は確率的なもので、公式の警報に代わるものではありません。",
+      "attribution": "予報：{{name}}（{{license}}）、{{date}} 実行",
+      "region": {
+        "north": "北部",
+        "northeast": "北東部",
+        "midwest": "中西部",
+        "southeast": "南東部",
+        "south": "南部"
+      },
+      "season": {
+        "DJF": "12〜2月",
+        "MAM": "3〜5月",
+        "JJA": "6〜8月",
+        "SON": "9〜11月"
+      },
+      "level": {
+        "above": "平年より多い/高い",
+        "below": "平年より少ない/低い",
+        "normal": "平年並み",
+        "irregular": "不規則"
+      },
+      "risk": {
+        "drought": "干ばつ",
+        "low_rivers": "河川の低水位",
+        "fire": "火災",
+        "smoke": "煙",
+        "heat": "高温",
+        "heavy_rain": "大雨",
+        "flood": "洪水"
+      },
+      "agreement": {
+        "confirms": "予報と一致",
+        "diverges": "予報と不一致",
+        "neutral": "明確な兆候なし"
+      }
+    },
+    "alerts": {
+      "title": "INMET の警報",
+      "subtitle": "発令中および今後の公式気象警報",
+      "allRegions": "すべて",
+      "allGroups": "すべて",
+      "activeUntil": "{{end}} まで有効",
+      "startsAt": "{{start}} から {{end}} まで",
+      "stale": "INMET が応答しませんでした。最後の取得データを表示しています（{{time}}）。",
+      "empty": "このフィルターに該当する INMET の警報はありません。",
+      "source": "出典：{{source}} · 取得 {{time}}",
+      "cemaden": "CEMADEN リスクマップ",
+      "group": {
+        "rain": "雨",
+        "dry": "乾燥",
+        "other": "その他"
+      },
+      "severity": {
+        "potential_danger": "潜在的な危険",
+        "danger": "危険",
+        "great_danger": "重大な危険"
+      }
+    },
+    "signals": {
+      "title": "観測されたシグナル",
+      "subtitle": "過去 {{days}} 日間・地域別",
+      "region": "地域",
+      "fires": "火点",
+      "events": "イベント",
+      "alerts": "警報",
+      "globalTemperature": "世界の気温偏差（{{period}}）：{{value}}",
+      "note": "衛星で検出された火点と進行中の自然イベントを、おおよその範囲で地域に割り当てています。警報：現在発令中のもの。",
+      "sources": "出典：{{fires}}、{{temperature}}"
     }
   },
   "analysis": {

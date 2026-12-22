@@ -7,6 +7,7 @@ import { formatEnsoPeriod, formatEnsoValue, isCelsiusEnsoIndex } from '../../lib
 import { GlassCard } from '../ui/GlassCard';
 import { PanelEmpty, PanelError, PanelLoading } from '../ui/PanelState';
 import { EnsoLineChart } from './EnsoLineChart';
+import { EnsoOptionButton } from './EnsoOptionButton';
 
 const ENSO_THRESHOLD = 0.5;
 const CHART_INDICES: EnsoIndexName[] = ['roni', 'oni', 'nino34_weekly', 'mei', 'soi'];
@@ -18,23 +19,6 @@ type RangeId = keyof typeof RANGES;
 function rangeStart(range: RangeId): string | undefined {
   const years = RANGES[range];
   return years === null ? undefined : `${new Date().getUTCFullYear() - years}-01-01`;
-}
-
-function OptionButton({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded px-2 py-1 text-xs transition-colors border ${
-        active
-          ? 'bg-secondary-container/20 text-secondary-container border-secondary-container/40'
-          : 'text-on-surface-variant border-white/10 hover:text-secondary'
-      }`}
-    >
-      {label}
-    </button>
-  );
 }
 
 export function EnsoIndicesChart() {
@@ -59,12 +43,12 @@ export function EnsoIndicesChart() {
       <h3 className="text-lg font-medium mb-3">{t('enso.chart.title')}</h3>
       <div className="flex flex-wrap gap-1 mb-2">
         {CHART_INDICES.map((id) => (
-          <OptionButton key={id} active={index === id} label={t(`enso.indices.${id}`)} onClick={() => setIndex(id)} />
+          <EnsoOptionButton key={id} active={index === id} label={t(`enso.indices.${id}`)} onClick={() => setIndex(id)} />
         ))}
       </div>
       <div className="flex flex-wrap gap-1 mb-3">
         {(Object.keys(RANGES) as RangeId[]).map((id) => (
-          <OptionButton key={id} active={range === id} label={t(`enso.chart.range.${id}`)} onClick={() => setRange(id)} />
+          <EnsoOptionButton key={id} active={range === id} label={t(`enso.chart.range.${id}`)} onClick={() => setRange(id)} />
         ))}
       </div>
       {series.isLoading && <PanelLoading />}

@@ -261,6 +261,90 @@
       "subtitle": "当前事件及同相位最强事件的 RONI 峰值",
       "seasons": "三个月时段：{{seasons}}",
       "current": "进行中"
+    },
+    "brazil": {
+      "title": "对巴西的影响",
+      "subtitle": "各区域的历史规律与季节预报",
+      "intro": "{{phase}}通常在{{season}}带来的影响，以及未来 3 个月的预报。",
+      "neutral": "中性阶段：没有典型的影响规律。各区域的季节预报仍然有效。",
+      "pattern": "典型规律：降水{{rain}}，气温{{temperature}}",
+      "outOfSeason": "不在该区域影响最强的季节。",
+      "noPattern": "当前阶段没有典型规律。",
+      "forecast": "季节预报（距平）",
+      "month": "月份",
+      "rain": "降水",
+      "temperature": "气温",
+      "noForecast": "季节预报暂不可用。",
+      "alerts": "INMET 生效预警：{{count}}",
+      "showOnGlobe": "在地球上查看",
+      "disclaimer": "历史规律依据 CPTEC/INPE 与 INMET 的发布资料。季节预报是概率性的，不能替代官方预警。",
+      "attribution": "预报：{{name}}（{{license}}），运行于 {{date}}",
+      "region": {
+        "north": "北部",
+        "northeast": "东北部",
+        "midwest": "中西部",
+        "southeast": "东南部",
+        "south": "南部"
+      },
+      "season": {
+        "DJF": "12–2月",
+        "MAM": "3–5月",
+        "JJA": "6–8月",
+        "SON": "9–11月"
+      },
+      "level": {
+        "above": "偏多/偏高",
+        "below": "偏少/偏低",
+        "normal": "正常",
+        "irregular": "不规则"
+      },
+      "risk": {
+        "drought": "干旱",
+        "low_rivers": "河流低水位",
+        "fire": "火灾",
+        "smoke": "烟雾",
+        "heat": "高温",
+        "heavy_rain": "强降雨",
+        "flood": "洪涝"
+      },
+      "agreement": {
+        "confirms": "预报相符",
+        "diverges": "预报不符",
+        "neutral": "无明确信号"
+      }
+    },
+    "alerts": {
+      "title": "INMET 预警",
+      "subtitle": "当前及即将生效的官方气象预警",
+      "allRegions": "全部",
+      "allGroups": "全部",
+      "activeUntil": "有效至 {{end}}",
+      "startsAt": "{{start}} 至 {{end}}",
+      "stale": "INMET 未响应；显示最近一次读取（{{time}}）。",
+      "empty": "此筛选条件下没有 INMET 预警。",
+      "source": "来源：{{source}} · 读取于 {{time}}",
+      "cemaden": "CEMADEN 风险地图",
+      "group": {
+        "rain": "降雨",
+        "dry": "干燥天气",
+        "other": "其他"
+      },
+      "severity": {
+        "potential_danger": "潜在危险",
+        "danger": "危险",
+        "great_danger": "重大危险"
+      }
+    },
+    "signals": {
+      "title": "观测信号",
+      "subtitle": "最近 {{days}} 天，按区域",
+      "region": "区域",
+      "fires": "火点",
+      "events": "事件",
+      "alerts": "预警",
+      "globalTemperature": "全球气温距平（{{period}}）：{{value}}",
+      "note": "卫星火点与进行中的自然事件，按近似范围归入各区域。预警：当前生效。",
+      "sources": "来源：{{fires}}、{{temperature}}"
     }
   },
   "analysis": {

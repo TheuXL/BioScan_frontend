@@ -261,6 +261,90 @@
       "subtitle": "RONI peak of the current episode and the strongest of the same phase",
       "seasons": "seasons: {{seasons}}",
       "current": "ongoing"
+    },
+    "brazil": {
+      "title": "Impact on Brazil",
+      "subtitle": "Historical pattern and seasonal forecast by region",
+      "intro": "What {{phase}} usually brings in {{season}} and what the forecast shows for the next 3 months.",
+      "neutral": "Neutral phase: there is no typical impact pattern. The seasonal forecast still applies by region.",
+      "pattern": "Typical pattern: rainfall {{rain}}, temperature {{temperature}}",
+      "outOfSeason": "Outside the season of strongest impact in this region.",
+      "noPattern": "No typical pattern for the current phase.",
+      "forecast": "Seasonal forecast (anomaly)",
+      "month": "Month",
+      "rain": "Rain",
+      "temperature": "Temp.",
+      "noForecast": "Seasonal forecast not available yet.",
+      "alerts": "Active INMET alerts: {{count}}",
+      "showOnGlobe": "Show on globe",
+      "disclaimer": "Historical pattern based on CPTEC/INPE and INMET publications. The seasonal forecast is probabilistic and does not replace official alerts.",
+      "attribution": "Forecast: {{name}} ({{license}}), run on {{date}}",
+      "region": {
+        "north": "North",
+        "northeast": "Northeast",
+        "midwest": "Center-West",
+        "southeast": "Southeast",
+        "south": "South"
+      },
+      "season": {
+        "DJF": "Dec–Feb",
+        "MAM": "Mar–May",
+        "JJA": "Jun–Aug",
+        "SON": "Sep–Nov"
+      },
+      "level": {
+        "above": "above normal",
+        "below": "below normal",
+        "normal": "normal",
+        "irregular": "irregular"
+      },
+      "risk": {
+        "drought": "Drought",
+        "low_rivers": "Low rivers",
+        "fire": "Fire",
+        "smoke": "Smoke",
+        "heat": "Heat",
+        "heavy_rain": "Heavy rain",
+        "flood": "Flooding"
+      },
+      "agreement": {
+        "confirms": "Forecast confirms",
+        "diverges": "Forecast diverges",
+        "neutral": "No clear signal"
+      }
+    },
+    "alerts": {
+      "title": "INMET alerts",
+      "subtitle": "Official weather alerts in effect and upcoming",
+      "allRegions": "All",
+      "allGroups": "All",
+      "activeUntil": "In effect until {{end}}",
+      "startsAt": "From {{start}} to {{end}}",
+      "stale": "INMET did not respond; showing the last reading ({{time}}).",
+      "empty": "No INMET alerts for this filter.",
+      "source": "Source: {{source}} · read {{time}}",
+      "cemaden": "CEMADEN risk map",
+      "group": {
+        "rain": "Rain",
+        "dry": "Dry weather",
+        "other": "Other"
+      },
+      "severity": {
+        "potential_danger": "Potential danger",
+        "danger": "Danger",
+        "great_danger": "Great danger"
+      }
+    },
+    "signals": {
+      "title": "Observed signals",
+      "subtitle": "Last {{days}} days, by region",
+      "region": "Region",
+      "fires": "Fires",
+      "events": "Events",
+      "alerts": "Alerts",
+      "globalTemperature": "Global temperature anomaly ({{period}}): {{value}}",
+      "note": "Satellite fire detections and open natural events, assigned to regions by approximate area. Alerts: in effect now.",
+      "sources": "Sources: {{fires}}, {{temperature}}"
     }
   },
   "analysis": {

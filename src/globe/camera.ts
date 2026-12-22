@@ -3,6 +3,7 @@ import {
   Cartographic,
   Cartesian2,
   Math as CesiumMath,
+  Rectangle,
   type Viewer,
 } from 'cesium';
 
@@ -15,6 +16,14 @@ export function flyToCoordinates(
   viewer.camera.flyTo({
     destination: Cartesian3.fromDegrees(lon, lat, height),
     duration: 1.2,
+  });
+}
+
+export function flyToBbox(viewer: Viewer, [west, south, east, north]: [number, number, number, number]) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  viewer.camera.flyTo({
+    destination: Rectangle.fromDegrees(west, south, east, north),
+    duration: reducedMotion ? 0 : 1.2,
   });
 }
 

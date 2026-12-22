@@ -102,6 +102,130 @@ export interface EnsoProbability {
   elNino: number;
 }
 
+export type BrazilRegion = 'north' | 'northeast' | 'midwest' | 'southeast' | 'south';
+export type ClimateSeason = 'DJF' | 'MAM' | 'JJA' | 'SON';
+export type ImpactLevel = 'above' | 'below' | 'normal' | 'irregular';
+export type ImpactRisk = 'drought' | 'low_rivers' | 'fire' | 'smoke' | 'heat' | 'heavy_rain' | 'flood';
+export type ForecastAgreement = 'confirms' | 'diverges' | 'neutral';
+export type AlertGroup = 'rain' | 'dry' | 'other';
+export type AlertSeverity = 'potential_danger' | 'danger' | 'great_danger';
+export type SignalStatus = 'ok' | 'unavailable';
+export type Bbox = [number, number, number, number];
+
+export interface EnsoSourceLink {
+  name: string;
+  url: string;
+}
+
+export interface RegionalMonth {
+  month: string;
+  precipitationAnomaly: number | null;
+  temperatureAnomaly: number | null;
+}
+
+export interface RegionOutlook {
+  region: BrazilRegion;
+  bbox: Bbox;
+  pattern: {
+    rain: ImpactLevel;
+    temperature: ImpactLevel;
+    risks: ImpactRisk[];
+    suggestedLayers: string[];
+    inSeason: boolean;
+  } | null;
+  forecast: {
+    runDate: string;
+    months: RegionalMonth[];
+    meanPrecipitationAnomaly: number | null;
+    meanTemperatureAnomaly: number | null;
+  } | null;
+  agreement: ForecastAgreement;
+  alerts: {
+    active: number;
+    maxSeverity: AlertSeverity | null;
+  };
+}
+
+export interface BrazilOutlook {
+  phase: EnsoPhase;
+  intensity: EnsoIntensity | null;
+  season: ClimateSeason;
+  regions: RegionOutlook[];
+  sources: EnsoSourceLink[];
+  attribution: EnsoSourceLink & { license: string };
+  updatedAt: string | null;
+}
+
+export interface EnsoAlert {
+  alertId: number;
+  event: string;
+  group: AlertGroup;
+  severity: AlertSeverity;
+  severityLevel: number;
+  color: string;
+  start: string;
+  end: string;
+  states: string[];
+  regions: BrazilRegion[];
+  risks: string[];
+  instructions: string[];
+  source: string;
+  fetchedAt: string;
+  active: boolean;
+}
+
+export interface EnsoAlertFilters {
+  region?: BrazilRegion;
+  group?: AlertGroup;
+}
+
+export interface EnsoAlertsResponse {
+  count: number;
+  stale: boolean;
+  fetchedAt: string | null;
+  source: string;
+  sourceUrl: string;
+  cemadenUrl: string;
+  alerts: EnsoAlert[];
+}
+
+export interface RegionCount {
+  region: BrazilRegion;
+  count: number;
+}
+
+export interface EnsoSignals {
+  days: number;
+  fires: {
+    status: SignalStatus;
+    total: number;
+    byRegion: RegionCount[];
+    latestDate: string | null;
+    source: string;
+  };
+  events: {
+    status: SignalStatus;
+    total: number;
+    byRegion: RegionCount[];
+    fetchedAt: string | null;
+    source: string;
+    sourceUrl: string;
+  };
+  alerts: {
+    total: number;
+    byRegion: RegionCount[];
+    bySeverity: { severity: AlertSeverity; count: number }[];
+    stale: boolean;
+    fetchedAt: string | null;
+  };
+  globalTemperature: {
+    year: number;
+    month: string;
+    anomaly: number;
+    source: string;
+  } | null;
+}
+
 export interface EnsoForecast {
   issuedAt: string;
   alertStatus: string;
@@ -111,7 +235,7 @@ export interface EnsoForecast {
   nextIssue: string | null;
   probabilitiesIssuedAt: string;
   probabilities: EnsoProbability[];
-  sources: { name: string; url: string }[];
+  sources: EnsoSourceLink[];
   iriUrl: string;
   updatedAt: string | null;
 }

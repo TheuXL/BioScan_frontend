@@ -261,6 +261,90 @@
       "subtitle": "RONI-Höchstwert der aktuellen Episode und der stärksten derselben Phase",
       "seasons": "Dreimonatszeiträume: {{seasons}}",
       "current": "laufend"
+    },
+    "brazil": {
+      "title": "Auswirkungen auf Brasilien",
+      "subtitle": "Historisches Muster und saisonale Prognose nach Region",
+      "intro": "Was {{phase}} in {{season}} meist mit sich bringt und was die Prognose für die nächsten 3 Monate zeigt.",
+      "neutral": "Neutrale Phase: Es gibt kein typisches Auswirkungsmuster. Die saisonale Prognose gilt weiterhin je Region.",
+      "pattern": "Typisches Muster: Niederschlag {{rain}}, Temperatur {{temperature}}",
+      "outOfSeason": "Außerhalb der Jahreszeit mit der stärksten Auswirkung in dieser Region.",
+      "noPattern": "Kein typisches Muster für die aktuelle Phase.",
+      "forecast": "Saisonale Prognose (Anomalie)",
+      "month": "Monat",
+      "rain": "Regen",
+      "temperature": "Temp.",
+      "noForecast": "Saisonale Prognose noch nicht verfügbar.",
+      "alerts": "Aktive INMET-Warnungen: {{count}}",
+      "showOnGlobe": "Auf dem Globus zeigen",
+      "disclaimer": "Historisches Muster auf Grundlage von Veröffentlichungen von CPTEC/INPE und INMET. Die saisonale Prognose ist probabilistisch und ersetzt keine amtlichen Warnungen.",
+      "attribution": "Prognose: {{name}} ({{license}}), berechnet am {{date}}",
+      "region": {
+        "north": "Norden",
+        "northeast": "Nordosten",
+        "midwest": "Mittelwesten",
+        "southeast": "Südosten",
+        "south": "Süden"
+      },
+      "season": {
+        "DJF": "Dez–Feb",
+        "MAM": "Mär–Mai",
+        "JJA": "Jun–Aug",
+        "SON": "Sep–Nov"
+      },
+      "level": {
+        "above": "über dem Normalwert",
+        "below": "unter dem Normalwert",
+        "normal": "normal",
+        "irregular": "unregelmäßig"
+      },
+      "risk": {
+        "drought": "Dürre",
+        "low_rivers": "Niedrige Flusspegel",
+        "fire": "Feuer",
+        "smoke": "Rauch",
+        "heat": "Hitze",
+        "heavy_rain": "Starkregen",
+        "flood": "Überschwemmung"
+      },
+      "agreement": {
+        "confirms": "Prognose bestätigt",
+        "diverges": "Prognose weicht ab",
+        "neutral": "Kein klares Signal"
+      }
+    },
+    "alerts": {
+      "title": "INMET-Warnungen",
+      "subtitle": "Amtliche Wetterwarnungen, aktuell und bevorstehend",
+      "allRegions": "Alle",
+      "allGroups": "Alle",
+      "activeUntil": "Gültig bis {{end}}",
+      "startsAt": "Von {{start}} bis {{end}}",
+      "stale": "INMET hat nicht geantwortet; letzte Abfrage wird angezeigt ({{time}}).",
+      "empty": "Keine INMET-Warnungen für diesen Filter.",
+      "source": "Quelle: {{source}} · gelesen {{time}}",
+      "cemaden": "Risikokarte von CEMADEN",
+      "group": {
+        "rain": "Regen",
+        "dry": "Trockenheit",
+        "other": "Sonstige"
+      },
+      "severity": {
+        "potential_danger": "Potenzielle Gefahr",
+        "danger": "Gefahr",
+        "great_danger": "Große Gefahr"
+      }
+    },
+    "signals": {
+      "title": "Beobachtete Signale",
+      "subtitle": "Letzte {{days}} Tage, nach Region",
+      "region": "Region",
+      "fires": "Brände",
+      "events": "Ereignisse",
+      "alerts": "Warnungen",
+      "globalTemperature": "Globale Temperaturanomalie ({{period}}): {{value}}",
+      "note": "Satelliten-Brandherde und offene Naturereignisse, den Regionen nach ungefährer Fläche zugeordnet. Warnungen: jetzt gültig.",
+      "sources": "Quellen: {{fires}}, {{temperature}}"
     }
   },
   "analysis": {
