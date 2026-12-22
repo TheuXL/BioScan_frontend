@@ -122,6 +122,25 @@
       "unit": "Vorkommen",
       "cluster": "Blasen gruppieren Vorkommen; Farbe = IUCN-Kategorie",
       "zoomHint": "Vergrößere die Ansicht, um jedes Vorkommen zu sehen"
+    },
+    "anomalia-sst-gibs": {
+      "name": "Anomalie der Meeresoberflächentemperatur",
+      "description": "Tägliche Anomalie der Meeresoberfläche (NASA GIBS)",
+      "point": "Rot = wärmer als normal; Blau = kälter. Quelle: NASA GIBS / GHRSST MUR",
+      "unit": "Tage",
+      "cluster": "Die Ebene deckt den gesamten Ozean ab, maximaler Zoom 7",
+      "zoomHint": "Richte den äquatorialen Pazifik aus, um die Warmwasserzunge zu sehen",
+      "cool": "Kälter als normal",
+      "neutral": "Nahe am Durchschnitt",
+      "warm": "Wärmer als normal"
+    },
+    "avisos-inmet": {
+      "name": "INMET-Warnungen",
+      "description": "Polygone der noch gültigen amtlichen Wetterwarnungen",
+      "point": "Jedes Polygon = 1 INMET-Warnung; die Farbe folgt der amtlichen Stufe",
+      "unit": "Warnungen",
+      "cluster": "Die Polygone kommen aus dem INMET-Cache; die Liste bleibt ohne Geometrie",
+      "zoomHint": "Vergrößere die Ansicht, um jedes Warnpolygon zu sehen"
     }
   },
   "legend": {
@@ -428,7 +447,11 @@
     "range_other": "{{count}} Tage · bis {{date}}",
     "days_one": "{{count}} Tag",
     "days_other": "{{count}} Tage",
-    "ariaLabel": "Tage des Brandverlaufs"
+    "ariaLabel": "Tage des Brandverlaufs",
+    "sstTitle": "Meeresanomalie · {{date}}",
+    "sstAriaLabel": "Datum der Anomalie der Meeresoberflächentemperatur",
+    "sstOlder": "Vor 30 Tagen",
+    "sstLatest": "Gestern"
   },
   "detail": {
     "title": "Punktdetails",

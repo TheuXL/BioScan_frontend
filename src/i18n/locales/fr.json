@@ -122,6 +122,25 @@
       "unit": "occurrences",
       "cluster": "Les bulles regroupent les occurrences ; couleur = catégorie IUCN",
       "zoomHint": "Zoomez pour voir chaque occurrence"
+    },
+    "anomalia-sst-gibs": {
+      "name": "Anomalie de température de la mer",
+      "description": "Anomalie quotidienne de la surface de la mer (NASA GIBS)",
+      "point": "Rouge = eau plus chaude que la normale ; bleu = plus froide. Source : NASA GIBS / GHRSST MUR",
+      "unit": "jours",
+      "cluster": "La couche couvre tout l’océan, avec un zoom maximum de 7",
+      "zoomHint": "Cadrez le Pacifique équatorial pour voir la langue d’eau chaude",
+      "cool": "Plus froide que la normale",
+      "neutral": "Proche de la moyenne",
+      "warm": "Plus chaude que la normale"
+    },
+    "avisos-inmet": {
+      "name": "Alertes INMET",
+      "description": "Polygones des alertes météo officielles encore en vigueur",
+      "point": "Chaque polygone = 1 alerte INMET ; la couleur suit la sévérité officielle",
+      "unit": "alertes",
+      "cluster": "Les polygones viennent du cache INMET ; la liste reste sans géométrie",
+      "zoomHint": "Zoomez pour voir le polygone de chaque alerte"
     }
   },
   "legend": {
@@ -431,7 +450,11 @@
     "days_one": "{{count}} jour",
     "days_many": "{{count}} jours",
     "days_other": "{{count}} jours",
-    "ariaLabel": "Jours d’historique des incendies"
+    "ariaLabel": "Jours d’historique des incendies",
+    "sstTitle": "Anomalie de la mer · {{date}}",
+    "sstAriaLabel": "Date de l’anomalie de température de la mer",
+    "sstOlder": "Il y a 30 jours",
+    "sstLatest": "Hier"
   },
   "detail": {
     "title": "Détail du point",

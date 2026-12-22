@@ -122,6 +122,25 @@
       "unit": "kejadian",
       "cluster": "Gelembung mengelompokkan kejadian; warna = kategori IUCN",
       "zoomHint": "Perbesar untuk melihat setiap kejadian"
+    },
+    "anomalia-sst-gibs": {
+      "name": "Anomali suhu permukaan laut",
+      "description": "Anomali harian permukaan laut (NASA GIBS)",
+      "point": "Merah = air lebih hangat dari normal; biru = lebih dingin. Sumber: NASA GIBS / GHRSST MUR",
+      "unit": "hari",
+      "cluster": "Lapisan menutupi seluruh samudra, zoom maksimum 7",
+      "zoomHint": "Bingkai Pasifik khatulistiwa untuk melihat lidah air hangat",
+      "cool": "Lebih dingin dari normal",
+      "neutral": "Mendekati rata-rata",
+      "warm": "Lebih hangat dari normal"
+    },
+    "avisos-inmet": {
+      "name": "Peringatan INMET",
+      "description": "Poligon peringatan cuaca resmi yang masih berlaku",
+      "point": "Setiap poligon = 1 peringatan INMET; warna mengikuti tingkat resmi",
+      "unit": "peringatan",
+      "cluster": "Poligon berasal dari cache INMET; daftar tetap tanpa geometri",
+      "zoomHint": "Perbesar untuk melihat poligon setiap peringatan"
     }
   },
   "legend": {
@@ -425,7 +444,11 @@
     "title_other": "Filter waktu · Kebakaran NASA · {{count}} hari terakhir",
     "range_other": "{{count}} hari · hingga {{date}}",
     "days_other": "{{count}} hari",
-    "ariaLabel": "Hari riwayat kebakaran"
+    "ariaLabel": "Hari riwayat kebakaran",
+    "sstTitle": "Anomali laut · {{date}}",
+    "sstAriaLabel": "Tanggal anomali suhu permukaan laut",
+    "sstOlder": "30 hari lalu",
+    "sstLatest": "Kemarin"
   },
   "detail": {
     "title": "Detail titik",
