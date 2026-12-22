@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { PontoGloboV1 } from '../api/types/globe';
+import { defaultSstDate } from '../layers/anomalia-sst-gibs/sstAnomaly';
 import type { AppDomain, LayerStatus, SidebarTab } from '../layers/types';
 
 import type { VisibleBbox } from '../lib/globeLimits';
@@ -12,6 +13,7 @@ interface AppState {
   visibleBbox: VisibleBbox | null;
   cameraHeight: number | null;
   fireDateRange: { startDate: string; endDate: string } | null;
+  sstDate: string;
   layerStatus: Record<string, LayerStatus>;
   layerCounts: Record<string, { count: number; totalMatching?: number }>;
   ui: {
@@ -26,6 +28,7 @@ interface AppState {
   setVisibleBbox: (bbox: VisibleBbox | null) => void;
   setCameraHeight: (height: number | null) => void;
   setFireDateRange: (range: { startDate: string; endDate: string } | null) => void;
+  setSstDate: (date: string) => void;
   setLayerStatus: (id: string, status: LayerStatus) => void;
   setLayerCount: (id: string, count: number, totalMatching?: number) => void;
   setSidebarTab: (tab: SidebarTab) => void;
@@ -42,6 +45,7 @@ export const useAppStore = create<AppState>((set) => ({
   visibleBbox: null,
   cameraHeight: null,
   fireDateRange: null,
+  sstDate: defaultSstDate(),
   layerStatus: {},
   layerCounts: {},
   ui: { sidebarOpen: false, detailOpen: true, sidebarTab: 'layers' },
@@ -103,6 +107,8 @@ export const useAppStore = create<AppState>((set) => ({
   setCameraHeight: (height) => set({ cameraHeight: height }),
 
   setFireDateRange: (range) => set({ fireDateRange: range }),
+
+  setSstDate: (date) => set({ sstDate: date }),
 
   setLayerStatus: (id, status) =>
     set((s) => ({

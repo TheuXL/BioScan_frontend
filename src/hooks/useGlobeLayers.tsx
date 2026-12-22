@@ -5,8 +5,11 @@ import { getLayerById } from '../layers/registry';
 import { useAppStore } from '../store/useAppStore';
 import { useGlobeContext } from '../globe/GlobeContext';
 import { renderLayerPoints, removeLayer } from '../globe/layerRenderer';
+import { removeImageryLayer, showImageryLayer } from '../globe/imageryLayer';
+import { removeAlertPolygons, renderAlertPolygons } from '../globe/alertPolygons';
 import { humanApiError } from '../api/client';
 import { selectPointsForViewport } from '../lib/globeLimits';
+import { SST_ANOMALY_LAYER_ID } from '../layers/anomalia-sst-gibs/sstAnomaly';
 import { useVisibleBbox } from './useVisibleBbox';
 import { useLayerQueryParams } from './useLayerQueryParams';
 
@@ -14,7 +17,7 @@ function isViewerAlive(viewer: Viewer | null): viewer is Viewer {
   return Boolean(viewer && !viewer.isDestroyed() && viewer.scene);
 }
 
-function LayerQuery({ layerId }: { layerId: string }) {
+function PointLayerQuery({ layerId }: { layerId: string }) {
   const layer = getLayerById(layerId);
   const { viewer } = useGlobeContext();
   const setLayerStatus = useAppStore((s) => s.setLayerStatus);
@@ -26,8 +29,8 @@ function LayerQuery({ layerId }: { layerId: string }) {
 
   const query = useQuery({
     queryKey: ['layer', layerId, queryParams],
-    queryFn: () => layer!.fetchFn(queryParams),
-    enabled: !!layer && isViewerAlive(viewer) && layer.disponivel,
+    queryFn: () => layer!.fetchFn!(queryParams),
+    enabled: !!layer?.fetchFn && isViewerAlive(viewer) && layer.disponivel,
     retry: 1,
     staleTime: usesApiBbox ? 30_000 : 120_000,
   });
@@ -95,6 +98,106 @@ function LayerQuery({ layerId }: { layerId: string }) {
   return null;
 }
 
+function GeoJsonLayerQuery({ layerId }: { layerId: string }) {
+  const layer = getLayerById(layerId);
+  const { viewer } = useGlobeContext();
+  const setLayerStatus = useAppStore((s) => s.setLayerStatus);
+  const setLayerCount = useAppStore((s) => s.setLayerCount);
+
+  const query = useQuery({
+    queryKey: ['layer', layerId],
+    queryFn: () => layer!.fetchGeoJsonFn!(),
+    enabled: !!layer?.fetchGeoJsonFn && isViewerAlive(viewer) && layer.disponivel,
+    retry: 1,
+    staleTime: 120_000,
+  });
+
+  useEffect(() => {
+    if (!layer) return;
+    if (query.isLoading) setLayerStatus(layerId, 'loading');
+    else if (query.isError) setLayerStatus(layerId, 'error');
+    else if (query.data) {
+      if (query.data.features.length === 0) setLayerStatus(layerId, 'empty');
+      else setLayerStatus(layerId, 'success');
+      setLayerCount(layerId, query.data.features.length, query.data.count);
+    }
+  }, [query.isLoading, query.isError, query.data, layer, layerId, setLayerStatus, setLayerCount]);
+
+  useEffect(() => {
+    if (!isViewerAlive(viewer) || !query.data) return;
+    const activeViewer = viewer;
+    void renderAlertPolygons(activeViewer, layerId, query.data).catch((err) => {
+      console.warn(`[BioScan] Falha ao desenhar camada ${layerId}:`, err);
+    });
+  }, [viewer, query.data, layerId]);
+
+  useEffect(() => {
+    if (query.isError) {
+      console.warn(`[BioScan] Camada ${layerId}:`, humanApiError(query.error));
+    }
+  }, [query.isError, query.error, layerId]);
+
+  useEffect(() => {
+    return () => {
+      if (!isViewerAlive(viewer)) return;
+      try {
+        removeAlertPolygons(viewer, layerId);
+      } catch {
+        /* ignore */
+      }
+    };
+  }, [viewer, layerId]);
+
+  return null;
+}
+
+function ImageryLayerHost({ layerId }: { layerId: string }) {
+  const layer = getLayerById(layerId);
+  const { viewer } = useGlobeContext();
+  const sstDate = useAppStore((s) => s.sstDate);
+  const setLayerStatus = useAppStore((s) => s.setLayerStatus);
+
+  useEffect(() => {
+    if (!layer?.imagery || !layer.disponivel) return;
+    if (!isViewerAlive(viewer)) return;
+    const date = layerId === SST_ANOMALY_LAYER_ID ? sstDate : undefined;
+    if (!date) return;
+
+    try {
+      showImageryLayer(
+        viewer,
+        layerId,
+        layer.imagery.urlForDate(date),
+        layer.imagery.maximumLevel,
+        layer.imagery.credit,
+      );
+      setLayerStatus(layerId, 'success');
+    } catch (err) {
+      setLayerStatus(layerId, 'error');
+      console.warn(`[BioScan] Falha ao desenhar camada ${layerId}:`, err);
+    }
+
+    return () => {
+      if (!isViewerAlive(viewer)) return;
+      try {
+        removeImageryLayer(viewer, layerId);
+      } catch {
+        /* ignore */
+      }
+    };
+  }, [viewer, layer, layerId, sstDate, setLayerStatus]);
+
+  return null;
+}
+
+function LayerHost({ layerId }: { layerId: string }) {
+  const layer = getLayerById(layerId);
+  if (!layer) return null;
+  if (layer.mode === 'imagery') return <ImageryLayerHost layerId={layerId} />;
+  if (layer.mode === 'geoJson') return <GeoJsonLayerQuery layerId={layerId} />;
+  return <PointLayerQuery layerId={layerId} />;
+}
+
 export function useGlobeLayers() {
   const activeLayerIds = useAppStore((s) => s.activeLayerIds);
   const { viewer } = useGlobeContext();
@@ -120,6 +223,15 @@ export function useGlobeLayers() {
     for (const id of toRemove) {
       try {
         removeLayer(activeViewer, id);
+        removeAlertPolygons(activeViewer, id);
+      } catch {
+        /* ignore */
+      }
+    }
+
+    if (!activeSet.has(SST_ANOMALY_LAYER_ID)) {
+      try {
+        removeImageryLayer(activeViewer, SST_ANOMALY_LAYER_ID);
       } catch {
         /* ignore */
       }
@@ -129,7 +241,7 @@ export function useGlobeLayers() {
   return (
     <>
       {activeLayerIds.map((id) => (
-        <LayerQuery key={id} layerId={id} />
+        <LayerHost key={id} layerId={id} />
       ))}
     </>
   );

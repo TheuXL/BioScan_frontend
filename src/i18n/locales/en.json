@@ -122,6 +122,25 @@
       "unit": "occurrences",
       "cluster": "Bubbles group occurrences; color = IUCN category",
       "zoomHint": "Zoom in to see each occurrence"
+    },
+    "anomalia-sst-gibs": {
+      "name": "Sea surface temperature anomaly",
+      "description": "Daily sea surface temperature anomaly (NASA GIBS)",
+      "point": "Red = warmer than normal water; blue = cooler. Source: NASA GIBS / GHRSST MUR",
+      "unit": "days",
+      "cluster": "The layer covers the whole ocean, with a maximum zoom of 7",
+      "zoomHint": "Frame the equatorial Pacific to see the warm-water tongue",
+      "cool": "Cooler than normal",
+      "neutral": "Near average",
+      "warm": "Warmer than normal"
+    },
+    "avisos-inmet": {
+      "name": "INMET alerts",
+      "description": "Polygons of official weather alerts still in force",
+      "point": "Each polygon = 1 INMET alert; color follows the official severity",
+      "unit": "alerts",
+      "cluster": "Polygons come from the INMET cache; the alert list stays without geometry",
+      "zoomHint": "Zoom in to see each alert polygon"
     }
   },
   "legend": {
@@ -428,7 +447,11 @@
     "range_other": "{{count}} days · until {{date}}",
     "days_one": "{{count}} day",
     "days_other": "{{count}} days",
-    "ariaLabel": "Days of wildfire history"
+    "ariaLabel": "Days of wildfire history",
+    "sstTitle": "Sea anomaly · {{date}}",
+    "sstAriaLabel": "Date of the sea surface temperature anomaly",
+    "sstOlder": "30 days ago",
+    "sstLatest": "Yesterday"
   },
   "detail": {
     "title": "Point details",

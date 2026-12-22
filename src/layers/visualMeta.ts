@@ -34,6 +34,20 @@ export const LAYER_VISUAL_META: Record<string, LayerVisualMeta> = {
   'eventos-naturais': {},
   'estacoes-openaq': {},
   'geleiras-glims': {},
+  'anomalia-sst-gibs': {
+    colorScale: [
+      { color: '#2B6CB0', labelKey: 'layers.anomalia-sst-gibs.cool' },
+      { color: '#E2E8F0', labelKey: 'layers.anomalia-sst-gibs.neutral' },
+      { color: '#E53E3E', labelKey: 'layers.anomalia-sst-gibs.warm' },
+    ],
+  },
+  'avisos-inmet': {
+    colorScale: [
+      { color: '#FFFE00', labelKey: 'enso.alerts.severity.potential_danger' },
+      { color: '#FF8C00', labelKey: 'enso.alerts.severity.danger' },
+      { color: '#FF0000', labelKey: 'enso.alerts.severity.great_danger' },
+    ],
+  },
 };
 
 export function getLayerVisualMeta(layerId: string): LayerVisualMeta | undefined {

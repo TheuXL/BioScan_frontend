@@ -233,6 +233,36 @@ export interface EnsoNewsItem {
   link: string;
 }
 
+export interface EnsoAlertGeometryFeature {
+  type: 'Feature';
+  geometry: {
+    type: string;
+    coordinates: unknown;
+  };
+  properties: {
+    alertId: number;
+    event: string;
+    severity: AlertSeverity;
+    severityLevel: number;
+    color: string;
+    start: string;
+    end: string;
+    states: string[];
+    regions: BrazilRegion[];
+    active: boolean;
+  };
+}
+
+export interface EnsoAlertGeometryResponse {
+  type: 'FeatureCollection';
+  count: number;
+  stale: boolean;
+  fetchedAt: string | null;
+  source: string;
+  sourceUrl: string;
+  features: EnsoAlertGeometryFeature[];
+}
+
 export interface EnsoNewsResponse {
   count: number;
   limit: number;

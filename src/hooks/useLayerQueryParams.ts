@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { SST_ANOMALY_LAYER_ID } from '../layers/anomalia-sst-gibs/sstAnomaly';
 import { getLayerById } from '../layers/registry';
 import { useAppStore } from '../store/useAppStore';
 import {
@@ -13,6 +14,7 @@ import {
 export function useLayerQueryParams(layerId: string) {
   const layer = getLayerById(layerId);
   const fireDateRange = useAppStore((s) => s.fireDateRange);
+  const sstDate = useAppStore((s) => s.sstDate);
   const visibleBbox = useAppStore((s) => s.visibleBbox);
   const cameraHeight = useAppStore((s) => s.cameraHeight);
 
@@ -38,6 +40,7 @@ export function useLayerQueryParams(layerId: string) {
     ...(layerId === 'incendio-nasa' && fireDateRange
       ? { startDate: fireDateRange.startDate, endDate: fireDateRange.endDate }
       : {}),
+    ...(layerId === SST_ANOMALY_LAYER_ID ? { date: sstDate } : {}),
   };
 
   return { queryParams, usesApiBbox, apiBboxQuery };

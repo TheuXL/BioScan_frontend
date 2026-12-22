@@ -1,3 +1,4 @@
+import { fetchEnsoAlertGeometry } from '../api/endpoints/enso';
 import { fetchFireNasa } from '../api/endpoints/fire';
 import { fetchSismos, fetchEspeciesAmeacadas } from '../api/endpoints/globe';
 import { fetchOceanEpa } from '../api/endpoints/ocean';
@@ -9,6 +10,12 @@ import {
   GLOBE_DEFAULT_LIMIT,
   GLOBE_PAGE_SIZE,
 } from '../lib/globeLimits';
+import {
+  SST_ANOMALY_CREDIT,
+  SST_ANOMALY_LAYER_ID,
+  SST_ANOMALY_MAX_LEVEL,
+  sstAnomalyTileUrl,
+} from './anomalia-sst-gibs/sstAnomaly';
 import type { GlobeLayerDefinition, AppDomain } from './types';
 import type { RespostaCamadaGloboV1 } from '../api/types/globe';
 
@@ -111,6 +118,32 @@ export const LAYER_REGISTRY: GlobeLayerDefinition[] = [
     supportsViewportFilter: true,
     reportId: 'ameacada_gbif',
     fetchFn: (q) => fetchEspeciesAmeacadas(Number(q?.limit ?? GLOBE_DEFAULT_LIMIT), q),
+  },
+  {
+    id: SST_ANOMALY_LAYER_ID,
+    dominio: 'enso',
+    mode: 'imagery',
+    endpoint: 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies',
+    corAccent: '#FF6B4A',
+    disponivel: true,
+    supportsTimeFilter: true,
+    reportId: 'anomalia_sst',
+    imagery: {
+      maximumLevel: SST_ANOMALY_MAX_LEVEL,
+      credit: SST_ANOMALY_CREDIT,
+      urlForDate: sstAnomalyTileUrl,
+    },
+  },
+  {
+    id: 'avisos-inmet',
+    dominio: 'enso',
+    mode: 'geoJson',
+    endpoint: '/api/enso/alerts/geometry',
+    corAccent: '#FFFE00',
+    disponivel: true,
+    requiresMongo: true,
+    reportId: 'aviso_inmet',
+    fetchGeoJsonFn: () => fetchEnsoAlertGeometry(),
   },
 ];
 

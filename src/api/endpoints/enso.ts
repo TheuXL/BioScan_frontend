@@ -2,6 +2,7 @@ import { apiGet } from '../client';
 import type {
   BrazilOutlook,
   EnsoAlertFilters,
+  EnsoAlertGeometryResponse,
   EnsoAlertsResponse,
   EnsoEpisodesResponse,
   EnsoForecast,
@@ -34,6 +35,10 @@ export function fetchEnsoBrazilOutlook() {
 
 export function fetchEnsoAlerts(filters: EnsoAlertFilters) {
   return apiGet<EnsoAlertsResponse>('/api/enso/alerts', { ...filters });
+}
+
+export function fetchEnsoAlertGeometry(filters: EnsoAlertFilters = {}) {
+  return apiGet<EnsoAlertGeometryResponse>('/api/enso/alerts/geometry', { ...filters });
 }
 
 export function fetchEnsoSignals(days: number) {

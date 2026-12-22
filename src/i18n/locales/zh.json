@@ -122,6 +122,25 @@
       "unit": "条记录",
       "cluster": "气泡聚合记录；颜色 = IUCN 类别",
       "zoomHint": "放大以查看每条记录"
+    },
+    "anomalia-sst-gibs": {
+      "name": "海表温度异常",
+      "description": "每日海表温度异常（NASA GIBS）",
+      "point": "红色 = 海水偏暖；蓝色 = 偏冷。来源：NASA GIBS / GHRSST MUR",
+      "unit": "天",
+      "cluster": "该图层覆盖整个海洋，最大缩放为 7",
+      "zoomHint": "对准赤道太平洋即可看到暖水舌",
+      "cool": "偏冷",
+      "neutral": "接近平均",
+      "warm": "偏暖"
+    },
+    "avisos-inmet": {
+      "name": "INMET 预警",
+      "description": "仍在生效的官方气象预警多边形",
+      "point": "每个多边形 = 1 条 INMET 预警；颜色对应官方严重程度",
+      "unit": "条预警",
+      "cluster": "多边形来自 INMET 缓存；列表仍不含几何信息",
+      "zoomHint": "放大以查看每条预警的范围"
     }
   },
   "legend": {
@@ -425,7 +444,11 @@
     "title_other": "时间筛选 · NASA 火灾 · 最近 {{count}} 天",
     "range_other": "{{count}} 天 · 截至 {{date}}",
     "days_other": "{{count}} 天",
-    "ariaLabel": "火灾历史天数"
+    "ariaLabel": "火灾历史天数",
+    "sstTitle": "海洋异常 · {{date}}",
+    "sstAriaLabel": "海表温度异常的日期",
+    "sstOlder": "30 天前",
+    "sstLatest": "昨天"
   },
   "detail": {
     "title": "点位详情",

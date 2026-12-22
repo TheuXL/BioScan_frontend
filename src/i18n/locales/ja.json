@@ -122,6 +122,25 @@
       "unit": "件の記録",
       "cluster": "バブルは記録をまとめたもの。色 = IUCN カテゴリー",
       "zoomHint": "ズームインすると各記録が表示されます"
+    },
+    "anomalia-sst-gibs": {
+      "name": "海面水温の偏差",
+      "description": "海面水温の日次偏差（NASA GIBS）",
+      "point": "赤 = 平年より暖かい海水、青 = 冷たい。出典: NASA GIBS / GHRSST MUR",
+      "unit": "日",
+      "cluster": "レイヤーは海洋全体を覆い、最大ズームは 7 です",
+      "zoomHint": "赤道太平洋を表示して暖水の舌を確認できます",
+      "cool": "平年より冷たい",
+      "neutral": "平年並み",
+      "warm": "平年より暖かい"
+    },
+    "avisos-inmet": {
+      "name": "INMET の警報",
+      "description": "現在有効な公式気象警報のポリゴン",
+      "point": "各ポリゴン = INMET の警報 1 件。色は公式の深刻度に従います",
+      "unit": "件の警報",
+      "cluster": "ポリゴンは INMET のキャッシュから読み込み、一覧には形状を含めません",
+      "zoomHint": "ズームインすると各警報の範囲が表示されます"
     }
   },
   "legend": {
@@ -425,7 +444,11 @@
     "title_other": "期間フィルター · NASA 火災 · 過去 {{count}} 日",
     "range_other": "{{count}} 日間 · {{date}} まで",
     "days_other": "{{count}} 日",
-    "ariaLabel": "火災履歴の日数"
+    "ariaLabel": "火災履歴の日数",
+    "sstTitle": "海面偏差 · {{date}}",
+    "sstAriaLabel": "海面水温偏差の日付",
+    "sstOlder": "30日前",
+    "sstLatest": "昨日"
   },
   "detail": {
     "title": "地点の詳細",

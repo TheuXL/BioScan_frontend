@@ -11,6 +11,7 @@ import { AppFooter } from './AppFooter';
 import { LayerLegend } from './LayerLegend';
 import { CesiumGlobe } from '../../globe/CesiumGlobe';
 import { GlobeLayersHost } from '../../hooks/useGlobeLayers';
+import { useEnsoGlobe } from '../../hooks/useEnsoGlobe';
 import { useAppStore } from '../../store/useAppStore';
 import { fetchGlobeIndex, fetchHealth } from '../../api/endpoints/globe';
 import { LAYER_REGISTRY } from '../../layers/registry';
@@ -26,6 +27,7 @@ export function AppShell() {
   const selectedPoint = useAppStore((s) => s.selectedPoint);
   const pickedLocation = useAppStore((s) => s.pickedLocation);
   const detailVisible = Boolean(selectedPoint || pickedLocation);
+  useEnsoGlobe();
 
   const healthQuery = useQuery({
     queryKey: ['health'],
@@ -54,6 +56,8 @@ export function AppShell() {
       if (layer.id === 'sismos') disponivel = true;
       if (layer.id === 'eventos-naturais') disponivel = true;
       if (layer.id === 'geleiras-glims') disponivel = true;
+      if (layer.id === 'anomalia-sst-gibs') disponivel = true;
+      if (layer.id === 'avisos-inmet') disponivel = mongoOk;
       layer.disponivel = disponivel;
     }
   }, [indexQuery.data, healthQuery.data]);

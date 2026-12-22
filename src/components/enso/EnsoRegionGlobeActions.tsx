@@ -6,6 +6,8 @@ import { useGlobeContext } from '../../globe/GlobeContext';
 import { useAppStore } from '../../store/useAppStore';
 import { EnsoOptionButton } from './EnsoOptionButton';
 
+const ALERTS_LAYER_ID = 'avisos-inmet';
+
 interface EnsoRegionGlobeActionsProps {
   bbox: Bbox;
   layers: string[];
@@ -17,10 +19,12 @@ export function EnsoRegionGlobeActions({ bbox, layers }: EnsoRegionGlobeActionsP
   const activeLayerIds = useAppStore((s) => s.activeLayerIds);
   const toggleLayer = useAppStore((s) => s.toggleLayer);
 
+  const globeLayers = [...layers, ALERTS_LAYER_ID];
+
   const showOnGlobe = () => {
     if (!viewer) return;
     flyToBbox(viewer, bbox);
-    layers.filter((id) => !activeLayerIds.includes(id)).forEach((id) => toggleLayer(id));
+    globeLayers.filter((id) => !activeLayerIds.includes(id)).forEach((id) => toggleLayer(id));
   };
 
   return (
@@ -34,7 +38,7 @@ export function EnsoRegionGlobeActions({ bbox, layers }: EnsoRegionGlobeActionsP
         <Globe2 className="w-3 h-3" aria-hidden />
         {t('enso.brazil.showOnGlobe')}
       </button>
-      {layers.map((id) => (
+      {globeLayers.map((id) => (
         <EnsoOptionButton
           key={id}
           active={activeLayerIds.includes(id)}
