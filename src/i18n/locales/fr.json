@@ -22,24 +22,24 @@
   },
   "domains": {
     "fire": {
-      "short": "Feu",
-      "label": "Feu & Séismes",
-      "analysis": "Feu, chaleur et séismes"
+      "short": "Incendies et séismes",
+      "label": "Incendies, séismes et événements",
+      "analysis": "Incendies, séismes et événements naturels"
     },
     "ocean": {
-      "short": "Océan",
-      "label": "Océan & Glace",
-      "analysis": "Océan et glace"
+      "short": "Océan et glace",
+      "label": "Océan et glaciers",
+      "analysis": "Déchets marins et glaciers"
     },
     "climate": {
-      "short": "Climat",
-      "label": "Climat",
-      "analysis": "Climat et air"
+      "short": "Qualité de l’air",
+      "label": "Qualité de l’air",
+      "analysis": "Qualité de l’air"
     },
     "forests": {
-      "short": "Forêts",
-      "label": "Forêts",
-      "analysis": "Forêts et vivant"
+      "short": "Biodiversité",
+      "label": "Biodiversité",
+      "analysis": "Espèces menacées"
     },
     "enso": {
       "short": "El Niño",

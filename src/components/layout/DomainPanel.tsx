@@ -290,11 +290,11 @@ function ForestsPanel() {
 export function DomainPanel({ domain }: DomainPanelProps) {
   const hasActive = useHasActiveDomainLayers(domain);
   const wrapper =
-    'relative z-20 flex-1 flex flex-col items-end p-4 md:p-8 gap-4 pt-8 pointer-events-none w-full max-w-sm ml-auto';
+    'relative z-20 flex-1 flex flex-col items-stretch md:items-end p-3 md:p-6 lg:p-8 gap-3 md:gap-4 pt-3 md:pt-6 lg:pt-8 pointer-events-none w-full max-w-none md:max-w-xs lg:max-w-sm ml-auto max-h-[22vh] md:max-h-[calc(100dvh-18.5rem)] lg:max-h-[calc(100dvh-7rem)] overflow-y-auto';
 
   if (domain === 'enso') {
     return (
-      <div className={`${wrapper} max-h-[calc(100dvh-7rem)] overflow-y-auto pointer-events-auto`}>
+      <div className={`${wrapper} pointer-events-auto`}>
         <EnsoPanel />
       </div>
     );
@@ -310,7 +310,7 @@ export function DomainPanel({ domain }: DomainPanelProps) {
 
   if (domain === 'fire') {
     return (
-      <div className={`${wrapper} max-w-md`}>
+      <div className={`${wrapper} lg:max-w-md`}>
         <FirePanel />
       </div>
     );

@@ -22,24 +22,24 @@
   },
   "domains": {
     "fire": {
-      "short": "火灾",
-      "label": "火灾与地震",
-      "analysis": "火灾、热点与地震"
+      "short": "火灾与地震",
+      "label": "火灾、地震与事件",
+      "analysis": "火灾、地震与自然事件"
     },
     "ocean": {
-      "short": "海洋",
+      "short": "海洋与冰川",
       "label": "海洋与冰川",
-      "analysis": "海洋与冰川"
+      "analysis": "海洋垃圾与冰川"
     },
     "climate": {
-      "short": "气候",
-      "label": "气候",
-      "analysis": "气候与空气"
+      "short": "空气质量",
+      "label": "空气质量",
+      "analysis": "空气质量"
     },
     "forests": {
-      "short": "森林",
-      "label": "森林",
-      "analysis": "森林与生物"
+      "short": "生物多样性",
+      "label": "生物多样性",
+      "analysis": "受威胁物种"
     },
     "enso": {
       "short": "厄尔尼诺",

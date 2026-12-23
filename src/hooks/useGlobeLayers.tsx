@@ -9,7 +9,7 @@ import { removeImageryLayer, showImageryLayer } from '../globe/imageryLayer';
 import { removeAlertPolygons, renderAlertPolygons } from '../globe/alertPolygons';
 import { humanApiError } from '../api/client';
 import { selectPointsForViewport } from '../lib/globeLimits';
-import { SST_ANOMALY_LAYER_ID } from '../layers/anomalia-sst-gibs/sstAnomaly';
+import { resolveLatestSstDate, SST_ANOMALY_LAYER_ID } from '../layers/anomalia-sst-gibs/sstAnomaly';
 import { useVisibleBbox } from './useVisibleBbox';
 import { useLayerQueryParams } from './useLayerQueryParams';
 
@@ -155,12 +155,22 @@ function ImageryLayerHost({ layerId }: { layerId: string }) {
   const layer = getLayerById(layerId);
   const { viewer } = useGlobeContext();
   const sstDate = useAppStore((s) => s.sstDate);
+  const sstEndDate = useAppStore((s) => s.sstEndDate);
   const setLayerStatus = useAppStore((s) => s.setLayerStatus);
 
   useEffect(() => {
     if (!layer?.imagery || !layer.disponivel) return;
     if (!isViewerAlive(viewer)) return;
-    const date = layerId === SST_ANOMALY_LAYER_ID ? sstDate : undefined;
+    if (layerId === SST_ANOMALY_LAYER_ID && !sstEndDate) {
+      setLayerStatus(layerId, 'loading');
+      return;
+    }
+    const date =
+      layerId === SST_ANOMALY_LAYER_ID
+        ? sstEndDate && sstDate > sstEndDate
+          ? sstEndDate
+          : sstDate
+        : undefined;
     if (!date) return;
 
     try {
@@ -185,7 +195,7 @@ function ImageryLayerHost({ layerId }: { layerId: string }) {
         /* ignore */
       }
     };
-  }, [viewer, layer, layerId, sstDate, setLayerStatus]);
+  }, [viewer, layer, layerId, sstDate, sstEndDate, setLayerStatus]);
 
   return null;
 }
@@ -200,9 +210,31 @@ function LayerHost({ layerId }: { layerId: string }) {
 
 export function useGlobeLayers() {
   const activeLayerIds = useAppStore((s) => s.activeLayerIds);
+  const sstDate = useAppStore((s) => s.sstDate);
+  const sstEndDate = useAppStore((s) => s.sstEndDate);
+  const setSstDate = useAppStore((s) => s.setSstDate);
+  const setSstEndDate = useAppStore((s) => s.setSstEndDate);
   const { viewer } = useGlobeContext();
 
   useVisibleBbox();
+
+  useEffect(() => {
+    if (!activeLayerIds.includes(SST_ANOMALY_LAYER_ID)) return;
+    let cancelled = false;
+    void resolveLatestSstDate()
+      .then((endDate) => {
+        if (cancelled) return;
+        setSstEndDate(endDate);
+        if (!sstEndDate || sstDate > endDate) setSstDate(endDate);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setSstEndDate(sstDate);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLayerIds, setSstDate, setSstEndDate, sstDate, sstEndDate]);
 
   useEffect(() => {
     if (!isViewerAlive(viewer)) return;

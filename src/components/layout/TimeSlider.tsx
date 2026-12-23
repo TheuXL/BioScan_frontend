@@ -6,7 +6,6 @@ import { fetchFiresSyncStatus } from '../../api/endpoints/fire';
 import {
   SST_ANOMALY_DAYS,
   SST_ANOMALY_LAYER_ID,
-  defaultSstDate,
   sstDateOffset,
 } from '../../layers/anomalia-sst-gibs/sstAnomaly';
 
@@ -54,14 +53,14 @@ function FireTimeSlider({ endDate }: { endDate: string }) {
   }, [days, endDate, fireDateRange, setFireDateRange]);
 
   return (
-    <div className="glass-panel mx-auto max-w-4xl rounded-xl p-4 pointer-events-auto">
-      <p className="font-label text-outline text-xs mb-3 uppercase">
+    <div className="glass-panel mx-auto w-full max-w-4xl rounded-xl p-3 md:p-4 pointer-events-auto">
+      <p className="font-label text-outline text-xs mb-2 md:mb-3 uppercase">
         {t('timeSlider.title', { count: days })}
       </p>
       <div className="flex flex-col gap-2">
-        <div className="flex justify-between font-label text-outline text-xs">
-          <span>{fireDateRange?.startDate ?? rangeFromDays(endDate, days).startDate}</span>
-          <span className="text-secondary-container font-bold">
+        <div className="flex justify-between gap-3 font-label text-outline text-xs">
+          <span className="whitespace-nowrap">{fireDateRange?.startDate ?? rangeFromDays(endDate, days).startDate}</span>
+          <span className="text-secondary-container font-bold whitespace-nowrap">
             {t('timeSlider.range', { count: days, date: fireDateRange?.endDate ?? endDate })}
           </span>
         </div>
@@ -86,24 +85,27 @@ function FireTimeSlider({ endDate }: { endDate: string }) {
 function SstTimeSlider() {
   const { t } = useTranslation();
   const sstDate = useAppStore((s) => s.sstDate);
+  const sstEndDate = useAppStore((s) => s.sstEndDate);
   const setSstDate = useAppStore((s) => s.setSstDate);
-  const endDate = defaultSstDate();
   const [daysBack, setDaysBack] = useState(0);
   const sliderValue = SST_ANOMALY_DAYS - 1 - daysBack;
 
   useEffect(() => {
-    setSstDate(sstDateOffset(endDate, daysBack));
-  }, [daysBack, endDate, setSstDate]);
+    if (!sstEndDate) return;
+    setSstDate(sstDateOffset(sstEndDate, daysBack));
+  }, [daysBack, sstEndDate, setSstDate]);
+
+  if (!sstEndDate) return null;
 
   return (
-    <div className="glass-panel mx-auto max-w-4xl rounded-xl p-4 pointer-events-auto">
-      <p className="font-label text-outline text-xs mb-3 uppercase">
+    <div className="glass-panel mx-auto w-full max-w-4xl rounded-xl p-3 md:p-4 pointer-events-auto">
+      <p className="font-label text-outline text-xs mb-2 md:mb-3 uppercase">
         {t('timeSlider.sstTitle', { date: sstDate })}
       </p>
       <div className="flex flex-col gap-2">
-        <div className="flex justify-between font-label text-outline text-xs">
-          <span>{sstDateOffset(endDate, SST_ANOMALY_DAYS - 1)}</span>
-          <span className="text-secondary-container font-bold">{sstDate}</span>
+        <div className="flex justify-between gap-3 font-label text-outline text-xs">
+          <span className="whitespace-nowrap">{sstDateOffset(sstEndDate, SST_ANOMALY_DAYS - 1)}</span>
+          <span className="text-secondary-container font-bold whitespace-nowrap">{sstDate}</span>
         </div>
         <input
           type="range"
@@ -124,12 +126,13 @@ function SstTimeSlider() {
 }
 
 export function TimeSlider() {
+  const activeDomain = useAppStore((s) => s.activeDomain);
   const activeLayerIds = useAppStore((s) => s.activeLayerIds);
   const fireDateRange = useAppStore((s) => s.fireDateRange);
   const setFireDateRange = useAppStore((s) => s.setFireDateRange);
 
-  const fireActive = activeLayerIds.includes('incendio-nasa');
-  const sstActive = activeLayerIds.includes(SST_ANOMALY_LAYER_ID);
+  const fireActive = activeDomain === 'fire' && activeLayerIds.includes('incendio-nasa');
+  const sstActive = activeDomain === 'enso' && activeLayerIds.includes(SST_ANOMALY_LAYER_ID);
 
   const syncStatus = useQuery({
     queryKey: ['fires', 'sync-status'],
@@ -152,7 +155,7 @@ export function TimeSlider() {
   if (!fireActive && !sstActive) return null;
 
   return (
-    <div className="absolute bottom-16 left-0 md:left-80 right-0 md:right-96 px-4 md:px-8 z-30 pointer-events-none">
+    <div className="absolute bottom-[6.75rem] lg:bottom-16 left-0 lg:left-80 right-0 md:right-80 lg:right-96 px-3 md:px-6 lg:px-8 z-30 pointer-events-none">
       <div className="flex flex-col gap-2">
         {sstActive && <SstTimeSlider />}
         {fireActive && <FireTimeSlider endDate={endDate} />}

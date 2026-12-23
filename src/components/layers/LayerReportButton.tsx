@@ -46,7 +46,7 @@ export function LayerReportButton({ layerId, layerName, reportId }: LayerReportB
     <div className="mt-2">
       <button
         type="button"
-        className="flex items-center gap-1 text-xs text-secondary-container hover:underline"
+        className="min-h-11 flex items-center gap-1.5 text-xs text-secondary-container hover:underline"
         onClick={(e) => {
           e.preventDefault();
           setIsOpen(true);

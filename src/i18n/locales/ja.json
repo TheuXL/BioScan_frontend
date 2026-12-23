@@ -22,24 +22,24 @@
   },
   "domains": {
     "fire": {
-      "short": "火災",
-      "label": "火災と地震",
-      "analysis": "火災・熱・地震"
+      "short": "火災と地震",
+      "label": "火災・地震・自然災害",
+      "analysis": "火災、地震、自然災害"
     },
     "ocean": {
-      "short": "海洋",
+      "short": "海洋と氷河",
       "label": "海洋と氷河",
-      "analysis": "海洋と氷河"
+      "analysis": "海洋ごみと氷河"
     },
     "climate": {
-      "short": "気候",
-      "label": "気候",
-      "analysis": "気候と大気"
+      "short": "大気質",
+      "label": "大気質",
+      "analysis": "大気質"
     },
     "forests": {
-      "short": "森林",
-      "label": "森林",
-      "analysis": "森林と生物"
+      "short": "生物多様性",
+      "label": "生物多様性",
+      "analysis": "絶滅危惧種"
     },
     "enso": {
       "short": "エルニーニョ",
