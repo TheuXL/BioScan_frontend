@@ -58,7 +58,10 @@ export async function apiGetBlob(
   const res = await fetch(url.toString());
   if (!res.ok) throw new ApiError(res.status, await res.json().catch(() => ({})));
   const disposition = res.headers.get('Content-Disposition') ?? '';
-  const fileName = /filename="?([^";]+)"?/i.exec(disposition)?.[1];
+  const encodedName = /filename\*=UTF-8''([^;]+)/i.exec(disposition)?.[1];
+  const fileName = encodedName
+    ? decodeURIComponent(encodedName)
+    : /filename="?([^";]+)"?/i.exec(disposition)?.[1];
   return { blob: await res.blob(), fileName };
 }
 
