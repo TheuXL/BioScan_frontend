@@ -5,9 +5,9 @@ import { GlassCard } from '../ui/GlassCard';
 
 const SECTIONS = ['what', 'ocean', 'brazil', 'reading'] as const;
 
-export function EnsoExplainer() {
+export function EnsoExplainer({ detailed = false }: { detailed?: boolean }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(detailed);
 
   return (
     <GlassCard active className="w-full pointer-events-auto">

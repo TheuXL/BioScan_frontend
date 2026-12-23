@@ -31,7 +31,7 @@ function EnsoRegionForecast({ forecast }: { forecast: NonNullable<RegionOutlook[
   );
 }
 
-export function EnsoRegionCard({ outlook }: { outlook: RegionOutlook }) {
+export function EnsoRegionCard({ outlook, showGlobeActions = true }: { outlook: RegionOutlook; showGlobeActions?: boolean }) {
   const { t } = useTranslation();
   const { pattern, forecast, alerts } = outlook;
 
@@ -76,7 +76,9 @@ export function EnsoRegionCard({ outlook }: { outlook: RegionOutlook }) {
           </DataChip>
         )}
       </div>
-      <EnsoRegionGlobeActions bbox={outlook.bbox} layers={pattern?.suggestedLayers ?? []} />
+      {showGlobeActions && (
+        <EnsoRegionGlobeActions bbox={outlook.bbox} layers={pattern?.suggestedLayers ?? []} />
+      )}
     </article>
   );
 }

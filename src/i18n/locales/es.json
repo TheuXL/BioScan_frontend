@@ -273,7 +273,8 @@
       "probabilityAria": "{{period}}: La Niña {{laNina}}, Neutral {{neutral}}, El Niño {{elNino}}",
       "nextIssue": "Próxima actualización: {{date}}",
       "discussionLink": "Discusión oficial del CPC",
-      "iriLink": "Pronósticos de los modelos (IRI)"
+      "iriLink": "Pronósticos de los modelos (IRI)",
+      "discussion": "Discusión oficial"
     },
     "episodes": {
       "title": "Comparar con episodios históricos",
@@ -352,7 +353,8 @@
         "potential_danger": "Peligro potencial",
         "danger": "Peligro",
         "great_danger": "Gran peligro"
-      }
+      },
+      "allSeverities": "Todas las severidades"
     },
     "signals": {
       "title": "Señales observadas",
@@ -363,7 +365,8 @@
       "alerts": "Avisos",
       "globalTemperature": "Anomalía global de temperatura ({{period}}): {{value}}",
       "note": "Focos detectados por satélite y eventos naturales abiertos, asignados a las regiones por área aproximada. Avisos: vigentes ahora.",
-      "sources": "Fuentes: {{fires}}, {{temperature}}"
+      "sources": "Fuentes: {{fires}}, {{temperature}}",
+      "days": "{{days}} días"
     },
     "news": {
       "title": "Noticias",
@@ -371,8 +374,9 @@
       "empty": "No hay noticias recientes sobre el fenómeno.",
       "stale": "Lista actualizada {{time}}. La última recolección falló o se retrasó.",
       "meta": "{{source}} · {{date}}",
-      "note": "Solo título, medio, fecha y enlace. El contenido permanece en el sitio de origen.",
-      "source": "Fuente: {{source}} · {{time}}"
+      "note": "Titular, medio, fecha, enlace, capa y un extracto cuando la fuente lo informa. El texto completo permanece en el sitio de origen.",
+      "source": "Fuente: {{source}} · {{time}}",
+      "allSources": "Todas las fuentes"
     },
     "explainer": {
       "title": "Qué es el ENSO",
@@ -392,6 +396,57 @@
       "reading": {
         "title": "Cómo leer el panel",
         "body": "El estado actual y los índices están medidos. El pronóstico oficial viene del CPC. La expectativa regional combina el patrón histórico con la anomalía estacional. Los avisos son del INMET. Las noticias muestran solo título, medio, fecha y enlace."
+      }
+    },
+    "views": {
+      "open": "Ver detalles",
+      "back": "Volver al panel",
+      "shortcuts": "Otras lecturas",
+      "status": {
+        "title": "El Niño / La Niña (ENSO)",
+        "hint": "Phase, intensity and official Pacific indices.",
+        "detail": "Current ENSO state, with measured indices, agreement among them and the official CPC status.",
+        "help": "RONI, ONI and Niño 3.4 describe sea temperature. MEI combines ocean and atmosphere. SOI measures the pressure difference; in El Niño it is usually negative."
+      },
+      "forecast": {
+        "title": "Official forecast",
+        "hint": "CPC/NOAA discussion and probabilities.",
+        "detail": "Official CPC forecast: synopsis, full discussion and the probability of each phase in the coming seasons."
+      },
+      "brazil": {
+        "title": "Impact in Brazil",
+        "hint": "Historical pattern and seasonal forecast by region.",
+        "detail": "What the current phase usually brings in each region and what the seasonal forecast indicates for the next months. Filter by region to read one area."
+      },
+      "alerts": {
+        "title": "INMET alerts",
+        "hint": "Official alerts in effect and upcoming.",
+        "detail": "INMET weather alerts. Filter by region, type and severity, and read the risk and guidance of each alert."
+      },
+      "signals": {
+        "title": "Observed signals",
+        "hint": "Hotspots, events and alerts by region.",
+        "detail": "Signals already observed in Brazil: fire hotspots, natural events and active alerts, over 3, 7 or 10 days."
+      },
+      "news": {
+        "title": "News",
+        "hint": "Headlines with cover and excerpt.",
+        "detail": "Headlines about El Niño and La Niña, with cover and excerpt when the source provides them. The full story stays on the original site."
+      },
+      "explainer": {
+        "title": "What ENSO is",
+        "hint": "Ocean, atmosphere and Brazil.",
+        "detail": "A short reading of the phenomenon, how the indices work and how to use the panel."
+      },
+      "history": {
+        "title": "Index history",
+        "hint": "NOAA series across the years.",
+        "detail": "Historical series of each index. Switch the index and the range to compare the current episode with the past."
+      },
+      "episodes": {
+        "title": "Compare with historical episodes",
+        "hint": "Peaks of the current episode and the strongest ones.",
+        "detail": "Comparison of the ongoing episode with the strongest ones of the same phase, by RONI peak."
       }
     }
   },

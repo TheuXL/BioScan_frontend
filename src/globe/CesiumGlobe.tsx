@@ -14,7 +14,7 @@ import { pickGlobeCoordinates } from './camera';
 import { useAppStore } from '../store/useAppStore';
 import { useGlobeContext } from './GlobeContext';
 
-export function CesiumGlobe() {
+export function CesiumGlobe({ decorative = false }: { decorative?: boolean }) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const { setViewer } = useGlobeContext();
@@ -35,6 +35,20 @@ export function CesiumGlobe() {
   useEffect(() => {
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed()) return;
+    const controller = viewer.scene.screenSpaceCameraController;
+    controller.enableInputs = !decorative;
+    controller.enableRotate = !decorative;
+    controller.enableTranslate = !decorative;
+    controller.enableZoom = !decorative;
+    controller.enableTilt = !decorative;
+    controller.enableLook = !decorative;
+    viewer.resize();
+    viewer.scene.requestRender();
+  }, [decorative, viewerRef]);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed() || decorative) return;
 
     const handler = new ScreenSpaceEventHandler(viewer.scene.canvas);
 
@@ -59,13 +73,18 @@ export function CesiumGlobe() {
     return () => {
       if (!handler.isDestroyed()) handler.destroy();
     };
-  }, [viewerRef, handleSelect, selectPoint, setPickedLocation]);
+  }, [decorative, viewerRef, handleSelect, selectPoint, setPickedLocation]);
 
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 z-0"
-      aria-label={t('app.globeLabel')}
+      className={
+        decorative
+          ? 'enso-globe-mini absolute top-[8.25rem] xl:top-[4.75rem] right-3 md:right-6 z-[15] h-24 w-24 md:h-32 md:w-32 overflow-hidden rounded-full pointer-events-none ring-1 ring-white/25'
+          : 'absolute inset-0 z-0'
+      }
+      aria-hidden={decorative}
+      aria-label={decorative ? undefined : t('app.globeLabel')}
     />
   );
 }

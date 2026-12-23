@@ -7,6 +7,7 @@ import { DataChip } from '../ui/DataChip';
 import { EnsoPanel } from '../enso/EnsoPanel';
 import { PanelEmpty, PanelError, PanelLoading, PanelValue } from '../ui/PanelState';
 import type { AppDomain } from '../../layers/types';
+import { useEnsoView } from '../../hooks/useEnsoView';
 import type { RespostaCamadaGloboV1 } from '../../api/types/globe';
 import { fetchEvents } from '../../api/endpoints/events';
 import { fetchOpenAqParameters } from '../../api/endpoints/openaq';
@@ -289,12 +290,25 @@ function ForestsPanel() {
 
 export function DomainPanel({ domain }: DomainPanelProps) {
   const hasActive = useHasActiveDomainLayers(domain);
+  const { view } = useEnsoView();
   const wrapper =
     'relative z-20 flex-1 flex flex-col items-stretch md:items-end p-3 md:p-6 lg:p-8 gap-3 md:gap-4 pt-3 md:pt-6 lg:pt-8 pointer-events-none w-full max-w-none md:max-w-xs lg:max-w-sm ml-auto max-h-[22vh] md:max-h-[calc(100dvh-18.5rem)] lg:max-h-[calc(100dvh-7rem)] overflow-y-auto';
 
+  if (domain === 'enso' && view) {
+    return (
+      <div className="relative z-20 w-full h-full overflow-hidden pt-28 md:pt-6 pointer-events-auto">
+        <div className="h-full overflow-y-auto px-3 md:px-8 md:pr-44 pb-20">
+          <div className="mx-auto w-full max-w-6xl">
+            <EnsoPanel />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (domain === 'enso') {
     return (
-      <div className={`${wrapper} pointer-events-auto`}>
+      <div className="relative z-20 flex-1 flex flex-col items-stretch md:items-end p-3 md:p-6 lg:p-8 gap-3 md:gap-4 pt-3 md:pt-6 lg:pt-8 pointer-events-auto w-full max-w-none md:max-w-xs lg:max-w-sm ml-auto max-h-[min(52dvh,calc(100dvh-12rem))] md:max-h-[calc(100dvh-18.5rem)] lg:max-h-[calc(100dvh-7rem)] overflow-y-auto">
         <EnsoPanel />
       </div>
     );

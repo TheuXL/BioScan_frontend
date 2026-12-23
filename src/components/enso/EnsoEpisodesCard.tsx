@@ -9,17 +9,17 @@ import { EnsoEpisodeBar } from './EnsoEpisodeBar';
 const EPISODES_LIMIT = 100;
 const COMPARE_COUNT = 3;
 
-function selectEpisodes(episodes: EnsoEpisode[]): EnsoEpisode[] {
+function selectEpisodes(episodes: EnsoEpisode[], compareCount: number): EnsoEpisode[] {
   const current = episodes.find((episode) => episode.ongoing);
   const phase = current?.phase ?? 'el_nino';
   const strongest = episodes
     .filter((episode) => !episode.ongoing && episode.phase === phase)
     .sort((a, b) => Math.abs(b.peak.value) - Math.abs(a.peak.value))
-    .slice(0, COMPARE_COUNT);
+    .slice(0, compareCount);
   return current ? [current, ...strongest] : strongest;
 }
 
-export function EnsoEpisodesCard() {
+export function EnsoEpisodesCard({ detailed = false }: { detailed?: boolean }) {
   const { t } = useTranslation();
   const episodes = useQuery({
     queryKey: ['enso', 'episodes', EPISODES_LIMIT],
@@ -27,7 +27,7 @@ export function EnsoEpisodesCard() {
     staleTime: 6 * 3_600_000,
   });
 
-  const selected = selectEpisodes(episodes.data?.episodes ?? []);
+  const selected = selectEpisodes(episodes.data?.episodes ?? [], detailed ? 8 : COMPARE_COUNT);
   const maxPeak = Math.max(0, ...selected.map((episode) => Math.abs(episode.peak.value)));
 
   return (

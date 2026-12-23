@@ -10,9 +10,19 @@ interface EnsoLineChartProps {
   ariaLabel: string;
   celsius?: boolean;
   inverted?: boolean;
+  startLabel?: string;
+  endLabel?: string;
 }
 
-export function EnsoLineChart({ points, threshold, ariaLabel, celsius = true, inverted = false }: EnsoLineChartProps) {
+export function EnsoLineChart({
+  points,
+  threshold,
+  ariaLabel,
+  celsius = true,
+  inverted = false,
+  startLabel,
+  endLabel,
+}: EnsoLineChartProps) {
   const elNinoThreshold = inverted ? -threshold : threshold;
   const values = points.map((point) => point.value);
   const max = Math.max(threshold, ...values);
@@ -63,8 +73,8 @@ export function EnsoLineChart({ points, threshold, ariaLabel, celsius = true, in
         </svg>
       </div>
       <div className="flex justify-between text-[10px] text-outline ms-16">
-        <span>{firstYear}</span>
-        <span>{lastYear}</span>
+        <span>{startLabel ?? firstYear}</span>
+        <span>{endLabel ?? lastYear}</span>
       </div>
     </div>
   );

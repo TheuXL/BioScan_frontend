@@ -1,25 +1,13 @@
-import { BrazilOutlookGrid } from './BrazilOutlookGrid';
-import { EnsoAlertsList } from './EnsoAlertsList';
-import { EnsoEpisodesCard } from './EnsoEpisodesCard';
-import { EnsoExplainer } from './EnsoExplainer';
-import { EnsoForecastCard } from './EnsoForecastCard';
-import { EnsoIndicesChart } from './EnsoIndicesChart';
-import { EnsoNewsList } from './EnsoNewsList';
-import { EnsoSignalsCard } from './EnsoSignalsCard';
-import { EnsoStatusCard } from './EnsoStatusCard';
+import { useEnsoView } from '../../hooks/useEnsoView';
+import { EnsoDetailView } from './EnsoDetailView';
+import { EnsoOverview } from './EnsoOverview';
 
 export function EnsoPanel() {
-  return (
-    <>
-      <EnsoStatusCard />
-      <EnsoForecastCard />
-      <BrazilOutlookGrid />
-      <EnsoAlertsList />
-      <EnsoSignalsCard />
-      <EnsoNewsList />
-      <EnsoExplainer />
-      <EnsoIndicesChart />
-      <EnsoEpisodesCard />
-    </>
-  );
+  const { view, openView, closeView } = useEnsoView();
+
+  if (view) {
+    return <EnsoDetailView view={view} onOpen={openView} onBack={closeView} />;
+  }
+
+  return <EnsoOverview onOpen={openView} />;
 }

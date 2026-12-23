@@ -37,7 +37,7 @@ function EnsoSummary({ status }: { status: EnsoStatus }) {
   );
 }
 
-function EnsoStatusBody({ status }: { status: EnsoStatus }) {
+function EnsoStatusBody({ status, detailed }: { status: EnsoStatus; detailed: boolean }) {
   const { t } = useTranslation();
   const { latest } = status;
 
@@ -70,8 +70,15 @@ function EnsoStatusBody({ status }: { status: EnsoStatus }) {
             className="col-span-2"
           />
         )}
+        {detailed && latest.mei && (
+          <EnsoIndexValue label={t('enso.indices.mei')} value={latest.mei} frequency="bimonthly" />
+        )}
+        {detailed && latest.soi && (
+          <EnsoIndexValue label={t('enso.indices.soi')} value={latest.soi} frequency="monthly" />
+        )}
       </div>
       <p className="text-[11px] text-outline">{t('enso.roniNote')}</p>
+      {detailed && <p className="text-xs text-on-surface-variant leading-relaxed">{t('enso.views.status.help')}</p>}
       <EnsoExternalLink
         href={status.sourceUrl}
         label={t('enso.source', { source: status.source, time: formatRelativeTime(status.updatedAt) })}
@@ -80,7 +87,7 @@ function EnsoStatusBody({ status }: { status: EnsoStatus }) {
   );
 }
 
-export function EnsoStatusCard() {
+export function EnsoStatusCard({ detailed = false }: { detailed?: boolean }) {
   const { t } = useTranslation();
   const status = useQuery({
     queryKey: ['enso', 'status'],
@@ -99,7 +106,7 @@ export function EnsoStatusCard() {
       </div>
       {status.isLoading && <PanelLoading />}
       {status.isError && <PanelError error={status.error} />}
-      {status.data && <EnsoStatusBody status={status.data} />}
+      {status.data && <EnsoStatusBody status={status.data} detailed={detailed} />}
     </GlassCard>
   );
 }

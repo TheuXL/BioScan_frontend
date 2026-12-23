@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import { Newspaper } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -7,16 +8,23 @@ import { GlassCard } from '../ui/GlassCard';
 import { PanelEmpty, PanelError, PanelLoading } from '../ui/PanelState';
 import { EnsoExternalLink } from './EnsoExternalLink';
 import { EnsoNewsItem } from './EnsoNewsItem';
+import { EnsoOptionButton } from './EnsoOptionButton';
 
 const NEWS_LIMIT = 20;
 
-export function EnsoNewsList() {
+export function EnsoNewsList({ detailed = false }: { detailed?: boolean }) {
   const { t } = useTranslation();
+  const [source, setSource] = useState<string | undefined>();
   const news = useQuery({
     queryKey: ['enso', 'news', NEWS_LIMIT],
     queryFn: () => fetchEnsoNews(NEWS_LIMIT),
     staleTime: 15 * 60_000,
   });
+  const sources = useMemo(
+    () => [...new Set((news.data?.items ?? []).map((item) => item.sourceName))],
+    [news.data],
+  );
+  const items = (news.data?.items ?? []).filter((item) => !source || item.sourceName === source);
 
   return (
     <GlassCard active className="w-full pointer-events-auto">
@@ -36,12 +44,20 @@ export function EnsoNewsList() {
               {t('enso.news.stale', { time: formatRelativeTime(news.data.fetchedAt) })}
             </p>
           )}
-          {news.data.count === 0 ? (
+          {detailed && sources.length > 1 && (
+            <div className="flex flex-wrap gap-1">
+              <EnsoOptionButton active={!source} label={t('enso.news.allSources')} onClick={() => setSource(undefined)} />
+              {sources.map((name) => (
+                <EnsoOptionButton key={name} active={source === name} label={name} onClick={() => setSource(name)} />
+              ))}
+            </div>
+          )}
+          {items.length === 0 ? (
             <PanelEmpty message={t('enso.news.empty')} />
           ) : (
-            <ul className="space-y-2">
-              {news.data.items.map((item) => (
-                <EnsoNewsItem key={item.link} item={item} />
+            <ul className={detailed ? 'grid gap-3 md:grid-cols-2' : 'space-y-2'}>
+              {items.map((item) => (
+                <EnsoNewsItem key={item.link} item={item} detailed={detailed} />
               ))}
             </ul>
           )}
