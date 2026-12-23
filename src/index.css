@@ -45,6 +45,15 @@
     margin: 0;
   }
 
+  html {
+    color-scheme: dark;
+  }
+
+  select option {
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-primary-container);
