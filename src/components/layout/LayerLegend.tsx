@@ -6,14 +6,16 @@ import { getLayerVisualMeta } from '../../layers/visualMeta';
 
 export function LayerLegend() {
   const { t } = useTranslation();
+  const activeDomain = useAppStore((s) => s.activeDomain);
   const activeLayerIds = useAppStore((s) => s.activeLayerIds);
+  const visibleLayerIds = activeLayerIds.filter((id) => getLayerById(id)?.dominio === activeDomain);
 
-  if (activeLayerIds.length === 0) return null;
+  if (visibleLayerIds.length === 0) return null;
 
   return (
-    <div className="absolute bottom-36 left-4 md:left-[calc(20rem+1rem)] z-30 pointer-events-none max-w-[17rem]">
-      <div className="pointer-events-auto flex flex-col gap-2 max-h-[40vh] overflow-y-auto">
-        {activeLayerIds.map((id) => {
+    <div className="absolute bottom-[15.5rem] lg:bottom-52 left-3 lg:left-[calc(20rem+1rem)] z-30 pointer-events-none max-w-[min(17rem,calc(100%-1.5rem))] [@media(max-height:640px)]:hidden">
+      <div className="pointer-events-auto flex flex-col gap-2 max-h-[22vh] lg:max-h-[40vh] overflow-y-auto">
+        {visibleLayerIds.map((id) => {
           const layer = getLayerById(id);
           const meta = getLayerVisualMeta(id);
           if (!layer || !meta) return null;
@@ -28,7 +30,7 @@ export function LayerLegend() {
                 <span className="font-medium text-on-surface">{t(`layers.${id}.name`)}</span>
               </div>
 
-              <p className="text-on-surface-variant leading-snug mb-2">{t(`layers.${id}.point`)}</p>
+              <p className="hidden lg:block text-on-surface-variant leading-snug mb-2">{t(`layers.${id}.point`)}</p>
 
               {meta.sizeScale && meta.sizeScale.length > 0 && (
                 <div className="mb-2">
@@ -50,7 +52,7 @@ export function LayerLegend() {
                       </div>
                     ))}
                   </div>
-                  <p className="text-[10px] text-outline mt-1.5">{t(`layers.${id}.cluster`)}</p>
+                  <p className="hidden lg:block text-[10px] text-outline mt-1.5">{t(`layers.${id}.cluster`)}</p>
                 </div>
               )}
 
@@ -76,7 +78,7 @@ export function LayerLegend() {
               )}
 
               {(meta.colorScale || meta.sizeScale) && (
-                <p className="text-[10px] text-outline mt-2">{t(`layers.${id}.zoomHint`)}</p>
+                <p className="hidden lg:block text-[10px] text-outline mt-2">{t(`layers.${id}.zoomHint`)}</p>
               )}
             </GlassCard>
           );

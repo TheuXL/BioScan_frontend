@@ -22,24 +22,24 @@
   },
   "domains": {
     "fire": {
-      "short": "Api",
-      "label": "Api & Gempa",
-      "analysis": "Api, panas, dan gempa"
+      "short": "Kebakaran dan gempa",
+      "label": "Kebakaran, gempa, dan peristiwa",
+      "analysis": "Kebakaran, gempa, dan peristiwa alam"
     },
     "ocean": {
-      "short": "Laut",
-      "label": "Laut & Es",
-      "analysis": "Laut dan es"
+      "short": "Laut dan es",
+      "label": "Laut dan gletser",
+      "analysis": "Sampah laut dan gletser"
     },
     "climate": {
-      "short": "Iklim",
-      "label": "Iklim",
-      "analysis": "Iklim dan udara"
+      "short": "Kualitas udara",
+      "label": "Kualitas udara",
+      "analysis": "Kualitas udara"
     },
     "forests": {
-      "short": "Hutan",
-      "label": "Hutan",
-      "analysis": "Hutan dan kehidupan"
+      "short": "Keanekaragaman hayati",
+      "label": "Keanekaragaman hayati",
+      "analysis": "Spesies terancam"
     },
     "enso": {
       "short": "El Niño",

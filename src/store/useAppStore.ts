@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { PontoGloboV1 } from '../api/types/globe';
 import { defaultSstDate } from '../layers/anomalia-sst-gibs/sstAnomaly';
+import { getLayersByDomain } from '../layers/registry';
 import type { AppDomain, LayerStatus, SidebarTab } from '../layers/types';
 
 import type { VisibleBbox } from '../lib/globeLimits';
@@ -14,6 +15,7 @@ interface AppState {
   cameraHeight: number | null;
   fireDateRange: { startDate: string; endDate: string } | null;
   sstDate: string;
+  sstEndDate: string | null;
   layerStatus: Record<string, LayerStatus>;
   layerCounts: Record<string, { count: number; totalMatching?: number }>;
   ui: {
@@ -29,6 +31,7 @@ interface AppState {
   setCameraHeight: (height: number | null) => void;
   setFireDateRange: (range: { startDate: string; endDate: string } | null) => void;
   setSstDate: (date: string) => void;
+  setSstEndDate: (date: string) => void;
   setLayerStatus: (id: string, status: LayerStatus) => void;
   setLayerCount: (id: string, count: number, totalMatching?: number) => void;
   setSidebarTab: (tab: SidebarTab) => void;
@@ -46,15 +49,20 @@ export const useAppStore = create<AppState>((set) => ({
   cameraHeight: null,
   fireDateRange: null,
   sstDate: defaultSstDate(),
+  sstEndDate: null,
   layerStatus: {},
   layerCounts: {},
   ui: { sidebarOpen: false, detailOpen: true, sidebarTab: 'layers' },
 
   setDomain: (domain) =>
-    set(() => ({
-      activeDomain: domain,
-      selectedPoint: null,
-    })),
+    set((s) => {
+      const allowed = new Set(getLayersByDomain(domain).map((layer) => layer.id));
+      return {
+        activeDomain: domain,
+        selectedPoint: null,
+        activeLayerIds: s.activeLayerIds.filter((id) => allowed.has(id)),
+      };
+    }),
 
   toggleLayer: (id) =>
     set((s) => {
@@ -109,6 +117,8 @@ export const useAppStore = create<AppState>((set) => ({
   setFireDateRange: (range) => set({ fireDateRange: range }),
 
   setSstDate: (date) => set({ sstDate: date }),
+
+  setSstEndDate: (date) => set({ sstEndDate: date }),
 
   setLayerStatus: (id, status) =>
     set((s) => ({

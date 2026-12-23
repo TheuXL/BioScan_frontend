@@ -67,7 +67,7 @@ export function AppShell() {
       <TopBar activeDomain={activeDomain} onDomainChange={setDomain} />
       <LayerSidebar domain={activeDomain} activeTab={sidebarTab} onTabChange={setSidebarTab} />
 
-      <main className="relative w-full h-full pt-16 md:pl-80 flex flex-col">
+      <main className="relative w-full h-full pt-[7.5rem] xl:pt-16 lg:pl-80 flex flex-col">
         <CesiumGlobe />
         <GlobeLayersHost />
 
@@ -82,13 +82,13 @@ export function AppShell() {
       <DetailPanel />
       <AppFooter />
 
-      <div className="md:hidden fixed bottom-12 left-0 right-0 z-40 pointer-events-none">
+      <div className="lg:hidden fixed bottom-12 left-0 right-0 z-40 pointer-events-none">
         {!sidebarOpen && (
           <div className="flex justify-center pb-2 pointer-events-auto">
             <button
               type="button"
               onClick={toggleSidebar}
-              className="glass-panel rounded-full px-4 py-2 flex items-center gap-2 text-sm text-on-surface border border-white/10 shadow-lg"
+              className="glass-panel rounded-full px-4 py-2 min-h-11 flex items-center gap-2 text-sm text-on-surface border border-white/10 shadow-lg"
               aria-expanded={false}
               aria-controls="mobile-layers-sheet"
             >
@@ -102,12 +102,12 @@ export function AppShell() {
         {sidebarOpen && (
           <div
             id="mobile-layers-sheet"
-            className="glass-panel border-t border-white/10 rounded-t-xl pointer-events-auto max-h-[45vh] flex flex-col"
+            className="glass-panel border-t border-white/10 rounded-t-xl pointer-events-auto max-h-[min(68dvh,calc(100dvh-10.5rem))] flex flex-col overflow-hidden"
           >
             <button
               type="button"
               onClick={toggleSidebar}
-              className="flex items-center justify-center gap-2 py-2 text-xs text-outline border-b border-white/5"
+              className="shrink-0 min-h-11 w-full flex items-center justify-center gap-2 text-xs text-outline border-b border-white/5"
               aria-expanded
               aria-controls="mobile-layers-sheet"
             >
