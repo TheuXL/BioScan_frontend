@@ -67,7 +67,7 @@ export function EnsoIndicesChart() {
         <select
           value={year ?? ''}
           onChange={(event) => setYear(event.target.value ? Number(event.target.value) : null)}
-          className="min-h-11 rounded border border-white/10 bg-transparent px-2 text-on-surface"
+          className="min-h-11 rounded border border-white/10 bg-surface-container px-2 text-on-surface"
         >
           <option value="">{t('enso.chart.yearAll')}</option>
           {years.map((item) => (
