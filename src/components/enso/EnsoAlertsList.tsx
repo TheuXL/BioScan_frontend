@@ -3,7 +3,7 @@ import { TriangleAlert } from 'lucide-react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { fetchEnsoAlerts } from '../../api/endpoints/enso';
-import type { AlertGroup, BrazilRegion } from '../../api/types/enso';
+import type { AlertGroup, AlertSeverity, BrazilRegion } from '../../api/types/enso';
 import { formatRelativeTime } from '../../lib/format';
 import { GlassCard } from '../ui/GlassCard';
 import { PanelEmpty, PanelError, PanelLoading } from '../ui/PanelState';
@@ -13,15 +13,17 @@ import { EnsoOptionButton } from './EnsoOptionButton';
 
 const REGIONS: BrazilRegion[] = ['north', 'northeast', 'midwest', 'southeast', 'south'];
 const GROUPS: AlertGroup[] = ['rain', 'dry', 'other'];
+const SEVERITIES: AlertSeverity[] = ['potential_danger', 'danger', 'great_danger'];
 
-export function EnsoAlertsList() {
+export function EnsoAlertsList({ detailed = false }: { detailed?: boolean }) {
   const { t } = useTranslation();
   const [region, setRegion] = useState<BrazilRegion | undefined>();
   const [group, setGroup] = useState<AlertGroup | undefined>();
+  const [severity, setSeverity] = useState<AlertSeverity | undefined>();
 
   const alerts = useQuery({
-    queryKey: ['enso', 'alerts', region, group],
-    queryFn: () => fetchEnsoAlerts({ region, group }),
+    queryKey: ['enso', 'alerts', region, group, detailed ? severity : undefined],
+    queryFn: () => fetchEnsoAlerts({ region, group, severity: detailed ? severity : undefined }),
     staleTime: 10 * 60_000,
     placeholderData: keepPreviousData,
   });
@@ -47,6 +49,19 @@ export function EnsoAlertsList() {
           <EnsoOptionButton key={id} active={group === id} label={t(`enso.alerts.group.${id}`)} onClick={() => setGroup(id)} />
         ))}
       </div>
+      {detailed && (
+        <div className="flex flex-wrap gap-1 mb-3">
+          <EnsoOptionButton active={!severity} label={t('enso.alerts.allSeverities')} onClick={() => setSeverity(undefined)} />
+          {SEVERITIES.map((id) => (
+            <EnsoOptionButton
+              key={id}
+              active={severity === id}
+              label={t(`enso.alerts.severity.${id}`)}
+              onClick={() => setSeverity(id)}
+            />
+          ))}
+        </div>
+      )}
       {alerts.isLoading && <PanelLoading />}
       {alerts.isError && <PanelError error={alerts.error} />}
       {alerts.data && (

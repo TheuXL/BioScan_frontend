@@ -177,6 +177,7 @@ export interface EnsoAlert {
 export interface EnsoAlertFilters {
   region?: BrazilRegion;
   group?: AlertGroup;
+  severity?: AlertSeverity;
 }
 
 export interface EnsoAlertsResponse {
@@ -231,6 +232,8 @@ export interface EnsoNewsItem {
   sourceName: string;
   publishedAt: string;
   link: string;
+  description?: string | null;
+  imageUrl?: string | null;
 }
 
 export interface EnsoAlertGeometryFeature {
@@ -285,4 +288,51 @@ export interface EnsoForecast {
   sources: EnsoSourceLink[];
   iriUrl: string;
   updatedAt: string | null;
+}
+
+export interface EnsoPlumePoint {
+  date: string;
+  value: number;
+}
+
+export interface EnsoPlumeModel {
+  id: string;
+  name: string;
+  points: EnsoPlumePoint[];
+}
+
+export interface EnsoPlume {
+  issuedAt: string;
+  source: EnsoSourceLink;
+  models: EnsoPlumeModel[];
+  updatedAt: string | null;
+}
+
+export type BrazilMapVariable = 'precipitation' | 'temperature';
+
+export interface BrazilMapSeason {
+  season: string;
+  year: number;
+  start: string;
+}
+
+export interface BrazilMapGrid {
+  season: string;
+  year: number;
+  start: string;
+  variable: BrazilMapVariable;
+  unit: 'mm' | 'C';
+  lonStart: number;
+  latStart: number;
+  step: number;
+  columns: number;
+  rows: number;
+  values: Array<number | null>;
+}
+
+export interface BrazilMapsResponse {
+  source: EnsoSourceLink & { license: string };
+  updatedAt: string | null;
+  seasons: BrazilMapSeason[];
+  map: BrazilMapGrid | null;
 }

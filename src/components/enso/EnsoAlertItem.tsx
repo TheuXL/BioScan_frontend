@@ -24,6 +24,9 @@ export function EnsoAlertItem({ alert }: { alert: EnsoAlert }) {
       {alert.risks[0] && (
         <p lang="pt-BR" className="text-[11px] text-on-surface-variant">{alert.risks[0]}</p>
       )}
+      {alert.instructions[0] && (
+        <p lang="pt-BR" className="text-[11px] text-outline">{alert.instructions[0]}</p>
+      )}
     </li>
   );
 }

@@ -12,6 +12,8 @@ import { LayerLegend } from './LayerLegend';
 import { CesiumGlobe } from '../../globe/CesiumGlobe';
 import { GlobeLayersHost } from '../../hooks/useGlobeLayers';
 import { useEnsoGlobe } from '../../hooks/useEnsoGlobe';
+import { closeEnsoView, useEnsoView } from '../../hooks/useEnsoView';
+import { readEnsoViewFromUrl } from '../../lib/ensoViews';
 import { useAppStore } from '../../store/useAppStore';
 import { fetchGlobeIndex, fetchHealth } from '../../api/endpoints/globe';
 import { LAYER_REGISTRY } from '../../layers/registry';
@@ -27,7 +29,18 @@ export function AppShell() {
   const selectedPoint = useAppStore((s) => s.selectedPoint);
   const pickedLocation = useAppStore((s) => s.pickedLocation);
   const detailVisible = Boolean(selectedPoint || pickedLocation);
+  const { view } = useEnsoView();
+  const detailPage = activeDomain === 'enso' && view !== null;
   useEnsoGlobe();
+
+  useEffect(() => {
+    if (readEnsoViewFromUrl()) setDomain('enso');
+  }, [setDomain]);
+
+  function handleDomainChange(domain: typeof activeDomain) {
+    closeEnsoView();
+    setDomain(domain);
+  }
 
   const healthQuery = useQuery({
     queryKey: ['health'],
@@ -64,24 +77,27 @@ export function AppShell() {
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-primary-container">
-      <TopBar activeDomain={activeDomain} onDomainChange={setDomain} />
-      <LayerSidebar domain={activeDomain} activeTab={sidebarTab} onTabChange={setSidebarTab} />
+      <TopBar activeDomain={activeDomain} onDomainChange={handleDomainChange} />
+      {!detailPage && (
+        <LayerSidebar domain={activeDomain} activeTab={sidebarTab} onTabChange={setSidebarTab} />
+      )}
 
-      <main className="relative w-full h-full pt-[7.5rem] xl:pt-16 lg:pl-80 flex flex-col">
-        <CesiumGlobe />
+      <main className={`relative w-full h-full pt-[7.5rem] xl:pt-16 flex flex-col ${detailPage ? '' : 'lg:pl-80'}`}>
+        <CesiumGlobe decorative={detailPage} />
         <GlobeLayersHost />
 
-        <div className="relative z-10 flex-1 flex pointer-events-none">
+        <div className={`relative z-10 flex-1 flex ${detailPage ? 'pointer-events-auto overflow-hidden' : 'pointer-events-none'}`}>
           {!detailVisible && <DomainPanel domain={activeDomain} />}
         </div>
 
-        <LayerLegend />
-        <TimeSlider />
+        {!detailPage && <LayerLegend />}
+        {!detailPage && <TimeSlider />}
       </main>
 
-      <DetailPanel />
+      {!detailPage && <DetailPanel />}
       <AppFooter />
 
+      {!detailPage && (
       <div className="lg:hidden fixed bottom-12 left-0 right-0 z-40 pointer-events-none">
         {!sidebarOpen && (
           <div className="flex justify-center pb-2 pointer-events-auto">
@@ -123,6 +139,7 @@ export function AppShell() {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

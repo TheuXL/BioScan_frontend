@@ -25,12 +25,15 @@ export function EnsoIndicesChart() {
   const { t } = useTranslation();
   const [index, setIndex] = useState<EnsoIndexName>('roni');
   const [range, setRange] = useState<RangeId>('30');
-  const from = rangeStart(range);
+  const [year, setYear] = useState<number | null>(null);
+  const from = year ? `${year}-01-01` : rangeStart(range);
+  const to = year ? `${year}-12-31` : undefined;
   const inverted = INVERTED_INDICES.has(index);
+  const years = Array.from({ length: new Date().getUTCFullYear() - 1949 }, (_, offset) => new Date().getUTCFullYear() - offset);
 
   const series = useQuery({
-    queryKey: ['enso', 'index', index, from],
-    queryFn: () => fetchEnsoIndex(index, from),
+    queryKey: ['enso', 'index', index, from, to],
+    queryFn: () => fetchEnsoIndex(index, from, to),
     staleTime: 6 * 3_600_000,
   });
 
@@ -46,11 +49,32 @@ export function EnsoIndicesChart() {
           <EnsoOptionButton key={id} active={index === id} label={t(`enso.indices.${id}`)} onClick={() => setIndex(id)} />
         ))}
       </div>
-      <div className="flex flex-wrap gap-1 mb-3">
+      <div className="flex flex-wrap gap-1 mb-2">
         {(Object.keys(RANGES) as RangeId[]).map((id) => (
-          <EnsoOptionButton key={id} active={range === id} label={t(`enso.chart.range.${id}`)} onClick={() => setRange(id)} />
+          <EnsoOptionButton
+            key={id}
+            active={year === null && range === id}
+            label={t(`enso.chart.range.${id}`)}
+            onClick={() => {
+              setYear(null);
+              setRange(id);
+            }}
+          />
         ))}
       </div>
+      <label className="flex items-center gap-2 mb-3 text-xs text-on-surface-variant">
+        {t('enso.chart.year')}
+        <select
+          value={year ?? ''}
+          onChange={(event) => setYear(event.target.value ? Number(event.target.value) : null)}
+          className="min-h-11 rounded border border-white/10 bg-transparent px-2 text-on-surface"
+        >
+          <option value="">{t('enso.chart.yearAll')}</option>
+          {years.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+        </select>
+      </label>
       {series.isLoading && <PanelLoading />}
       {series.isError && <PanelError error={series.error} />}
       {series.data && points.length === 0 && <PanelEmpty message={t('errors.noData')} />}
@@ -62,6 +86,8 @@ export function EnsoIndicesChart() {
             celsius={isCelsiusEnsoIndex(index)}
             inverted={inverted}
             ariaLabel={t('enso.chart.ariaLabel', { index: t(`enso.indices.${index}`) })}
+            startLabel={formatEnsoPeriod(points[0].date, frequency)}
+            endLabel={formatEnsoPeriod(latest.date, frequency)}
           />
           <p className="text-xs text-on-surface">
             {t('enso.chart.latest', {

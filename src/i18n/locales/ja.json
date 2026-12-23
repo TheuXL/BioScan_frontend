@@ -273,7 +273,8 @@
       "probabilityAria": "{{period}}：ラニーニャ {{laNina}}、中立 {{neutral}}、エルニーニョ {{elNino}}",
       "nextIssue": "次回更新：{{date}}",
       "discussionLink": "CPC 公式ディスカッション",
-      "iriLink": "モデル予測（IRI）"
+      "iriLink": "モデル予測（IRI）",
+      "discussion": "公式ディスカッション"
     },
     "episodes": {
       "title": "過去のイベントと比較",
@@ -352,7 +353,8 @@
         "potential_danger": "潜在的な危険",
         "danger": "危険",
         "great_danger": "重大な危険"
-      }
+      },
+      "allSeverities": "すべての深刻度"
     },
     "signals": {
       "title": "観測されたシグナル",
@@ -363,7 +365,8 @@
       "alerts": "警報",
       "globalTemperature": "世界の気温偏差（{{period}}）：{{value}}",
       "note": "衛星で検出された火点と進行中の自然イベントを、おおよその範囲で地域に割り当てています。警報：現在発令中のもの。",
-      "sources": "出典：{{fires}}、{{temperature}}"
+      "sources": "出典：{{fires}}、{{temperature}}",
+      "days": "{{days}}日"
     },
     "news": {
       "title": "ニュース",
@@ -371,8 +374,9 @@
       "empty": "この現象に関する最近のニュースはありません。",
       "stale": "一覧の更新は {{time}}。前回の収集が失敗したか遅れています。",
       "meta": "{{source}} · {{date}}",
-      "note": "見出し、媒体、日付、リンクのみを表示します。本文は元のサイトに残ります。",
-      "source": "出典: {{source}} · {{time}}"
+      "note": "見出し、媒体、日付、リンクに加え、出典がある場合は表紙と抜粋を表示します。本文は元のサイトに残ります。",
+      "source": "出典: {{source}} · {{time}}",
+      "allSources": "すべての出典"
     },
     "explainer": {
       "title": "ENSO とは",
@@ -392,6 +396,57 @@
       "reading": {
         "title": "パネルの読み方",
         "body": "現在の状態と指数は観測値です。公式予測は CPC から来ます。地域の見通しは歴史的な傾向と季節の偏差を組み合わせます。警報は INMET のものです。ニュースは見出し、媒体、日付、リンクだけを示します。"
+      }
+    },
+    "views": {
+      "open": "詳細を見る",
+      "back": "パネルに戻る",
+      "shortcuts": "ほかの項目",
+      "status": {
+        "title": "El Niño / La Niña (ENSO)",
+        "hint": "Phase, intensity and official Pacific indices.",
+        "detail": "Current ENSO state, with measured indices, agreement among them and the official CPC status.",
+        "help": "RONI, ONI and Niño 3.4 describe sea temperature. MEI combines ocean and atmosphere. SOI measures the pressure difference; in El Niño it is usually negative."
+      },
+      "forecast": {
+        "title": "Official forecast",
+        "hint": "CPC/NOAA discussion and probabilities.",
+        "detail": "Official CPC forecast: synopsis, full discussion and the probability of each phase in the coming seasons."
+      },
+      "brazil": {
+        "title": "Impact in Brazil",
+        "hint": "Historical pattern and seasonal forecast by region.",
+        "detail": "What the current phase usually brings in each region and what the seasonal forecast indicates for the next months. Filter by region to read one area."
+      },
+      "alerts": {
+        "title": "INMET alerts",
+        "hint": "Official alerts in effect and upcoming.",
+        "detail": "INMET weather alerts. Filter by region, type and severity, and read the risk and guidance of each alert."
+      },
+      "signals": {
+        "title": "Observed signals",
+        "hint": "Hotspots, events and alerts by region.",
+        "detail": "Signals already observed in Brazil: fire hotspots, natural events and active alerts, over 3, 7 or 10 days."
+      },
+      "news": {
+        "title": "News",
+        "hint": "Headlines with cover and excerpt.",
+        "detail": "Headlines about El Niño and La Niña, with cover and excerpt when the source provides them. The full story stays on the original site."
+      },
+      "explainer": {
+        "title": "What ENSO is",
+        "hint": "Ocean, atmosphere and Brazil.",
+        "detail": "A short reading of the phenomenon, how the indices work and how to use the panel."
+      },
+      "history": {
+        "title": "Index history",
+        "hint": "NOAA series across the years.",
+        "detail": "Historical series of each index. Switch the index and the range to compare the current episode with the past."
+      },
+      "episodes": {
+        "title": "Compare with historical episodes",
+        "hint": "Peaks of the current episode and the strongest ones.",
+        "detail": "Comparison of the ongoing episode with the strongest ones of the same phase, by RONI peak."
       }
     }
   },
